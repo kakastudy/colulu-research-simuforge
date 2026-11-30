@@ -240,5 +240,6 @@ tools/…（200+ 脚本）    os.path.join(ROOT, "candidate" | "tools" | "data")
 - 工业求解器研发方法论四图 — [`docs/infographics/solver-forge/`](docs/infographics/solver-forge/)（工作流 / 仿真计算体系 / Skill 体系 / 锅炉案例）
 - 研究过程图 — [`docs/infographics/rd_process_infographic.html`](docs/infographics/rd_process_infographic.html)
 
-> 说明：博客正文中指向 `runs/report_assets/` 的插图是本地生成物（该目录被 `.gitignore` 排除），
-> 仓库内不含这些 PNG；如需重现，运行 `tools/report/make_figures.py`。
+> **插图说明（已知边界）**：博客正文里有一部分图指向 `paper/figures/`（仓库内，57 张，路径已按 `docs/blog/` 的位置重锚为 `../../paper/figures/`），
+> 另一部分指向 `runs/`、`docs/promo/`、`docs/screenshots/` —— 这三个目录被 `.gitignore` 排除（本地生成物 / 投稿用大图），
+> 仓库内不含这些 PNG。需要重现时：`python tools/report/make_figures.py`（图件）、平台截图脚本见 `docs/r167_platform_screen_check.md`。

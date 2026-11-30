@@ -207,7 +207,7 @@ footer code{font-family:var(--mono);font-size:11px;color:var(--ink2)}
       <div class="card reveal d3"><div class="k">COUNTER-EXAMPLE 03</div><h3>恒真判据</h3><p>86/86 批恒返回 normal 的崩溃分类器；对零信息常数预测器也报 0.899549 的覆盖率。</p></div>
       <div class="card reveal d4"><div class="k">NATURAL EXPERIMENT</div><h3>时间线本身</h3><p>S0/M0 → M1–M5 引擎 → R131–R160 判据 → R163 服务 → R167 平台 → R168 工具包。</p></div>
     </div>
-    <div style="margin-top:30px" class="reveal"><img src="paper/figures/fig1_framework.png" alt="L0-L3 证据闸门架构" style="width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;display:block"><div style="font-size:11px;color:var(--muted);margin-top:9px">系统已有架构图 · 候选可被评估，但永不被静默提升；L3 human promotion 未执行。</div></div>
+    <div style="margin-top:30px" class="reveal"><img src="../../paper/figures/fig1_framework.png" alt="L0-L3 证据闸门架构" style="width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;display:block"><div style="font-size:11px;color:var(--muted);margin-top:9px">系统已有架构图 · 候选可被评估，但永不被静默提升；L3 human promotion 未执行。</div></div>
   </section>
 
   <section id="s2">
@@ -273,7 +273,7 @@ v5  首次把 platform/ 代码实体与 cap 治理条件
       <div class="card reveal d3"><div class="k">D-74</div><h3>正面结论整条撤回</h3><p>41 批中 29 批化验是占位值，A2 20.47% 劣于 C0 10.29%。</p></div>
       <div class="card reveal d4"><div class="k">R157</div><h3>否证自己的预判</h3><p>sd 跨 0.0015217 即从 −100% 回到 +1.33%，改判「阈值隔离的深盆地」。</p></div>
     </div>
-    <div style="margin-top:30px" class="reveal"><img src="runs/report_assets/fig1_rmse_evolution.png" alt="A 档黄金集产量 RMSE 演进" style="width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;display:block"><div style="font-size:11px;color:var(--muted);margin-top:9px">系统已有结果图 · 70.95% → 37.40% → 32.57% → 16.18% → 7.28% → 4.48%，每级都是一轮「假设—反例—撤回—重来」。</div></div>
+    <div style="margin-top:30px" class="reveal"><img src="../../runs/report_assets/fig1_rmse_evolution.png" alt="A 档黄金集产量 RMSE 演进" style="width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;display:block"><div style="font-size:11px;color:var(--muted);margin-top:9px">系统已有结果图 · 70.95% → 37.40% → 32.57% → 16.18% → 7.28% → 4.48%，每级都是一轮「假设—反例—撤回—重来」。</div></div>
   </section>
 
   <section id="s4">
@@ -284,19 +284,19 @@ v5  首次把 platform/ 代码实体与 cap 治理条件
     </div>
     <div class="tabpane on" data-p="0">
       <div><h3>33 维刚性 ODE · 105 参数 · 26 输入</h3><ul><li>BDF 积分 rtol=1e-3 / atol=1e-6 / max_step=0.01 h，0.2 h 采样分段</li><li>开环回放 V3 被控量序列，前向 MV 时序修复对齐 MATLAB f_input</li><li>产量 RMSE 2.3448%、86/86 ±5%、零回归 max|Δ|=0</li><li><b>同句口径</b>：每批用各自标定参数，是重建一致性，不是前瞻预测</li><li>产量指标对 P 形状失明（相关 +0.011）→ 补 P relRMSE 中位 15.6%、峰比 1.060</li></ul></div>
-      <div><img src="paper/figures/fig3_validation.png" alt="86 批产量误差与五通道健康分级"><div class="cap">论文结果图 · (a) 86 批产量误差与 ±5% 红线；(b) 五通道健康分级 77 / 5 / 4。</div></div>
+      <div><img src="../../paper/figures/fig3_validation.png" alt="86 批产量误差与五通道健康分级"><div class="cap">论文结果图 · (a) 86 批产量误差与 ±5% 红线；(b) 五通道健康分级 77 / 5 / 4。</div></div>
     </div>
     <div class="tabpane" data-p="1">
       <div><h3>58 个底层算子 + 18 个高层能力</h3><ul><li>operator_kit：14 个 A/B/C/D 能力 + 4 个 v2 扩展 + 21 个 MCP 工具，29/29 PASS</li><li>四环回退链：enkf_health / degradation_guard / mhe_step / steady_state_baseline / resolve_tier</li><li>度量算子：轨迹级、C/N 元素平衡、形状、五通道健康分级</li><li>故障注入 7 模式；寻优 5 MV × Nelder-Mead（max_yield / track_target）</li><li>不变量：不复制实现、不改旧目录一行、失败显式、L3 五键保持拒绝</li></ul></div>
-      <div><img src="paper/figures/fig12_pfd.png" alt="工艺流程图 PFD"><div class="cap">论文工艺流程图 · R-101 发酵罐 100,000 L、33 态刚性 ODE；橙框为已撤回的 Raman 与菌丝分室。</div></div>
+      <div><img src="../../paper/figures/fig12_pfd.png" alt="工艺流程图 PFD"><div class="cap">论文工艺流程图 · R-101 发酵罐 100,000 L、33 态刚性 ODE；橙框为已撤回的 Raman 与菌丝分室。</div></div>
     </div>
     <div class="tabpane" data-p="2">
       <div><h3>可交付的，与不可辨识的</h3><ul><li>观测器 v2 双通道：log(X_est/X_model) = a + b·log r_OUR + c·log r_CER，批级 5 折 CV</li><li>机制：CER 斜率 1.005（R² 0.699）对 OUR 1.420（R² 0.433）→ OUR 定标度、CER 定时间形</li><li>X 中位 nRMSE 3.17%、86/86 &lt;15%；X 24.58%→2.28%，粘度 19.69%→5.57%</li><li>P / PAA 劣于 A 档 ⇒ NOT_IDENTIFIABLE；菌丝区 H_assim rank=0 / nullity=4 ⇒ 不作交付宣称</li></ul></div>
-      <div><img src="paper/figures/fig4_tautologies.png" alt="恒真判据被证伪"><div class="cap">论文结果图 · 覆盖率构造性恒真、恒真分类器与创新判据 84.38% 假阳性；判据自身必须先做证伪测试。</div></div>
+      <div><img src="../../paper/figures/fig4_tautologies.png" alt="恒真判据被证伪"><div class="cap">论文结果图 · 覆盖率构造性恒真、恒真分类器与创新判据 84.38% 假阳性；判据自身必须先做证伪测试。</div></div>
     </div>
     <div class="tabpane" data-p="3">
       <div><h3>6 → 9 → 12 → 14 个 MCP 工具</h3><ul><li>L0 冻结基线 / L1 opt-in 候选 / L2 证据闸门 / L3 切换决策（未执行）</li><li>platform/ 六视图 + GET /api/ops、/api/evidence、POST /api/invoke；/api/simulate 函数体逐字未改</li><li>R167 闸门 PASS 25/25（8771 端口，95.8 s）；platform_v2：97 参数 / 40 通道 / 0.2 h / 异步作业</li><li>闸门跑次须注明：fast 18/18、设计文档 24/24→27/27、R167 25/25 非同一跑次</li></ul></div>
-      <div><img src="paper/figures/figS2_platform.png" alt="运行时能力加载与六视图平台"><div class="cap">论文架构图 · 14 工具按 A6/B5/C2/D1 分组、四道独立准入闸、六视图与 additive HTTP 表面。</div></div>
+      <div><img src="../../paper/figures/figS2_platform.png" alt="运行时能力加载与六视图平台"><div class="cap">论文架构图 · 14 工具按 A6/B5/C2/D1 分组、四道独立准入闸、六视图与 additive HTTP 表面。</div></div>
     </div>
   </section>
 
@@ -383,24 +383,24 @@ v5  首次把 platform/ 代码实体与 cap 治理条件
   });
 
   var G=[
-    {s:'paper/figures/fig1_framework.png',t:'L0–L3 证据闸门架构',c:'候选可被评估但永不被静默提升；治理脊为契约、台账与签核。',k:'process',tag:'过程 · 架构'},
-    {s:'paper/figures/fig4_tautologies.png',t:'三个恒真判据被证伪',c:'覆盖率 0.899549 对零信息预测器逐位相同；创新判据 84.38% 假阳性。',k:'result',tag:'结果 · 证伪'},
-    {s:'docs/promo/card2_journey.png',t:'五轮迭代收敛之路',c:'R129→R133，黄金集 10→86 批、RMSE 收敛至 2.0–2.4%。',k:'card',tag:'浅色 · 过程卡'},
-    {s:'paper/figures/figS3_lifecycle.png',t:'证据生命周期（167 轮）',c:'移植标定 → 判据证伪 → 可辨识性 → A/B NO_GO → 运行时加载。',k:'process',tag:'过程 · 时间线'},
-    {s:'paper/figures/fig10_evidence_matrix.png',t:'可执行证据矩阵与效应量',c:'129 门检、实现路径不变性、147 份 evidence JSON 等持久证据清单。',k:'result',tag:'结果 · 矩阵'},
-    {s:'runs/report_assets/fig1_rmse_evolution.png',t:'A 档产量 RMSE 逐层演进',c:'70.95% → 37.40% → 32.57% → 16.18% → 7.28% → 4.48%。',k:'result',tag:'结果 · 收敛'},
-    {s:'paper/figures/fig12_pfd.png',t:'工艺流程图 PFD',c:'R-101 100,000 L、33 态刚性 ODE；橙框为已撤回的 Raman 与菌丝分室。',k:'process',tag:'过程 · 工艺'},
-    {s:'paper/figures/fig3_validation.png',t:'86 批产量误差与健康分级',c:'RMSE 2.3448%、86/86 ±5%；五通道 77 / 5 / 4。',k:'result',tag:'结果 · 验收'},
-    {s:'paper/figures/figS2_platform.png',t:'运行时能力加载与六视图',c:'14 工具 A6/B5/C2/D1、四道准入闸、additive HTTP 表面。',k:'process',tag:'过程 · 平台架构'},
-    {s:'docs/promo/card1_achievement.png',t:'研发成果总览（浅色成果卡）',c:'2.34% RMSE、86/86、10→86 批黄金集、R129→R133 五轮收敛。',k:'card',tag:'浅色 · 成果卡'},
-    {s:'docs/promo/card3_method.png',t:'把残差归因到物理机制',c:'黏度口径解耦、kd 数据反算、X_offline 结构收口。',k:'card',tag:'浅色 · 方法卡'},
-    {s:'docs/promo/card4_platform.png',t:'当场改参数 当场出轨迹',c:'浅色成果卡内嵌 serve.py 在 8770 的真实首屏截图。',k:'card',tag:'浅色 · 承载真实截图'},
-    {s:'runs/info_platform.png',t:'研发信息图 · 仿真平台章节',c:'浅色页面内嵌 R133 五视图平台的真实运行截图。',k:'card',tag:'浅色 · 承载真实截图'},
-    {s:'docs/screenshots/platform/r167_01_overview.png',t:'R167 回归总览',c:'真实运行画面：RMSE 2.34%、86/86、catastrophic 4 已登记、X 软测量双轨。',k:'dark',tag:'平台真实截图 · 深色'},
-    {s:'docs/screenshots/platform/r167_06_workbench.png',t:'R167 观察·控制工作台',c:'真实运行画面：L0–L3 四卡、A/B/C/D 14 能力、证据与边界面板。',k:'dark',tag:'平台真实截图 · 深色'},
-    {s:'docs/screenshots/platform/r167_03_batch.png',t:'R167 批次工作台',c:'真实运行画面：仿真 vs 实测轨迹、逐批参数与通道健康。',k:'dark',tag:'平台真实截图 · 深色'},
-    {s:'docs/screenshots/platform_v2/r168_01_bench.png',t:'R168 仿真台',c:'真实运行画面：工况选择、97 项参数覆盖、40 通道 / 0.2 h 说明。',k:'dark',tag:'平台真实截图 · 深色'},
-    {s:'docs/screenshots/platform_v2/r168_09_scan_2d.png',t:'R168 参数扫描 2D',c:'真实运行画面：μx × μp 热力图，失败点显式标注且不参与统计。',k:'dark',tag:'平台真实截图 · 深色'}
+    {s:'../../paper/figures/fig1_framework.png',t:'L0–L3 证据闸门架构',c:'候选可被评估但永不被静默提升；治理脊为契约、台账与签核。',k:'process',tag:'过程 · 架构'},
+    {s:'../../paper/figures/fig4_tautologies.png',t:'三个恒真判据被证伪',c:'覆盖率 0.899549 对零信息预测器逐位相同；创新判据 84.38% 假阳性。',k:'result',tag:'结果 · 证伪'},
+    {s:'../../docs/promo/card2_journey.png',t:'五轮迭代收敛之路',c:'R129→R133，黄金集 10→86 批、RMSE 收敛至 2.0–2.4%。',k:'card',tag:'浅色 · 过程卡'},
+    {s:'../../paper/figures/figS3_lifecycle.png',t:'证据生命周期（167 轮）',c:'移植标定 → 判据证伪 → 可辨识性 → A/B NO_GO → 运行时加载。',k:'process',tag:'过程 · 时间线'},
+    {s:'../../paper/figures/fig10_evidence_matrix.png',t:'可执行证据矩阵与效应量',c:'129 门检、实现路径不变性、147 份 evidence JSON 等持久证据清单。',k:'result',tag:'结果 · 矩阵'},
+    {s:'../../runs/report_assets/fig1_rmse_evolution.png',t:'A 档产量 RMSE 逐层演进',c:'70.95% → 37.40% → 32.57% → 16.18% → 7.28% → 4.48%。',k:'result',tag:'结果 · 收敛'},
+    {s:'../../paper/figures/fig12_pfd.png',t:'工艺流程图 PFD',c:'R-101 100,000 L、33 态刚性 ODE；橙框为已撤回的 Raman 与菌丝分室。',k:'process',tag:'过程 · 工艺'},
+    {s:'../../paper/figures/fig3_validation.png',t:'86 批产量误差与健康分级',c:'RMSE 2.3448%、86/86 ±5%；五通道 77 / 5 / 4。',k:'result',tag:'结果 · 验收'},
+    {s:'../../paper/figures/figS2_platform.png',t:'运行时能力加载与六视图',c:'14 工具 A6/B5/C2/D1、四道准入闸、additive HTTP 表面。',k:'process',tag:'过程 · 平台架构'},
+    {s:'../../docs/promo/card1_achievement.png',t:'研发成果总览（浅色成果卡）',c:'2.34% RMSE、86/86、10→86 批黄金集、R129→R133 五轮收敛。',k:'card',tag:'浅色 · 成果卡'},
+    {s:'../../docs/promo/card3_method.png',t:'把残差归因到物理机制',c:'黏度口径解耦、kd 数据反算、X_offline 结构收口。',k:'card',tag:'浅色 · 方法卡'},
+    {s:'../../docs/promo/card4_platform.png',t:'当场改参数 当场出轨迹',c:'浅色成果卡内嵌 serve.py 在 8770 的真实首屏截图。',k:'card',tag:'浅色 · 承载真实截图'},
+    {s:'../../runs/info_platform.png',t:'研发信息图 · 仿真平台章节',c:'浅色页面内嵌 R133 五视图平台的真实运行截图。',k:'card',tag:'浅色 · 承载真实截图'},
+    {s:'../../docs/screenshots/platform/r167_01_overview.png',t:'R167 回归总览',c:'真实运行画面：RMSE 2.34%、86/86、catastrophic 4 已登记、X 软测量双轨。',k:'dark',tag:'平台真实截图 · 深色'},
+    {s:'../../docs/screenshots/platform/r167_06_workbench.png',t:'R167 观察·控制工作台',c:'真实运行画面：L0–L3 四卡、A/B/C/D 14 能力、证据与边界面板。',k:'dark',tag:'平台真实截图 · 深色'},
+    {s:'../../docs/screenshots/platform/r167_03_batch.png',t:'R167 批次工作台',c:'真实运行画面：仿真 vs 实测轨迹、逐批参数与通道健康。',k:'dark',tag:'平台真实截图 · 深色'},
+    {s:'../../docs/screenshots/platform_v2/r168_01_bench.png',t:'R168 仿真台',c:'真实运行画面：工况选择、97 项参数覆盖、40 通道 / 0.2 h 说明。',k:'dark',tag:'平台真实截图 · 深色'},
+    {s:'../../docs/screenshots/platform_v2/r168_09_scan_2d.png',t:'R168 参数扫描 2D',c:'真实运行画面：μx × μp 热力图，失败点显式标注且不参与统计。',k:'dark',tag:'平台真实截图 · 深色'}
   ];
   var CATS=[['all','全部'],['process','过程图'],['result','结果图'],['card','浅色成果卡 / 信息图'],['dark','平台真实截图']];
   var active='all',gal=document.getElementById('gallery'),fi=document.getElementById('filters');
