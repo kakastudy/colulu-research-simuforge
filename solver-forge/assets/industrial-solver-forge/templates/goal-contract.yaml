@@ -1,0 +1,133 @@
+# =============================================================================
+# goal-contract.yaml —— 目标契约（阶段 2 的唯一用户审查点）
+#
+# 用途：把"用户没说"变成"用户签过字"。本文件冻结之前不写第一行求解器代码（公理 A1 契约先行）。
+# 字段与 references/02-solver-rd-workflow.md §3「目标审查卡」一一对应（A 文档 §3.2 已操作化）。
+# 纪律：不写"提高精度""趋势基本一致"这类不可判定的句子；每条都要能被一次 run 的 metrics 判真伪。
+# 冻结后改任何一条 = 升 contractVersion 并重跑证据，不许就地改。
+# =============================================================================
+
+contractVersion: 1
+domain: "<your-domain>"                  # 与 domain.json 的 id、plant.domain、spec.domain 同词表
+status: draft                            # draft | frozen（frozen 之后只增不改）
+
+# 品牌与归口（references/16-naming-and-branding.md）：每个系统都是一个 SimDex 系统。
+system:
+  brand: "SimDex"
+  expansion: "Simulation & Intelligent Model-based Decision EXecution"
+  name: "<系统名称>"                      # ≤20 汉字，不带版本号
+  slug: "simdex-<domain>"                 # 进 URL / service id / 审计 ref / 工作台记录 id
+  title: "SimDex：Simulation & Intelligent Model-based Decision EXecution · <系统名称>"
+  logo: "simdex-logo.jpg"                 # 唯一合法素材，随模板分发
+
+goalSentence: >-
+  在 <domain> 下为 <变量或位置> 交付一个求解器 <新版本号>，使 gate 在 <k>=2 个互异工况上 pass，
+  且 falsePositive = 0；只写 candidate/，promote 只能人工发起。
+
+# ① 任务推断 —— Agent 对"你要我做什么"的一句话复述。用户先纠正这句，再谈数据与门槛。
+taskInference: >-
+  <从哪些可观测输入反演什么隐含状态/轨迹/终点指标；写清"输入是什么、输出是什么、放弃了什么">
+
+# ② 数据 —— 数据的边界就是结论的边界
+data:
+  sources:
+    - path: "<数据集路径或登记后的 datasetId>"
+      rows: <行数>
+      duration: "<时长，例如 72 h>"
+      sampling: "<采样间隔，例如 5 s>"
+      columns: ["<列名 1>", "<列名 2>"]
+      sourceType: internal               # internal | public（没有 public 数据 → 成熟度封顶 TESTED）
+  propertiesLibrary: "<拟引入的物性/常数库与版本；没有就写 none>"
+  datasetHash: null                      # 登记数据集后回填，别手抄
+  knownGaps:
+    - "<缺测通道 / 断点段 / 单位不一致 / 采样率不一致>"
+  noiseFloor:                            # 噪声底是阈值之母，必须逐通道标定
+    "<metric 名>": "<sigma 或标定方法>"
+
+# ③ 分段预判 —— 分段要有物理或数学依据，不许只按等长切
+segmentForecast:
+  segmentCount: <K>
+  segments:
+    - id: "<seg-1>"
+      mechanism: "<该段主导的物理机制>"
+      anchor: "<锚点依据：曲率极值 / 相变 / 无量纲阈值>"
+  continuity: "<边界 C0 与 C1 的条件；不满足必须给出相变潜热之类的物理解释>"
+
+# ④ 输出目标
+outputTarget:
+  kind: "<隐含状态 | 轨迹积分 | 批次终点指标>"
+  variables: ["<变量名 1>", "<变量名 2>"]
+  cadence: "<每步输出 / 每 N 帧输出>"
+  errorBandRequired: true                # 预测必须成对给误差带，否则不得进告警、不得画实线
+
+# ⑤ 机理底座
+mechanismBase:
+  paradigm: "<P1..P7>"                   # 范式编号，判别树见 references/11-multi-domain.md
+  equations:
+    - "<方程族名称，或 first_principles.md 里的条目 id>"
+  solver: "<显式 Euler 子步 / 隐式 / 稳态求解 / 有界参数反演>"
+  operator: "explicit_euler"
+  assumptions:                           # 每条假设都要有失效条件，否则等于没写
+    - "<假设 + 它在什么工况下失效>"
+
+# ⑥ 业务目标 —— 必须能被某个 metrics 键判读，不能只有形容词
+businessGoal: >-
+  <收率 / 能耗 / 周期 / 排放 / 安全裕度：写清"哪个指标、从多少到多少、在多长的窗口内">
+
+# ⑦ 评估体系 —— 统计 + 守恒 + 收敛 + 外推，四维缺一不可
+evaluation:
+  statistical: ["<RMSE_xxx>", "<MAE_xxx>"]
+  conservation: ["<residual_metric>"]
+  convergence: ["<残差随迭代的饱和判据：连续 K 轮变化趋零>"]
+  extrapolation: ["<允许外推的包线范围与超界后的处置>"]
+  splitPolicy: "time-block"              # 时间块切分；随机切时间序列 = 时间泄漏
+  falsePositiveTarget: 0                 # 误报目标写数字，不写"尽量少"
+
+# ⑧ 门槛与依据 —— 每条门槛必须写依据：历史基线 / 热力学极限 / 工艺规范
+thresholds:
+  - id: "energy_conserved"
+    metric: "<residual_metric>"
+    op: "<="
+    value: 0.02
+    basis: "占位：2e-2 是 references/06 的通用起点，必须按本领域噪声底与规范重标"
+    required: true
+  - id: "<accuracy_gate>"
+    metric: "<rmse_metric>"
+    op: "<="
+    value: 1
+    basis: "<依据：哪次运行 / 哪条规范 / 哪个物理极限>"
+    required: true
+
+# ⑨ 约束与安全边界 —— 硬约束写进 prompt，别指望执行体自觉
+constraints:
+  physical:
+    - "<浓度 ∈ [0,1] / 温度上限 / 设备能力 / 第二定律>"
+  process:
+    - "禁止修改领域包的单位、量纲与守恒阈值"
+    - "禁止调高任何硬门禁阈值以通过判定"
+    - "只允许写 draft/ 与 candidate/；stable/ 只读"
+  safety:
+    - "<停机 / 联锁 / 安全盾条件；任何自动化不得覆盖 shield 级动作>"
+    - "confirm 级动作只能由人确认，超时一律 safe-hold"
+  evidence:
+    - "gateEvidence.hash 必须等于该次 gate 返回的 metricsHash"
+    - "≥2 个互异工况，且告警落点互不相同；单工况不得下结论"
+    - "promote 只能由人工会话发起；Agent 不得自称已 promote，不得伪造 actor"
+
+# ⑩ 策略初判
+strategy:
+  path: pure-mechanism                   # pure-mechanism | mechanism+small-data | exploratory-identification
+  firstStep: "<零阶基线是什么：理想反应器 / 集中参数 / 稳态解>"
+  escalationRule: "<什么条件下才允许升到 L3/L4；用 ML 必须先交白盒机理极限证明，且只能灰盒>"
+  stopRule: "真收敛 / 达到理论极限 / 预算耗尽且交付历史最优 + 归因报告（三者之外不许停）"
+
+# ⑪ 不做之事 —— 验收时最容易吵架的一节，先写下来
+outOfScope:
+  - "<不做的事 1：例如 不做多相流，只做集总两相>"
+  - "<不做的事 2：例如 不做在线优化，只做状态估计>"
+  - "<不做的事 3：例如 不改动现有 DCS 回路与联锁逻辑>"
+
+# 冻结字段 —— 人签字的地方；自动会话不得填写这两个字段
+frozenAt: null                           # ISO-8601，例如 2026-01-01T00:00:00Z；null = 未冻结
+approvedBy: null                         # 批准人（人名/工号）；null = 未批准
+freezeNote: null                         # 冻结依据：哪次会议 / 哪份需求 / 哪条评审意见

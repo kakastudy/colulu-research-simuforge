@@ -1,0 +1,26 @@
+# dsh-skill-industrial-solver bundle patch.
+#
+# ONE insertion, over the composed profile:
+#
+#   skill-industrial-solver   a Host-only row. `dsh-skill-office` and
+#                             `dsh-skill-domain-solver` establish the shape: the
+#                             `skill` REGISTRY stays in the host plane and is
+#                             host+per-scope layered, so a deployment-level row
+#                             registers its provider into the global layer and
+#                             every agent scope then reads it in the merged
+#                             catalog. This row therefore adds the
+#                             `industrial-solver-forge` skill to every mode, and
+#                             touches no other entry.
+#
+# The row carries no `config`; `lib/index.js` defaults `assetRoot` to the
+# `assets/industrial-solver-forge` directory shipped beside it. Declare
+# `config: { assetRoot: <absolute dir> }` only to serve the skill body from
+# elsewhere.
+#
+# NOTE: the row id must not reuse an official row id (`skill`, `skill-filesystem`,
+# `tool-skill`, `planning`, `compaction`, `delegation`, ...) — the desktop
+# composition overrides/disabled by id.
+
+- insert:
+    - id: skill-industrial-solver
+      name: dsh-skill-industrial-solver

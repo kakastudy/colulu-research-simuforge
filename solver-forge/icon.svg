@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Industrial Solver Forge">
+  <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 40 L9 16 L15 11 L21 16 L21 40" />
+    <path d="M9 40 L21 40" />
+    <path d="M27 40 L27 14" />
+    <path d="M41 40 L41 14" />
+    <path d="M27 22 L41 22" />
+    <path d="M27 32 L41 32" />
+    <path d="M30.5 27 L33.5 30 L38.5 24" />
+  </g>
+  <circle cx="15" cy="10" r="2.6" fill="currentColor" />
+</svg>

@@ -1,0 +1,33 @@
+{
+  "S1": [
+    { "id": "no_nan_inf", "check": "no_nan_inf", "required": true },
+    { "id": "<declared_state_reported>", "metric": "<state_var_1>", "op": ">=", "value": -1000000, "required": true },
+    { "id": "<declared_output_reported>", "metric": "<output_var_1>", "op": ">=", "value": -1000000, "required": false }
+  ],
+  "S2": [
+    { "id": "energy_conserved", "check": "conservation_residual", "metric": "<residual_metric>", "op": "<=", "value": 0.02, "required": true },
+    { "id": "mass_conserved", "check": "conservation_residual", "metric": "<mass_residual_metric>", "op": "<=", "value": 0.001, "required": false },
+    { "id": "<baseline_bounded>", "metric": "<bounded_metric>", "op": "<=", "value": 1000000, "required": true }
+  ],
+  "S3": [
+    { "id": "<rmse_main>", "metric": "<rmse_metric>", "op": "<=", "value": 1, "required": true },
+    { "id": "<mae_main>", "metric": "<mae_metric>", "op": "<=", "value": 1, "required": false },
+    { "id": "false_positive_zero", "metric": "<false_positive_metric>", "op": "<=", "value": 0, "required": true }
+  ],
+  "S4": [
+    { "id": "<rmse_holdout>", "metric": "<holdout_rmse_metric>", "op": "<=", "value": 1, "required": true },
+    { "id": "<rmse_alt_scenario>", "metric": "<scenario_rmse_metric>", "op": "<=", "value": 1, "required": true },
+    { "id": "no_regression_vs_baseline", "metric": "<regression_ratio_metric>", "op": "<=", "value": 1.2, "required": true }
+  ],
+  "S5": [
+    { "id": "grid_independence", "check": "grid_independence", "tol": 0.01, "required": true },
+    { "id": "topology_readable", "check": "topology_readability", "maxCrossings": 12, "required": true },
+    { "id": "no_nan_inf_s5", "check": "no_nan_inf", "required": true },
+    { "id": "<extrapolation_bounded>", "metric": "<bounded_metric>", "op": "<=", "value": 1000000, "required": true }
+  ],
+  "S6": [
+    { "id": "no_nan_inf_final", "check": "no_nan_inf", "required": true },
+    { "id": "<replay_identical>", "metric": "<replay_determinism_metric>", "op": "<=", "value": 0, "required": true },
+    { "id": "<knowledge_conflict_resolved>", "metric": "<param_1>", "op": ">=", "value": 0.000001, "required": false, "knowledgeKey": "<knowledge_layer>.<knowledge_key>" }
+  ]
+}

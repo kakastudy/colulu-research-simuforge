@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Skill 体系 · industrial-solver-forge</title>
+<style>
+  :root{
+    --ink:#0b1220; --body:#334155; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+    --accent:#1d4ed8; --accent-soft:#eff6ff; --ok:#047857; --ok-soft:#ecfdf5;
+    --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c; --bad-soft:#fef2f2;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{font:14px/1.65 "Inter","Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--body);-webkit-font-smoothing:antialiased}
+  .page{width:1440px;margin:0 auto;padding:52px 64px 64px;background:#fff}
+  h1{font-size:38px;line-height:1.2;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em;font-weight:700}
+  h2{font-size:19px;color:var(--ink);margin:0;font-weight:650}
+  h3{font-size:14px;color:var(--ink);margin:0 0 6px;font-weight:650}
+  p{margin:0 0 8px}
+  code,.mono{font-family:var(--mono);font-size:12.5px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .brand img{height:44px;width:auto;border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px}
+  .brand .name{font-size:15px;font-weight:650;color:var(--ink)}
+  .brand .name span{color:var(--muted);font-weight:400}
+  .lede{font-size:16px;max-width:900px}
+  .meta{text-align:right;font-size:12px;color:var(--muted);min-width:230px}
+  .meta b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+  .sec{margin-top:36px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .num{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 7px;letter-spacing:.06em}
+  .sec-note{font-size:12.5px;color:var(--muted);margin-left:auto}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g6{grid-template-columns:repeat(6,1fr)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+  .card.soft{background:var(--soft)}
+  table{width:100%;border-collapse:collapse;font-size:12.8px}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--soft)}
+  td.k{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+  td.t{color:var(--ink);font-weight:600;white-space:nowrap}
+  .chip{display:inline-block;font-size:11.5px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;margin:0 4px 4px 0}
+  .chip.ok{color:var(--ok);border-color:#a7f3d0;background:var(--ok-soft)}
+  .chip.bad{color:var(--bad);border-color:#fecaca;background:var(--bad-soft)}
+  .chip.warn{color:var(--warn);border-color:#fde68a;background:var(--warn-soft)}
+  .chip.acc{color:var(--accent);border-color:#bfdbfe;background:var(--accent-soft)}
+  /* loading tiers */
+  .tiers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .tier{border:1px solid var(--line);border-radius:10px;padding:14px;position:relative;background:#fff}
+  .tier .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .tier .h b{font-size:14px;color:var(--ink)}
+  .tier .h span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .tier p{font-size:12.5px;margin:0 0 6px}
+  .tier .files{font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:6px 8px}
+  .tier.t1{border-top:3px solid #1d4ed8} .tier.t2{border-top:3px solid #3b82f6} .tier.t3{border-top:3px solid #60a5fa}
+  .bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .k{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .k .v{font-family:var(--mono);font-size:20px;color:var(--ink);line-height:1.2}
+  .k .l{font-size:11px;color:var(--muted);margin-top:2px}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:12px 14px;font-size:13px}
+  .callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .callout b{color:var(--ink)}
+  .foot{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+  .foot .r{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div>
+      <div class="brand">
+        <img src="assets/simdex-logo.jpg" alt="SimDex">
+        <div class="name">SimDex <span>· Simulation &amp; Intelligent Model-based Decision EXecution</span></div>
+      </div>
+      <h1>Skill 体系：一个入口，十七篇深水区，五道可执行的门</h1>
+      <div class="lede">Skill 不是一段提示词。<br>
+      它 = <b>可执行的方法论 + 可复制的骨架 + 可校验的判据 + 可运行的探针</b>；
+      做不到这四件事的"技能"，只是把文档塞进了上下文。</div>
+    </div>
+    <div class="meta">
+      <b>图 3 / 4 · Skill 体系</b>
+      三层加载 · 17 篇路由 · 6 个脚本<br>
+      34 条离线断言 · 两种分发形态<br>
+      industrial-solver-forge v1.1.0
+    </div>
+  </div>
+
+  <!-- 三层加载 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">A</span><h2>三层加载：常驻的只有 244 行，其余按需</h2>
+      <span class="sec-note">把 9600 行一次性灌进上下文，等于什么都没读进去</span></div>
+    <div class="tiers">
+      <div class="tier t1">
+        <div class="h"><b>① 入口 · 常驻</b><span>SKILL.md · 244 行</span></div>
+        <p>触发条件、五条公理、十步路径、路由表、逼近阶梯一页、工具映射、硬门禁、反模式、品牌规范。</p>
+        <div class="files">skill(name="industrial-solver-forge")</div>
+        <div class="bar"><i style="width:3%"></i></div>
+        <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0">占全部内容的 3%。只写"去哪拿、怎么判"，不写可以直接跑的东西。</p>
+      </div>
+      <div class="tier t2">
+        <div class="h"><b>② 深水区 · 按需</b><span>references/ · 17 篇 · 4903 行</span></div>
+        <p>某一环节到底怎么做：协议字段、门禁 schema、迭代七步、六个坑、九个领域卡片、案例解剖。</p>
+        <div class="files">references/05-solver-protocol.md</div>
+        <div class="bar"><i style="width:51%"></i></div>
+        <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0">占 51%。什么时候读哪篇由入口的路由表决定，不靠猜。</p>
+      </div>
+      <div class="tier t3">
+        <div class="h"><b>③ 执行层 · 用到才开</b><span>templates / schemas / scripts / examples</span></div>
+        <p>15 个可复制骨架、4 份 schema、6 个脚本、1 个真跑通的示例。它们不是文档，是**可运行/可校验**的东西。</p>
+        <div class="files">node scripts/verify-determinism.mjs --solver …</div>
+        <div class="bar"><i style="width:46%"></i></div>
+        <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0">占 46%。判据在这里从"说法"变成"命令退出码"。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 路由 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">B</span><h2>十七篇路由表：每篇只回答一个问题</h2>
+      <span class="sec-note">SKILL.md 里有一张同样的表——"我在干什么 → 读哪篇"</span></div>
+    <div class="grid g2">
+      <div class="card" style="padding:8px 12px">
+        <table>
+          <tr><th style="width:52px">编号</th><th>篇名</th><th style="width:46%">什么时候读</th></tr>
+          <tr><td class="k">00</td><td class="t">quickstart</td><td>30 分钟跑通最小闭环（含全部实测输出）</td></tr>
+          <tr><td class="k">01</td><td class="t">mental-model</td><td>刚接手，要一口气看懂四层两链与七不变式</td></tr>
+          <tr><td class="k">02</td><td class="t">solver-rd-workflow</td><td>排研发计划、定阶段与门禁、写审查卡</td></tr>
+          <tr><td class="k">03</td><td class="t">small-data-first-principles</td><td>数据很少、参数辨不出来、不知道该升哪一阶</td></tr>
+          <tr><td class="k">04</td><td class="t">domain-contract</td><td>要写 domain.json、指标名对不上、要换领域</td></tr>
+          <tr><td class="k">05</td><td class="t">solver-protocol</td><td>写求解器、协议报错、入口起不来、重放不一致</td></tr>
+          <tr><td class="k">06</td><td class="t">gates-and-evidence</td><td>过门禁、追证据、被 gate_evidence_mismatch 拦</td></tr>
+          <tr><td class="k">07</td><td class="t">iteration-and-promote</td><td>版本迭代、交交接包、promote 与回滚</td></tr>
+          <tr><td class="k">08</td><td class="t">simulation-system</td><td>做服务层与帧流、看懂"看不见"这类故障</td></tr>
+        </table>
+      </div>
+      <div class="card" style="padding:8px 12px">
+        <table>
+          <tr><th style="width:52px">编号</th><th>篇名</th><th style="width:46%">什么时候读</th></tr>
+          <tr><td class="k">09</td><td class="t">ui-and-layout</td><td>界面塞满抓不住重点、面板叠压、要做验收探针</td></tr>
+          <tr><td class="k">10</td><td class="t">platform-pitfalls</td><td>启动弹黑窗、批处理 255、端口写死、产物陈旧</td></tr>
+          <tr><td class="k">11</td><td class="t">multi-domain</td><td>把整套东西搬到另一个行业（含九张领域卡片）</td></tr>
+          <tr><td class="k">12</td><td class="t">agent-orchestration</td><td>多 Agent 协作、防"完成幻觉"、写作用域分离</td></tr>
+          <tr><td class="k">13</td><td class="t">case-boiler</td><td>想看真跑通的完整案例（含 15 张故障卡）</td></tr>
+          <tr><td class="k">14</td><td class="t">antipatterns</td><td>自查"我是不是正在犯典型错误"</td></tr>
+          <tr><td class="k">15</td><td class="t">checklists</td><td>要交付了，逐条打勾（含 43 条术语表）</td></tr>
+          <tr><td class="k">16</td><td class="t">naming-and-branding</td><td>起名、放 logo、统一 SimDex 品牌与归口</td></tr>
+          <tr><td class="k">—</td><td class="t">（合计）</td><td><b>17 篇 · 4903 行 · 每篇 130–400 行</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 资产 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">C</span><h2>六类资产：文档只占一半，另一半是可跑的东西</h2>
+      <span class="sec-note">技能正文合计 9611 行（含模板、脚本、示例、自检）</span></div>
+    <div class="kpi">
+      <div class="k"><div class="v">17</div><div class="l">参考文档 · 4903 行</div></div>
+      <div class="k"><div class="v">15</div><div class="l">骨架模板（含品牌素材）</div></div>
+      <div class="k"><div class="v">4</div><div class="l">JSON Schema</div></div>
+      <div class="k"><div class="v">6</div><div class="l">可执行脚本（5 门 + 脚手架）</div></div>
+      <div class="k"><div class="v">1</div><div class="l">真跑通示例（含 README）</div></div>
+      <div class="k"><div class="v">34</div><div class="l">离线自检断言（A–H 段）</div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h3>五个可执行的门 + 一个脚手架 <span class="tag">每道都回答一个"我凭什么信"</span></h3>
+        <table>
+          <tr><td class="k">probe-metrics</td><td>三层同名：域声明 / 求解器上报 / 门禁引用，双向差集必须为空</td></tr>
+          <tr><td class="k">verify-determinism</td><td>重放逐位一致 + 检查点续跑等价 + 非法时序被拒</td></tr>
+          <tr><td class="k">check-line-endings</td><td>批处理 LF-only 预检（cmd.exe 会以 255 退出）</td></tr>
+          <tr><td class="k">audit-formula</td><td>公式-代码同名审计（<b>明示边界</b>：只是同名，不是正确性证明）</td></tr>
+          <tr><td class="k">check-branding</td><td>SimDex 命名、logo 字节哈希、禁用拼法、alt、slug</td></tr>
+          <tr><td class="k">scaffold</td><td>新领域脚手架：先生成"故意傻"的求解器，把契约打通</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>自检 A–H：连"插件会不会静默消失"都测了</h3>
+        <table>
+          <tr><td class="k">A</td><td>包清单 / bundle patch（恰一行 insert）/ locale 三者一致</td></tr>
+          <tr><td class="k">B</td><td>SKILL.md 无 BOM、frontmatter 合法、17 篇齐全、<b>markdown 死链为 0</b></td></tr>
+          <tr><td class="k">C</td><td>JSON 可解析；四份 schema 是 draft-07；示例自洽</td></tr>
+          <tr><td class="k">D</td><td>provider 注册形态正确；<b>坏掉的 SKILL.md 必须 fail loud</b>（变异检查）</td></tr>
+          <tr><td class="k">E</td><td>真起子进程跑示例求解器：五操作、有限性、守恒、双跑一致、续跑等价</td></tr>
+          <tr><td class="k">F</td><td>所有 .cmd/.bat/.vbs 是 CRLF</td></tr>
+          <tr><td class="k">G</td><td>模板过工作台结构规则（center 恰一个 process-flow、端口必须已声明…）</td></tr>
+          <tr><td class="k">H</td><td>logo 字节+哈希、命名教学完整、代码无禁用拼法</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分发 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">D</span><h2>两种分发形态：目录形态零风险，bundle 形态可进 profile</h2>
+      <span class="sec-note">同一份技能正文，两种装载路径</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>① 目录形态（推荐）<span class="chip ok">零 JS · 零重启 · 可逆</span></h3>
+        <p style="font-size:12.5px">DSH 的文件系统技能提供者自动发现 <code>~/.agents/skills/&lt;name&gt;/SKILL.md</code>：</p>
+        <div class="frame" style="border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:10px 12px;font-family:var(--mono);font-size:11.5px">
+          powershell -File scripts/install.ps1<br>
+          powershell -File scripts/install.ps1 -Force<br>
+          powershell -File scripts/uninstall.ps1
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">
+          前置校验 BOM / frontmatter / name 一致性；装完自动跑自检；
+          卸载前先核对 SKILL.md 的 name，删错目录会被拒绝。</p>
+      </div>
+      <div class="card">
+        <h3>② bundle 形态<span class="chip warn">需完全退出应用</span></h3>
+        <p style="font-size:12.5px">注册进 profile 组合，所有模式可见（<code>package.json</code> + <code>cordis.patch.yml</code> + <code>lib/index.js</code>）：</p>
+        <div style="border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:10px 12px;font-family:var(--mono);font-size:11.5px">
+          dsh plugin --profile &lt;profile&gt; add "link:&lt;绝对路径&gt;"
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">
+          provider 只做三件事：<code>registerProvider</code> / <code>list()</code> 便宜 / <code>get()</code> 才读正文。
+          <b>做到 fail-loud</b>：frontmatter 不合法就抛错——provider 抛错只会被 warn 跳过，技能会静默消失，这是最贵的失败模式。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 不做 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">E</span><h2>明确不做的事：边界写清楚，比功能列表更长</h2>
+      <span class="sec-note">"看起来很全"是幻觉的另一种形态</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <table>
+          <tr><th style="width:34%">不做</th><th>原因与替代</th></tr>
+          <tr><td class="t">不内置 CasADi / CoolProp / Cantera</td><td>本机未必装得上；改为"有库走库、无库走纯 stdlib/numpy 退路"，并在骨架注释里标降级点</td></tr>
+          <tr><td class="t">不伪造加密令牌</td><td>声明了做不到的机制比没机制更危险；改为文件化审批 + 角色分离，<b>明说是流程级</b></td></tr>
+          <tr><td class="t">不提供 promote 工具</td><td>人守门是架构级隔离；给了通道，证据链就失效</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <table>
+          <tr><th style="width:34%">不做</th><th>原因与替代</th></tr>
+          <tr><td class="t">不发明第五种状态</td><td>done / needs-review / failed / degraded 四档够用，第五档必然被用来"含糊成功"</td></tr>
+          <tr><td class="t">不写死任何领域阈值</td><td>阈值属于领域实例；只在示例/模板里以 EXAMPLE 身份出现，并集中在 domain.json</td></tr>
+          <tr><td class="t">不说"已验证"</td><td>没有公开数据就封顶 TESTED；"内部数据验过"叫 TESTED，不叫 VALIDATED</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="callout bad" style="margin-top:12px">
+      <b>一句话：</b>技能的可信度不来自它写了多少，而来自"它有五道门 + 一个脚手架，每道都能在你的机器上跑出退出码"。
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>SimDex · Skill 体系 ｜ 结构与断言来自 industrial-solver-forge 仓库本体（<code>selftest/run-tests.mjs</code> 34 条全绿）</div>
+    <div class="r">skill · v1.1.0</div>
+  </div>
+</div>
+</body>
+</html>

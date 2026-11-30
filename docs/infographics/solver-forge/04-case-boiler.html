@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>成果 · SimDex 锅炉燃烧决策支持系统</title>
+<style>
+  :root{
+    --ink:#0b1220; --body:#334155; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+    --accent:#1d4ed8; --accent-soft:#eff6ff; --ok:#047857; --ok-soft:#ecfdf5;
+    --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c; --bad-soft:#fef2f2;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{font:14px/1.65 "Inter","Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--body);-webkit-font-smoothing:antialiased}
+  .page{width:1440px;margin:0 auto;padding:52px 64px 64px;background:#fff}
+  h1{font-size:38px;line-height:1.2;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em;font-weight:700}
+  h2{font-size:19px;color:var(--ink);margin:0;font-weight:650}
+  h3{font-size:14px;color:var(--ink);margin:0 0 6px;font-weight:650}
+  p{margin:0 0 8px}
+  code,.mono{font-family:var(--mono);font-size:12.5px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .brand img{height:44px;width:auto;border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px}
+  .brand .name{font-size:15px;font-weight:650;color:var(--ink)}
+  .brand .name span{color:var(--muted);font-weight:400}
+  .lede{font-size:16px;max-width:920px}
+  .meta{text-align:right;font-size:12px;color:var(--muted);min-width:240px}
+  .meta b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+  .sec{margin-top:36px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .num{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 7px;letter-spacing:.06em}
+  .sec-note{font-size:12.5px;color:var(--muted);margin-left:auto}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g6{grid-template-columns:repeat(6,1fr)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+  .card.soft{background:var(--soft)}
+  table{width:100%;border-collapse:collapse;font-size:12.6px}
+  th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--soft)}
+  td.k{font-family:var(--mono);font-size:11.5px;color:var(--ink);white-space:nowrap}
+  td.n{text-align:right;font-family:var(--mono);font-size:12px}
+  .chip{display:inline-block;font-size:11.5px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;margin:0 4px 4px 0}
+  .chip.ok{color:var(--ok);border-color:#a7f3d0;background:var(--ok-soft)}
+  .chip.bad{color:var(--bad);border-color:#fecaca;background:var(--bad-soft)}
+  .chip.warn{color:var(--warn);border-color:#fde68a;background:var(--warn-soft)}
+  .chip.acc{color:var(--accent);border-color:#bfdbfe;background:var(--accent-soft)}
+  .kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .k{border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .k .v{font-family:var(--mono);font-size:21px;color:var(--ink);line-height:1.15}
+  .k .v small{font-size:12px;color:var(--muted);font-family:inherit}
+  .k .l{font-size:11px;color:var(--muted);margin-top:3px}
+  /* chain */
+  .chain{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:stretch}
+  .cn{border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:#fff}
+  .cn .id{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .cn .t{font-size:12px;color:var(--ink);font-weight:600;margin:2px 0 4px;line-height:1.3}
+  .cn .m{font-size:10.5px;color:var(--muted);line-height:1.45}
+  .cn.hi{border-color:#bfdbfe;background:var(--accent-soft)}
+  /* screenshots */
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .shot img{display:block;width:100%;height:auto}
+  .cap{border-top:1px solid var(--line);background:var(--soft);padding:8px 11px;font-size:11.5px;color:var(--body);line-height:1.5}
+  .cap b{color:var(--ink);display:block;font-size:12px;margin-bottom:1px}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:12px 14px;font-size:13px}
+  .callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .callout b{color:var(--ink)}
+  .steps{counter-reset:s;display:grid;gap:8px}
+  .step{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+  .step:before{counter-increment:s;content:counter(s);font-family:var(--mono);font-size:11px;color:#fff;background:var(--ink);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step p{font-size:12.5px;margin:0}
+  .step b{color:var(--ink)}
+  .hash{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all;line-height:1.5}
+  .foot{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+  .foot .r{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div>
+      <div class="brand">
+        <img src="assets/simdex-logo.jpg" alt="SimDex">
+        <div class="name">SimDex <span>· Simulation &amp; Intelligent Model-based Decision EXecution</span></div>
+      </div>
+      <h1>成果案例：锅炉燃烧决策支持系统</h1>
+      <div class="lede">
+        300 MW 级燃煤机组的炉膛燃烧反应器求解器（<b>15 个候选版本 / 2 个稳定版本</b>）＋架在其上的决策支持系统：<br>
+        逐帧重放 → 规则求值 → SSE 看板 → <b>版本自迭代</b>。每一个结论都能反查到 runId 与指标哈希。
+      </div>
+    </div>
+    <div class="meta">
+      <b>图 4 / 4 · 成果与自迭代</b>
+      9 节点工艺链 · 89 项帧指标<br>
+      15 版迭代 · 11 条决策规则 · 0 误报<br>
+      全流程截图来自工程自带的验收脚本
+    </div>
+  </div>
+
+  <!-- 关键数字 -->
+  <div class="sec" style="margin-top:28px">
+    <div class="kpi">
+      <div class="k"><div class="v">15 <small>+2</small></div><div class="l">候选版本 / 稳定版本</div></div>
+      <div class="k"><div class="v">89</div><div class="l">帧内指标（含 11 通道噪声尺度）</div></div>
+      <div class="k"><div class="v">6 / 6</div><div class="l">场景告警落点全部命中</div></div>
+      <div class="k"><div class="v">11</div><div class="l">决策规则（10 建议 + 1 需确认）</div></div>
+      <div class="k"><div class="v">0</div><div class="l">回测误报 / 漏报</div></div>
+      <div class="k"><div class="v">1.3e-16</div><div class="l">质量残差（阈值 1e-9）</div></div>
+    </div>
+  </div>
+
+  <!-- 链条 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">A</span><h2>工艺链条：契约 9 节点，求解器 4 个逻辑节点</h2>
+      <span class="sec-note">两者在服务层显式映射——不是错误，是"操作视角"与"计算视角"的分离</span></div>
+    <div class="chain">
+      <div class="cn"><div class="id">coal_feed</div><div class="t">给煤机</div><div class="m">煤量 / 热值<br>material</div></div>
+      <div class="cn hi"><div class="id">furnace</div><div class="t">炉膛</div><div class="m">炉膛温度（软测量）<br>燃尽度 / 沾污 φ</div></div>
+      <div class="cn hi"><div class="id">drum</div><div class="t">汽包</div><div class="m">压力 / 主汽流量<br>汽包储荷弛豫</div></div>
+      <div class="cn"><div class="id">superheater</div><div class="t">过热器</div><div class="m">主汽温度<br>减温水</div></div>
+      <div class="cn"><div class="id">reheater</div><div class="t">再热器</div><div class="m">再热汽温<br>再热吸热份额 ≈22%</div></div>
+      <div class="cn"><div class="id">economizer</div><div class="t">省煤器</div><div class="m">给水加热<br>排烟余热</div></div>
+      <div class="cn hi"><div class="id">aph</div><div class="t">空预器</div><div class="m">漏风率<br>一次/二次风</div></div>
+      <div class="cn hi"><div class="id">stack</div><div class="t">烟囱</div><div class="m">O₂/CO/CO₂/SO₂/NOx<br>排烟温度</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0">
+      <span class="chip acc">蓝底 = 求解器的 4 个逻辑节点</span>
+      <span class="chip">其余为契约层的操作节点</span>
+      <span class="chip">辅线第 9 节点：给水泵 feed_pump（onMainChain=false，给水侧起点）</span>
+      契约 9 节点与求解器 4 节点在服务层显式映射，不强行凑成 9 个状态。
+    </p>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h3>量级与时间尺度</h3>
+        <table>
+          <tr><td class="k">数据</td><td>50,091 行 × 55 列，2022 全年，10 min 均匀采样</td></tr>
+          <tr><td class="k">步长</td><td>外部 dt = 600 s；内部子步 ≤ min(20 s, 0.3τ…) </td></tr>
+          <tr><td class="k">温度锚点</td><td>给水 235 ℃ → 汽包 337 ℃ → 主汽 567 ℃ → 再热 565 ℃</td></tr>
+          <tr><td class="k">烟气</td><td>炉膛峰值 1860 K → 出口 1361 K → 排烟 123 ℃</td></tr>
+          <tr><td class="k">预测</td><td>30 / 60 min，成对给 PRED 与 PRED_RMSE</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>三态字段（因果链靠结构承载）</h3>
+        <table>
+          <tr><td class="k">material · 19</td><td>煤量、给水、主蒸汽流量、减温水、排污…</td></tr>
+          <tr><td class="k">performance · 3</td><td>炉膛温度（软测量）、燃尽度、沾污系数 φ</td></tr>
+          <tr><td class="k">operational · 5</td><td>主汽压力、主汽温度、氧量设定、CO…</td></tr>
+        </table>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">运行量异常 → 反查能力量 → 定位物质量。混在扁平列表里，告警只会说"某个数不对"。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 门禁与证据 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">B</span><h2>门禁与证据：S1–S6 逐条有判据，每个版本有哈希</h2>
+      <span class="sec-note">分级不是为了好看，是为了让每级失败定位到不同类型的错误</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>版本演进（同一判据集下）</h3>
+        <table>
+          <tr><th>指标</th><th style="text-align:right">0.1.0</th><th style="text-align:right">0.2.0</th><th style="text-align:right">0.5.0</th><th style="text-align:right">门禁</th></tr>
+          <tr><td class="k">RMSE 主蒸汽流量 t/h</td><td class="n">5.64</td><td class="n"><b>3.09</b></td><td class="n">3.0901</td><td class="n">≤7</td></tr>
+          <tr><td class="k">RMSE 排烟温度 K</td><td class="n">1.451</td><td class="n"><b>1.025</b></td><td class="n">1.0247</td><td class="n">≤2</td></tr>
+          <tr><td class="k">RMSE 主汽压力 MPa</td><td class="n">0.119</td><td class="n">0.119</td><td class="n">0.1186</td><td class="n">≤0.15</td></tr>
+          <tr><td class="k">RMSE 烟气氧量 pp</td><td class="n">0.078</td><td class="n">0.078</td><td class="n">0.0784</td><td class="n">≤0.15</td></tr>
+          <tr><td class="k">MAE 锅炉效率 pp</td><td class="n">0.043</td><td class="n">0.047</td><td class="n">0.0472</td><td class="n">≤0.15</td></tr>
+          <tr><td class="k">质量残差</td><td class="n">0</td><td class="n">0</td><td class="n">1.33e-16</td><td class="n">≤1e-9</td></tr>
+          <tr><td class="k">能量残差</td><td class="n">~4e-16</td><td class="n">~4e-16</td><td class="n">3.85e-16</td><td class="n">≤1e-6</td></tr>
+        </table>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">注意 0.2.0→0.5.0 基本持平：报告没有把"持平"包装成"持续提升"。</p>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <h3>证据链（可直接核对）</h3>
+          <table>
+            <tr><td class="k">run</td><td><code>.simuforge/runs/batch-mwvkix17-00/</code>（manifest + metrics + log）</td></tr>
+            <tr><td class="k">gate</td><td>S6 <span class="chip ok">PASS</span> · metricsHash <span class="mono">sha256:513ba8a0…219d42</span></td></tr>
+            <tr><td class="k">manifest</td><td><code>gateEvidence{stage:S6, runId, hash, metricsHash, datasetId, splitId, batchId}</code></td></tr>
+            <tr><td class="k">promote</td><td><code>promoted.json</code>：<code>{gateRun, gateHash, note}</code> + 审计行 <code>actor:"user"</code></td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>八级判据（节选）</h3>
+          <table>
+            <tr><td class="k">S1</td><td>数据质量门 PASS，0 违规</td></tr>
+            <tr><td class="k">S3</td><td>10 条精度判据（流量/压力/温度/氧量/效率/CO/CO₂/SO₂/NOx）</td></tr>
+            <tr><td class="k">S4</td><td>3、7、11 月留出整周（各 1008 步）同样达标</td></tr>
+            <tr><td class="k">S5</td><td>守恒 + 故障检出（tms / CO₂）+ 沾污观测 + 30/60 min 预测十项</td></tr>
+            <tr><td class="k">S6</td><td><code>gateEvidence.hash === metricsHash</code></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自迭代 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">C</span><h2>自迭代：一个按钮背后的七步、三种执行体、三道闸</h2>
+      <span class="sec-note">以下截图均为工程自带的验收脚本自动抓取（verify_*.mjs）</span></div>
+
+    <div class="grid g2" style="margin-bottom:12px">
+      <div class="card">
+        <h3>迭代七步（每一步都有产物与失败处理）</h3>
+        <div class="steps">
+          <div class="step"><p><b>采样窗口</b>：从实时帧环形缓冲取默认 300 帧（≈50 h）；<b>空缓冲直接报错，不猜</b>。</p></div>
+          <div class="step"><p><b>生成建议</b>：确定性再标定，或（可选）大模型建议；服务不可用则退回确定性路径并记录降级。</p></div>
+          <div class="step"><p><b>校验与限幅</b>：白名单 10 参数 → 类型与有限性 → <b>±8% 限幅</b>；被拒条数留痕。</p></div>
+          <div class="step"><p><b>新版本落盘</b>：复制基准目录再改（<code>copytree</code>，目标已存在即报错），绝不原地改。</p></div>
+          <div class="step"><p><b>改后复测</b>：同一窗口、同一口径；失败则标注"未复测"。</p></div>
+          <div class="step"><p><b>门禁判定</b>：<b>13 项</b> = 7 精度 + <b>6 项"相对基准不退化"</b>；不过则 <code>needs-review</code>，永不自动通过。</p></div>
+          <div class="step"><p><b>交接与待批准</b>：产出交接包与证据，<b>promote 只能人工</b>。</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <h3>三种执行体，同一份目标包</h3>
+          <table>
+            <tr><td class="k">本地 worker</td><td>确定性再标定，秒级；参数级门禁可逐条判</td></tr>
+            <tr><td class="k">headless 会话</td><td>一次性进程 + 事件流；模型由系统注入</td></tr>
+            <tr><td class="k">客户端会话</td><td>人眼可见、可打断；模型来自客户端配置，<b>系统无权指定</b></td></tr>
+          </table>
+          <p style="font-size:12px;margin:8px 0 0"><span class="chip acc">能力探测如实报告</span><span class="chip">不支持就明说，不猜参数</span><span class="chip">就绪信号必须来自外部证据</span></p>
+        </div>
+        <div class="callout ok">
+          <b>三道闸：</b>白名单（10 参数）→ 类型与有限性 → ±8% 限幅。
+          失败或越界一律丢弃并<b>自动退回确定性方法</b>；应用后仍要过 13 项门禁复核；最终 promote 仍然只能人。
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="shot">
+        <img src="assets/iterate.png" alt="引擎版本迭代页">
+        <div class="cap"><b>迭代控制台</b>基准版本、采样窗口、策略（数据驱动 / 大模型 / 两者）、执行体与门禁复核在同一屏；运行中锁定参数，避免"界面显示的"和"实际跑的"不一致。</div>
+      </div>
+      <div class="shot">
+        <img src="assets/iterate-v2.png" alt="迭代界面 v2">
+        <div class="cap"><b>迭代界面 v2</b>事件按角色着色（系统 / Agent / 大模型 / 采样 / 再标定 / 校验 / 门禁），结果区逐条 PASS/FAIL，变更参数 from→to 带理由。</div>
+      </div>
+      <div class="shot">
+        <img src="assets/substrate.png" alt="执行体选择">
+        <div class="cap"><b>执行体选择</b>本地 worker / 无界面会话 / 客户端会话共用同一份交接包；能力缺失（CLI 不在、桥不可用）如实显示，不给"大概能跑"。</div>
+      </div>
+      <div class="shot">
+        <img src="assets/goal-session.png" alt="Goal 会话卡片">
+        <div class="cap"><b>Goal 会话</b>objective / 现状 / 硬约束 / 完成判据四段式交接后，在本机客户端里跑起来；四条断言（sessionId、goalId、goalMode、attached）缺一即记降级。</div>
+      </div>
+    </div>
+
+    <div class="shot" style="margin-top:12px">
+      <img src="assets/acceptance.png" alt="迭代验收">
+      <div class="cap"><b>迭代验收（自动截图）</b>一次迭代的完整实验记录页：状态条（版本 x→y、执行体、模型来源、计时、门禁结论）、参数改动与理由、逐条门禁结果、落盘与追溯坐标。
+        这一页就是"我们凭什么相信这次改动"的答案。</div>
+    </div>
+  </div>
+
+  <!-- 过程与验证 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">D</span><h2>过程与验证：结果量之外，过程量才是排障入口</h2>
+      <span class="sec-note">事故复盘时"结果是什么"通常不争议，"从哪一步开始不对"才是真问题</span></div>
+    <div class="grid g2">
+      <div class="shot">
+        <img src="assets/verification-overview.png" alt="验证结果总览">
+        <div class="cap"><b>验证总览（6 面板）</b>A：RMSE 对照（初始阈值 / 修订门禁 / 实测，对数轴）· B：门禁通过矩阵（11 项）· C/D/E：主汽流量、主汽温度、排烟温度实测 vs 模型（留出周 1008 步）· F：故障注入检出时间线（残差 σ + 4σ 阈值 + 检出标记）。</div>
+      </div>
+      <div class="shot">
+        <img src="assets/verification-health.png" alt="健康守恒预测排放">
+        <div class="cap"><b>四类指标同屏</b>健康（降级计数 / NIS / CUSUM）· 守恒（质量/能量残差）· 预测（PRED30/60 与误差带）· 排放（O₂/CO/CO₂/SO₂/NOx）。硬约束与精度指标分开呈现，不混权重。</div>
+      </div>
+      <div class="shot">
+        <img src="assets/versions.png" alt="版本管理">
+        <div class="cap"><b>版本管理</b>每个版本直接显示门禁结论 + runId + 哈希；同名同版本拒绝覆盖，"只增不改"写在界面上而不是文档里。</div>
+      </div>
+      <div class="shot">
+        <img src="assets/prod.png" alt="生产运行">
+        <div class="cap"><b>生产运行</b>逐帧回放 + 告警 + 决策；模型值与实测值分字段呈现，降级显式，不拿 0 填缺口。</div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="shot">
+        <img src="assets/cfd.png" alt="CFD 热力图">
+        <div class="cap"><b>昂贵过程量</b>场级 CFD 走异步 worker + 节流（每 N 帧）+ <code>stale</code> 标记 + 降采样；重算期间旧场继续显示但明确标"过期"，不假装是新场。</div>
+      </div>
+      <div class="card">
+        <h3>保守口径：哪些结论明确不声称</h3>
+        <table>
+          <tr><td class="k">排放通道</td><td>月均值仅偏离年均 ±0.04σ、10 min 尺度 |ρ|≤0.3 → 判定<b>数据信息极限</b>，任务标记"经验证阻塞"</td></tr>
+          <tr><td class="k">变负荷</td><td>用合成 50%–130% 包络只证"数值稳定 + 守恒 + 物理界"，<b>明确不证精度</b></td></tr>
+          <tr><td class="k">汽包时间常数</td><td>10 min 分辨率下不可辨识 → 取验证段最优值并在参数表注记</td></tr>
+          <tr><td class="k">煤质</td><td>无化验单 → 门捷列夫式 + 文献区间，<b>只作先验与校核，不改已标定系数</b></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 决策与诚实对照 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">E</span><h2>上线之后：11 条规则、0 误报，以及一份不隐藏的差距表</h2>
+      <span class="sec-note">"0 误报"必须是可判定的：干净窗口 + 唯一归因</span></div>
+    <div class="grid g3">
+      <div class="card">
+        <h3>决策分级与首中即决</h3>
+        <table>
+          <tr><td class="k">advisory · 10</td><td>记审计即生效，不操动设备</td></tr>
+          <tr><td class="k">confirm · 1</td><td>必须人工确认，超时 <code>safe-hold</code></td></tr>
+          <tr><td class="k">auto</td><td><b>本系统不存在</b>（设计选择）</td></tr>
+        </table>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">逐条求值、首个命中即出结论并 break → 每帧最多一条决策，规则顺序即优先级。</p>
+      </div>
+      <div class="card">
+        <h3>回测口径</h3>
+        <table>
+          <tr><td class="k">干净窗口</td><td>全年重放 0 自然标记 → 任何标记唯一归因于注入故障</td></tr>
+          <tr><td class="k">判决</td><td><code>verdict=pass</code> ∧ <code>falsePositive=[]</code> ∧ 漏报 0</td></tr>
+          <tr><td class="k">检出延迟</td><td>tms 9 步（90 min，含 3 步预热）</td></tr>
+        </table>
+      </div>
+      <div class="card" style="border-left:3px solid #b45309">
+        <h3>六场景 · 落点互异</h3>
+        <p style="font-size:12px">基荷 / 沾污渐变 / 主汽温偏置 / CO₂ 漂移 / SO₂ 异常 / 负荷阶跃 →
+          分别落在 drum / furnace / superheater / stack / stack / drum。</p>
+        <p style="font-size:12px;color:var(--muted);margin:0"><code>verify_hotspots.mjs</code> 6/6 命中——这才叫"模型不是对什么都喊"。</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h3>诚实对照：5 项未达初始阈值，写清原因再修订</h3>
+        <table>
+          <tr><th>指标</th><th style="text-align:right">初始阈值</th><th style="text-align:right">实测</th><th style="text-align:right">修订后</th></tr>
+          <tr><td class="k">主汽压力 RMSE MPa</td><td class="n">≤0.06</td><td class="n">0.119</td><td class="n">≤0.15</td></tr>
+          <tr><td class="k">CO RMSE</td><td class="n">≤60</td><td class="n">98.4</td><td class="n">≤110</td></tr>
+          <tr><td class="k">CO₂ RMSE</td><td class="n">≤500</td><td class="n">684</td><td class="n">≤800</td></tr>
+          <tr><td class="k">SO₂ RMSE</td><td class="n">≤15</td><td class="n">23.6</td><td class="n">≤30</td></tr>
+          <tr><td class="k">NOx RMSE</td><td class="n">≤12</td><td class="n">16.5</td><td class="n">≤20</td></tr>
+        </table>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">修订依据：月均值 ±0.04σ、|ρ|≤0.3 的噪声底/相关性地板证据，<b>写进报告正文</b>——修订阈值不可耻，悄悄改才可耻。</p>
+      </div>
+      <div class="card">
+        <h3>15 张故障卡：一次事故一条可复跑断言</h3>
+        <div style="font-size:12px;line-height:1.9">
+          <span class="chip bad">假成功</span><span class="chip bad">黑窗（Windows Terminal 接管）</span><span class="chip bad">LF 批处理 255</span>
+          <span class="chip bad">端口写死</span><span class="chip bad">会话投递只挂不显</span><span class="chip bad">产物陈旧 / CFD 未标 stale</span>
+          <span class="chip warn">前端把索引当 id</span><span class="chip warn">SSE 封套未解包</span><span class="chip warn">逗号运算符陷阱</span>
+          <span class="chip warn">开发服务器监视审计导致整页刷新</span><span class="chip warn">审计刷屏</span><span class="chip warn">监测通道遗漏（CO₂）</span>
+          <span class="chip">阈值过敏</span><span class="chip">首日瞬态误报</span><span class="chip">受控量口径不一致</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">每条配 <code>verify_*.mjs</code> / <code>selftest/*</code> 用例；变异门能变红，才算测试有咬合力。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结论 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">F</span><h2>抄什么：六条跨领域成立的结论</h2></div>
+    <div class="grid g3">
+      <div class="card soft"><h3>① 守恒残差是指标，不是备注</h3><p style="font-size:12.5px;margin:0">逐帧上报 → 门禁能判、审计能查。写进日志的守恒等于没守恒。</p></div>
+      <div class="card soft"><h3>② 阈值来自噪声底</h3><p style="font-size:12.5px;margin:0">达不到就写"未达 + 修订证据"，而不是悄悄把阈值改掉。</p></div>
+      <div class="card soft"><h3>③ 敢下"信息极限"结论</h3><p style="font-size:12.5px;margin:0">把验不出来的任务标成"经验证阻塞"，而不是无限延期或硬拟合。</p></div>
+      <div class="card soft"><h3>④ 场景落点是门禁字段</h3><p style="font-size:12.5px;margin:0"><code>expectedHotspot</code> 互异，6/6 命中——"稳健"才有判据。</p></div>
+      <div class="card soft"><h3>⑤ 证据哈希随行</h3><p style="font-size:12.5px;margin:0">promote 脚本从产物自身读哈希，不硬编码；<code>actor:'user'</code> 只出现在人工脚本。</p></div>
+      <div class="card soft"><h3>⑥ 事故变断言</h3><p style="font-size:12.5px;margin:0">15 张故障卡 = 15 条可复跑用例；下一次同类事故在 CI 就被拦住。</p></div>
+    </div>
+    <div class="callout" style="margin-top:12px">
+      <b>一句话总结：</b>这套系统真正的交付物不是那条曲线，而是"这条曲线可以被核对"的能力——
+      版本可回看、结论可追溯、失败可复现、晋级要人签字。
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>SimDex · 锅炉燃烧决策支持系统 ｜ 截图与数据来自该工程自带验收脚本与 <code>.simuforge/</code> 运行产物；方法论见 industrial-solver-forge <code>references/13-case-boiler.md</code></div>
+    <div class="r">case · v1.1.0</div>
+  </div>
+</div>
+</body>
+</html>

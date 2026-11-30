@@ -1,0 +1,46 @@
+{
+  "dslVersion": 1,
+  "plant": {
+    "id": "plant-example",
+    "domain": "example-domain",
+    "units": [
+      {
+        "id": "feed",
+        "kind": "feed",
+        "name": "原料入口（改名成你的设备）",
+        "params": { "flow_nominal": 1.0 },
+        "ports": { "out": ["main"] }
+      },
+      {
+        "id": "unit-mid",
+        "kind": "reactor",
+        "name": "主设备（改名成你的设备）",
+        "params": { "C.unit": 5.0, "UA.link": 0.2 },
+        "ports": { "in": ["main"], "out": ["main"] }
+      },
+      {
+        "id": "sink",
+        "kind": "sink",
+        "name": "出口/汇（改名成你的设备）",
+        "params": {},
+        "ports": { "in": ["main"], "out": ["main"] }
+      }
+    ],
+    "links": [
+      { "from": "feed.main", "to": "unit-mid.main", "kind": "stream" },
+      { "from": "unit-mid.main", "to": "sink.main", "kind": "stream" }
+    ],
+    "couplings": [
+      { "type": "heat", "from": "unit-mid", "to": "sink", "params": { "UA": 0.2 } }
+    ],
+    "initial": {
+      "T.feed": 300,
+      "T.unit-mid": 250,
+      "T.sink": 200
+    },
+    "scenarios": [
+      { "id": "nominal", "overrides": { "T.unit-mid": 250 } },
+      { "id": "low-load", "overrides": { "T.unit-mid": 200 } }
+    ]
+  }
+}

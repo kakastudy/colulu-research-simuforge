@@ -1,0 +1,53 @@
+{
+  "id": "example-domain",
+  "name": "示例领域包（把 id 改成你的领域 slug；显示名随便写）",
+  "version": "0.1.0",
+  "solverProtocol": "v1",
+
+  "variables": [
+    { "name": "<state_var_1>", "unit": "<unit>", "kind": "state", "range": { "min": -1000000, "max": 1000000 } },
+    { "name": "<state_var_2>", "unit": "<unit>", "kind": "state", "range": { "min": -1000000, "max": 1000000 } },
+
+    { "name": "<input_var_1>", "unit": "<unit>", "kind": "input", "range": { "min": -1000000, "max": 1000000 } },
+
+    { "name": "<param_1>", "unit": "<unit>", "kind": "param", "range": { "min": 0.000001, "max": 1000000 } },
+    { "name": "<param_2>", "unit": "<unit>", "kind": "param", "range": { "min": 0.000001, "max": 1000000 } },
+
+    { "name": "<output_var_1>", "unit": "<unit>", "kind": "output", "range": { "min": -1000000, "max": 1000000 } },
+    { "name": "<residual_metric>", "unit": "1", "kind": "output", "range": { "min": 0, "max": 1 } },
+    { "name": "<bounded_metric>", "unit": "<unit>", "kind": "output", "range": { "min": -1000000, "max": 1000000 } }
+  ],
+
+  "conservation": ["<conservation_law>"],
+
+  "topology": {
+    "nodes": [
+      { "id": "node-1", "x": 0, "y": 0 },
+      { "id": "node-2", "x": 2, "y": 0 },
+      { "id": "node-3", "x": 4, "y": 0 }
+    ],
+    "edges": [
+      { "from": "node-1", "to": "node-2", "kind": "<link_kind>" },
+      { "from": "node-2", "to": "node-3", "kind": "<link_kind>" }
+    ]
+  },
+
+  "gates": [
+    { "id": "no_nan_inf", "check": "no_nan_inf", "required": true },
+    { "id": "<conservation_gate_id>", "check": "conservation_residual", "metric": "<residual_metric>", "op": "<=", "threshold": 0.02, "required": true },
+    { "id": "<bounded_gate_id>", "metric": "<bounded_metric>", "op": "<=", "threshold": 1000000, "required": false }
+  ],
+
+  "properties": [
+    { "id": "<state_equation>", "expression": "<d state_var_1 / dt = (input_var_1 - (state_var_1 - state_var_2)) / param_1>", "unit": "<unit>" },
+    { "id": "<residual_definition>", "expression": "<residual = |sum(source*h) - sum(C_i * d state_var_i)| / max(|sum(source*h)|, eps)>", "unit": "1" }
+  ],
+
+  "operators": [
+    { "id": "explicit_euler", "order": 1, "note": "<sub-step to <=5% of the fastest relaxation time instead of trusting the caller dt>" }
+  ],
+
+  "couplings": [
+    { "id": "<coupling_1>", "fromKind": "<link_kind>", "toKind": "<link_kind>", "parameter": "<param_1>", "unit": "<unit>" }
+  ]
+}

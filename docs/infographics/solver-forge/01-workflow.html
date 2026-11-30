@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>工业求解器研发工作流 · SimDex</title>
+<style>
+  :root{
+    --ink:#0b1220; --body:#334155; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+    --accent:#1d4ed8; --accent-soft:#eff6ff; --ok:#047857; --ok-soft:#ecfdf5;
+    --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c; --bad-soft:#fef2f2;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{font:14px/1.65 "Inter","Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--body);-webkit-font-smoothing:antialiased}
+  .page{width:1440px;margin:0 auto;padding:52px 64px 64px;background:#fff}
+  h1{font-size:38px;line-height:1.2;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em;font-weight:700}
+  h2{font-size:19px;color:var(--ink);margin:0;font-weight:650;letter-spacing:.01em}
+  h3{font-size:14px;color:var(--ink);margin:0 0 6px;font-weight:650}
+  p{margin:0 0 8px}
+  code,.mono{font-family:var(--mono);font-size:12.5px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .brand img{height:44px;width:auto;border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px}
+  .brand .name{font-size:15px;font-weight:650;color:var(--ink);letter-spacing:.02em}
+  .brand .name span{color:var(--muted);font-weight:400}
+  .lede{font-size:16px;color:var(--body);max-width:900px}
+  .meta{text-align:right;font-size:12px;color:var(--muted);min-width:230px}
+  .meta b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+  .sec{margin-top:38px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .num{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 7px;letter-spacing:.06em}
+  .sec-note{font-size:12.5px;color:var(--muted);margin-left:auto}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(5,1fr)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+  .card.soft{background:var(--soft)}
+  .card h3 .tag{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}
+  .card ul{margin:6px 0 0;padding-left:16px}
+  .card li{margin:2px 0;font-size:13px}
+  .chip{display:inline-block;font-size:11.5px;line-height:1.6;padding:2px 8px;border:1px solid var(--line);border-radius:999px;color:var(--body);background:#fff;margin:0 4px 4px 0}
+  .chip.ok{color:var(--ok);border-color:#a7f3d0;background:var(--ok-soft)}
+  .chip.bad{color:var(--bad);border-color:#fecaca;background:var(--bad-soft)}
+  .chip.warn{color:var(--warn);border-color:#fde68a;background:var(--warn-soft)}
+  .chip.acc{color:var(--accent);border-color:#bfdbfe;background:var(--accent-soft)}
+  .stage{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;align-items:stretch}
+  .st{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:10px;background:#fff}
+  .st .id{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+  .st .t{font-size:13px;font-weight:650;color:var(--ink);margin:2px 0 6px;line-height:1.35}
+  .st .o{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .st .g{font-size:11.5px;color:var(--ok);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:12.8px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--soft)}
+  td.k{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+  .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .lvl{border:1px solid var(--line);border-radius:10px;padding:12px;position:relative}
+  .lvl .lv{font-family:var(--mono);font-size:11px;color:#fff;background:var(--accent);border-radius:4px;padding:1px 6px}
+  .lvl:nth-child(2) .lv{background:#2563eb} .lvl:nth-child(3) .lv{background:#3b82f6} .lvl:nth-child(4) .lv{background:#60a5fa}
+  .lvl h3{margin:8px 0 4px}
+  .lvl p{font-size:12px;margin:0 0 6px}
+  .lvl .ex{font-size:11.5px;color:var(--warn);border-top:1px dashed var(--line);padding-top:6px}
+  .loop{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--soft)}
+  .loop ol{margin:6px 0 0;padding-left:20px}
+  .loop li{margin:4px 0;font-size:13px}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:12px 14px;font-size:13px}
+  .callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .callout b{color:var(--ink)}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .k{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .k .v{font-family:var(--mono);font-size:22px;color:var(--ink);line-height:1.2}
+  .k .l{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+  .foot .r{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div>
+      <div class="brand">
+        <img src="assets/simdex-logo.jpg" alt="SimDex">
+        <div class="name">SimDex <span>· Simulation &amp; Intelligent Model-based Decision EXecution</span></div>
+      </div>
+      <h1>工业求解器研发工作流</h1>
+      <div class="lede">小样本 → 第一性原理 → 渐近逼近 → 门禁放行。<br>
+      每个阶段都有产物，每个产物都有判据；<b>没有产物的阶段等于没做，指不到证据的通过等于没通过。</b></div>
+    </div>
+    <div class="meta">
+      <b>图 1 / 4 · 研发工作流</b>
+      阶段 0–8 · 逼近阶梯 L1–L4<br>
+      监察五指令 · 三条合法终止<br>
+      industrial-solver-forge v1.1.0
+    </div>
+  </div>
+
+  <!-- 公理 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">A</span><h2>五条公理：冲突时以此仲裁</h2>
+      <span class="sec-note">写在 SKILL.md 第一篇，后面所有判据都由它们派生</span></div>
+    <div class="grid g5">
+      <div class="card"><h3>契约先行</h3><p style="font-size:12.5px">没有变量表 / 单位 / 守恒律，不写第一行求解器代码。</p></div>
+      <div class="card"><h3>证据哈希</h3><p style="font-size:12.5px">任何"通过"要能指到 <code>runId + metricsHash + gateId</code>。</p></div>
+      <div class="card"><h3>硬约束不可交易</h3><p style="font-size:12.5px">守恒 / 热力学 / 有限性 / 物理域，不许为压 RMSE 调阈值。</p></div>
+      <div class="card"><h3>人守门</h3><p style="font-size:12.5px">promote 只能人工发起；Agent 只生产候选与证据。</p></div>
+      <div class="card"><h3>失败可读</h3><p style="font-size:12.5px">拒绝要带"哪条判据、差多少、下一步做什么"。</p></div>
+    </div>
+  </div>
+
+  <!-- 全流程 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">B</span><h2>全流程：九个阶段，两处不可跳过</h2>
+      <span class="sec-note">阶段 2 是唯一的人工审查点；阶段 5 是唯一的无限逼近循环</span></div>
+    <div class="stage">
+      <div class="st"><div class="id">S0</div><div class="t">定位</div><div class="o">两层表<br>守恒律<br>范式判别</div><div class="g">✓ 范式可判定</div></div>
+      <div class="st"><div class="id">S1</div><div class="t">数据画像</div><div class="o">缺失/离群<br>导数特征<br>噪声底 σ</div><div class="g">✓ σ 已标定</div></div>
+      <div class="st" style="border-top-color:#b91c1c"><div class="id" style="color:#b91c1c">S2</div><div class="t">机理映射<br>+ 目标契约</div><div class="o">变量→状态量<br>可辨识性<br>审查卡</div><div class="g" style="color:#b91c1c">✓ 契约冻结</div></div>
+      <div class="st"><div class="id">S3</div><div class="t">第一性原理</div><div class="o">方程 LaTeX<br>物性区间<br>无量纲数</div><div class="g">✓ 方程有数学形式</div></div>
+      <div class="st"><div class="id">S4</div><div class="t">分段 + 基线</div><div class="o">分段锚点<br>时间块切分<br>零阶基线</div><div class="g">✓ 基线跑通、无泄漏</div></div>
+      <div class="st" style="border-top-color:#1d4ed8;background:#eff6ff"><div class="id">S5</div><div class="t">渐近逼近</div><div class="o">L1 微积分<br>L2 反演<br>L3 高阶物理<br>L4 受控灰盒</div><div class="g">✓ 层级升序 + 每轮记账</div></div>
+      <div class="st" style="border-top-color:#047857"><div class="id" style="color:#047857">S6</div><div class="t">独立验证</div><div class="o">统计 + 收敛<br>守恒 + 外推<br>≥2 互异工况</div><div class="g" style="color:#047857">✓ 四维双达标</div></div>
+      <div class="st"><div class="id">S7</div><div class="t">受约束优化</div><div class="o">NLP / MPC<br>安全边界<br>动作分级</div><div class="g">✓ 求解器已验证</div></div>
+      <div class="st"><div class="id">S8</div><div class="t">交付沉淀</div><div class="o">可复现包<br>收敛证明<br>负证据入库</div><div class="g">✓ 干净环境复算同哈希</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="callout"><b>不可跳过之一 · 零阶基线（S4）。</b>没有基线，"RMSE 降低 15%" 无法判定是真改进还是换了个口径——
+      它是后面所有改进的分母。</div>
+      <div class="callout bad"><b>不可跳过之二 · 时间块留出（S4→S6）。</b>随机切分时间序列 = 时间泄漏。
+      留出集必须在时间上严格晚于训练集；平台生成的随机 split 只能当鲁棒性参考，不能当门禁依据。</div>
+    </div>
+  </div>
+
+  <!-- 逼近阶梯 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">C</span><h2>阶段 5 内核：L1→L4 渐近逼近，先看残差形状再决定升阶</h2>
+      <span class="sec-note">跨级 = 返工；升阶要有证据，不是"试了试效果更好"</span></div>
+    <div class="ladder">
+      <div class="lvl"><span class="lv">L1</span><h3>白盒微积分 + 基础机理</h3>
+        <p>宏量守恒 + 理想动力学 + 显式/隐式积分与子步。</p>
+        <div class="ex">不许：跳过守恒直接拟合</div></div>
+      <div class="lvl"><span class="lv">L2</span><h3>数学规划参数反演</h3>
+        <p>把"拟合"变成有界优化：<code>min‖y−h(p)‖² s.t. p∈[lo,hi]</code>，出置信区间。</p>
+        <div class="ex">不许：参数无上下界</div></div>
+      <div class="lvl"><span class="lv">L3</span><h3>高阶物理修正</h3>
+        <p>边界层传质、辐射、非理想活度/逸度、多相、位错/蠕变。</p>
+        <div class="ex">不许：用 ML 代替物理项</div></div>
+      <div class="lvl"><span class="lv">L4</span><h3>受控灰盒残差</h3>
+        <p>只对残差建 GPR / 符号回归 / 小 PINN，必须带不确定度。</p>
+        <div class="ex">不许：端到端黑盒、无极限证明</div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card">
+        <h3>残差形状决定下一步 <span class="tag">先诊断，再动手</span></h3>
+        <table>
+          <tr><td class="k">常数偏置</td><td>查单位 / 零点 / 标定 → 不动结构</td></tr>
+          <tr><td class="k">与某状态成比例</td><td>漏了一项线性项 → L3 加物理项</td></tr>
+          <tr><td class="k">某段内平滑偏离</td><td>该段机理不同 → 分段重切</td></tr>
+          <tr><td class="k">高频振荡</td><td>刚性 / 子步 / 采样混叠 → 查数值</td></tr>
+          <tr><td class="k">缓慢单调增长</td><td>漂移或概念漂移 → 再标定或换机理</td></tr>
+          <tr><td class="k">与操作量相关</td><td>控制器/执行机构未建模 → 把 u 纳入方程</td></tr>
+        </table>
+      </div>
+      <div class="loop">
+        <h3>逼近循环（每一轮都要记账）</h3>
+        <ol>
+          <li><b>分段与加密</b>：残差大的段先加密网格/子步，再考虑拆新段。</li>
+          <li><b>机理升阶</b>：零阶 → 二阶（传质/传热）→ 三阶（微观/流变）。</li>
+          <li><b>数学规划</b>：有界反演参数，顶上界就说明该换结构而不是继续调。</li>
+          <li><b>灰盒判定</b>：残差可由高阶物理解释 → 锁死 AI 阀门；确属未明强非线性 → 申请 L4。</li>
+          <li><b>四维评估</b>：统计 / 收敛 / 守恒 / 动力学合理性，逐项给数。</li>
+        </ol>
+        <div style="margin-top:10px">
+          <span class="chip bad">FORCE_CONTINUE 继续逼近</span>
+          <span class="chip bad">REWORK 返工</span>
+          <span class="chip warn">SWITCH_MECHANISM 换机理</span>
+          <span class="chip ok">PASS 进下一阶段</span>
+          <span class="chip">BLOCK 仅限数据全损坏</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0">
+          监察指令由<b>独立角色</b>下达：因"样本少"触发 BLOCK 属违规，正确反应是换机理 + 机理补偿。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 终止与反幻觉 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">D</span><h2>什么时候可以停：三条合法终止 + 四条反幻觉审查</h2>
+      <span class="sec-note">"数据太少""趋势基本一致""再调也就这样"都不是终止条件</span></div>
+    <div class="grid g3">
+      <div class="card" style="border-left:3px solid #047857">
+        <h3>① 真收敛达标</h3>
+        <p style="font-size:12.5px">契约指标 + 守恒指标双达标，且在<b>独立验证集</b>（时间块留出）上成立。</p>
+      </div>
+      <div class="card" style="border-left:3px solid #047857">
+        <h3>② 达到理论极限</h3>
+        <p style="font-size:12.5px">变分法 / Cramér-Rao 下界 / Gibbs 自由能极限证明：误差已全部来自传感器白噪声。</p>
+      </div>
+      <div class="card" style="border-left:3px solid #047857">
+        <h3>③ 预算耗尽</h3>
+        <p style="font-size:12.5px">已穷尽 L1–L4 与分段加密、达最大轮次；交付<b>历史最优且满足守恒</b>的版本 + 残差物理归因报告。</p>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:12px">
+      <div class="card soft"><h3>指标连坐制</h3><p style="font-size:12.5px">任何性能数字必须配"改进来自哪个常数 / 哪一项物理项"。没解释的纯数字提升判为过拟合。</p></div>
+      <div class="card soft"><h3>ML 准入证明</h3><p style="font-size:12.5px">先交《白盒机理极限证明》：残差饱和曲线 + 剩余残差物理归因；获批也只能灰盒。</p></div>
+      <div class="card soft"><h3>分段连续性</h3><p style="font-size:12.5px">边界 C⁰ + C¹，除非有相变潜热等物理解释；同一常数跨段漂移 3 倍 = 分段或机理错了。</p></div>
+      <div class="card soft"><h3>收敛硬校验</h3><p style="font-size:12.5px">|指标−契约| 真满足 + 连续 K 轮残差变化趋零 + 时间积分不违反守恒，三者齐。</p></div>
+    </div>
+  </div>
+
+  <!-- 看板 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">E</span><h2>看板 = 唯一事实源：缺字段就等于这个任务没开始过</h2>
+      <span class="sec-note">状态机：Backlog → In Progress → Approximating(L1→L4) → Monitor Review → Done</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>每个核心任务的九个必填字段</h3>
+        <table>
+          <tr><td class="k">task_id / stage</td><td>身份与阶段</td></tr>
+          <tr><td class="k">segments</td><td>当前分段区间与各段物理特征</td></tr>
+          <tr><td class="k">level</td><td>L1 / L2 / L3 / L4</td></tr>
+          <tr><td class="k">equations</td><td>显式控制方程（ODE/PDE/规划目标）</td></tr>
+          <tr><td class="k">residual</td><td>距目标契约的精确数学差距</td></tr>
+          <tr><td class="k">conservation_error</td><td>质量/能量/动量平衡偏差率</td></tr>
+          <tr><td class="k">ai_valve</td><td>LOCKED / APPROVED_GREYBOX</td></tr>
+          <tr><td class="k">intercepts</td><td>被拦截的早停次数 + 下一步方向</td></tr>
+          <tr><td class="k">next_direction</td><td>下一轮要做什么</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>四个 KPI 视角 <span class="tag">同一份事实，四种读法</span></h3>
+        <div class="kpi" style="grid-template-columns:repeat(2,1fr)">
+          <div class="k"><div class="v">残差</div><div class="l">还差多少（数学差距，不是感觉）</div></div>
+          <div class="k"><div class="v">守恒</div><div class="l">物理破没破（一票否决）</div></div>
+          <div class="k"><div class="v">稳定性</div><div class="l">雅可比/步长/外推有没有发散</div></div>
+          <div class="k"><div class="v">可辨识</div><div class="l">参数是不是从数据里真解出来的</div></div>
+        </div>
+        <div class="callout ok" style="margin-top:10px;font-size:12.5px">
+          <b>预算纪律：</b>最大 50 轮；单轮墙钟 10 min；LLM 参与 ≤ 总轮次 20%——
+          结构改动不能长期依赖模型建议。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>SimDex · 工业求解器研发工作流 ｜ 内容来自 industrial-solver-forge <code>SKILL.md</code> §2–§6、<code>references/02</code>、<code>references/03</code></div>
+    <div class="r">workflow · v1.1.0</div>
+  </div>
+</div>
+</body>
+</html>

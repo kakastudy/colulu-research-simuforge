@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "simuforge://schemas/solver-manifest.schema.json",
+  "title": "SimuForge 求解器 manifest v1",
+  "description": "求解器身份证。字段名以 examples/boiler-demo/manifest.json 为准。三条校验口径（references/05-solver-protocol.md §8.1）：protocolVersion 恰为 v1；ops 含全部五项；promote 时必须有 schemaVersion/name/version/entry。",
+  "type": "object",
+  "required": ["schemaVersion", "name", "version", "protocol", "protocolVersion", "entry", "ops"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "description": "manifest 结构版本，恒为 1；它不是你的求解器版本。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "求解器名。正式提交必须匹配 /^[a-z][a-z0-9-]*$/，并且同时是目录名。模板里是占位符。"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "语义化版本；不能含 / 或 \\。同名同版本不允许覆盖，只能升版。"
+    },
+    "solverRef": {
+      "type": "string",
+      "minLength": 1,
+      "description": "solver:<name>@<version>。要么写它，要么由 name+version 推导，但两者必须一致。"
+    },
+    "protocol": {
+      "const": "stdio-json-lines",
+      "description": "只支持 stdio-json-lines。"
+    },
+    "protocolVersion": {
+      "const": "v1",
+      "description": "恒为 v1。写别的值宿主直接判 SOLVER_MISSING。"
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "description": "入口文件，相对求解器目录。.mjs/.js/.cjs 用当前 node；.py 用 SIMUFORGE_PYTHON，缺省 python（Windows 上常常只有 py.exe，见 references/05 §9）。"
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["command"],
+      "additionalProperties": false,
+      "properties": {
+        "command": { "type": "string", "minLength": 1 },
+        "args": { "type": "array", "items": { "type": "string" } }
+      },
+      "description": "解释器与前置参数。宿主按 command + args + [entry] 起进程；Windows 上 .py 入口写 {\"command\":\"py\",\"args\":[\"-3\"]} 最稳。"
+    },
+    "determinism": {
+      "type": "object",
+      "required": ["seed"],
+      "additionalProperties": false,
+      "properties": {
+        "seed": { "type": "integer" },
+        "floatMode": { "enum": ["strict", "fast"] }
+      },
+      "description": "seed 进 init；floatMode=strict 表示不做重排优化（求和顺序固定）。只声明不等于证明，双跑验证见 references/05 §10。"
+    },
+    "deps": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "运行时依赖声明，例如 {\"python\":\"3.10\"} 或 {\"node\":\"18\"}。第三方库必须写在这里，不能只写在 README。"
+    },
+    "ops": {
+      "type": "array",
+      "minItems": 5,
+      "uniqueItems": true,
+      "items": { "enum": ["init", "step", "checkpoint", "restore", "finalize"] },
+      "description": "必须含全部五项且不重复。不要发明第六个操作——宿主的四态状态机会被改写。"
+    },
+    "deterministic": {
+      "type": "boolean",
+      "description": "声明位。true 但没做双跑验证 = 反模式，见 references/05 §12 第 7 条。"
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "description": "求解器会上报的指标清单。name 必须与 domain.json 的 variables[].name 逐字一致（三层同名）。",
+      "items": {
+        "type": "object",
+        "required": ["name", "unit", "direction"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "unit": { "type": "string", "minLength": 1 },
+          "direction": {
+            "enum": ["target", "maximise", "minimise"],
+            "description": "target = 越接近目标越好；maximise/minimise = 越大/越小越好。方向写反，迭代会朝反方向优化。"
+          }
+        }
+      }
+    },
+    "gateEvidence": {
+      "type": "object",
+      "required": ["hash"],
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "type": "string",
+          "minLength": 1,
+          "description": "必须等于该次 simuforge_gate 返回的 metricsHash。不允许自己算一个写进来——对不上就是 gate_evidence_mismatch，promote 必被拒。"
+        },
+        "runId": { "type": "string", "description": "可选：产生该哈希的 runId（可追溯）。" },
+        "gateId": { "type": "string", "description": "可选：命中的阶段，例如 S5。" },
+        "note": { "type": "string", "description": "可选：一句人话说明这次证据对应哪次判决。" }
+      },
+      "description": "证据位。跑完 gate 不落盘；只有回写这里，下次才追得回去（references/06 §5.1）。"
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        { "required": ["solverRef"] },
+        { "required": ["name", "version"] }
+      ]
+    }
+  ]
+}

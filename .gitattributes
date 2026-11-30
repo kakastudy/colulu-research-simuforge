@@ -1,0 +1,21 @@
+# Line-ending policy (minimal, deliberately).
+#
+# 只对脚本类文件强制 CRLF：cmd.exe 遇到 LF-only 的 .cmd/.bat 会以 255 退出
+# （"不是内部或外部命令"），而且这种失败只在被程序拉起时出现，手工双击测不出来。
+# eol=crlf 保证无论在哪台机器 clone，检出的都是 CRLF。
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.vbs   text eol=crlf
+*.ps1   text eol=crlf
+
+# 其余文本文件**不设规则**：本仓库历史为"索引 LF + 检出 CRLF"（core.autocrlf=true），
+# 治理层脚本依赖这个组合（例如 state.yaml / ENGINE_CONTRACT.md 的 CRLF 断言）。
+# 若在这里给它们加 -text 或 eol=lf，会让新克隆的检出变成 LF，直接破坏那些断言。
+
+# 二进制
+*.[Pp][Nn][Gg]     binary
+*.[Jj][Pp][Gg]     binary
+*.[Jj][Pp][Ee][Gg] binary
+*.zip   binary
+*.pdf   binary
+*.mat   binary

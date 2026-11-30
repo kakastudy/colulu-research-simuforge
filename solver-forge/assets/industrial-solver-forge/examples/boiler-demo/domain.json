@@ -1,0 +1,68 @@
+{
+  "id": "boiler-demo",
+  "name": "锅炉燃烧链（炉膛 → 对流受热面 → 汽包，集总参数）",
+  "version": "0.1.0",
+  "solverProtocol": "v1",
+
+  "variables": [
+    { "name": "T.furnace", "unit": "degC", "kind": "state", "range": { "min": -20, "max": 2000 } },
+    { "name": "T.convection", "unit": "degC", "kind": "state", "range": { "min": -20, "max": 1400 } },
+    { "name": "T.drum", "unit": "degC", "kind": "state", "range": { "min": -20, "max": 400 } },
+
+    { "name": "热负荷", "unit": "MW", "kind": "output" },
+    { "name": "燃料热功率", "unit": "MW", "kind": "output" },
+    { "name": "能量残差", "unit": "1", "kind": "output" },
+    { "name": "最大温度", "unit": "degC", "kind": "output", "range": { "min": -20, "max": 2000 } },
+    { "name": "子步数", "unit": "1", "kind": "output" },
+
+    { "name": "mFuel", "unit": "kg/s", "kind": "param", "range": { "min": 0.1, "max": 60 } },
+    { "name": "LHV", "unit": "MJ/kg", "kind": "param", "range": { "min": 8, "max": 32 } },
+    { "name": "mFeed", "unit": "kg/s", "kind": "param", "range": { "min": 1, "max": 400 } },
+    { "name": "Tfeed", "unit": "degC", "kind": "param", "range": { "min": 20, "max": 260 } },
+    { "name": "Tamb", "unit": "degC", "kind": "param", "range": { "min": -40, "max": 60 } },
+    { "name": "Tsat", "unit": "degC", "kind": "param", "range": { "min": 100, "max": 360 } },
+    { "name": "rLatent", "unit": "MJ/kg", "kind": "param", "range": { "min": 0.5, "max": 3.0 } },
+    { "name": "C1", "unit": "MJ/K", "kind": "param", "range": { "min": 0.1, "max": 200 } },
+    { "name": "C2", "unit": "MJ/K", "kind": "param", "range": { "min": 0.1, "max": 200 } },
+    { "name": "C3", "unit": "MJ/K", "kind": "param", "range": { "min": 0.1, "max": 500 } },
+    { "name": "UA12", "unit": "MW/K", "kind": "param", "range": { "min": 0.001, "max": 20 } },
+    { "name": "UA23", "unit": "MW/K", "kind": "param", "range": { "min": 0.001, "max": 20 } },
+    { "name": "UAloss", "unit": "MW/K", "kind": "param", "range": { "min": 0.0001, "max": 5 } }
+  ],
+
+  "conservation": ["energy"],
+
+  "topology": {
+    "nodes": [
+      { "id": "furnace", "x": 0, "y": 0 },
+      { "id": "convection", "x": 2, "y": 0 },
+      { "id": "drum", "x": 4, "y": 0 }
+    ],
+    "edges": [
+      { "from": "furnace", "to": "convection", "kind": "flue" },
+      { "from": "convection", "to": "drum", "kind": "steam" }
+    ]
+  },
+
+  "gates": [
+    { "id": "no_nan_inf", "check": "no_nan_inf", "required": true },
+    { "id": "energy_conserved", "check": "conservation_residual", "metric": "能量残差", "op": "<=", "threshold": 0.02, "required": true },
+    { "id": "furnace_limit", "metric": "最大温度", "op": "<=", "threshold": 1650, "required": true },
+    { "id": "duty_positive", "metric": "热负荷", "op": ">=", "threshold": 0, "required": true },
+    { "id": "drum_reasonable", "metric": "T.drum", "op": "<=", "threshold": 330, "required": false }
+  ],
+
+  "properties": [
+    { "id": "lumped_chain", "expression": "C1 dT1/dt = mFuel*LHV - UA12*(T1-T2) - UAloss*(T1-Tamb)", "unit": "MW" },
+    { "id": "steam_draw", "expression": "Q_steam = mFeed*rLatent  if T3 >= max(Tsat, Tfeed) else 0", "unit": "MW" },
+    { "id": "energy_residual", "expression": "|sum((Q_fuel-Q_steam-Q_loss)*h) - sum(C_i*dT_i)| / max(|sum(...)|,eps)", "unit": "1" }
+  ],
+
+  "operators": [
+    { "id": "explicit_euler", "order": 1, "note": "sub-steps to <= 5% of the fastest relaxation time instead of trusting the caller dt" }
+  ],
+
+  "couplings": [
+    { "id": "flue_to_convection", "fromKind": "flue", "toKind": "steam", "parameter": "UA12", "unit": "MW/K" }
+  ]
+}

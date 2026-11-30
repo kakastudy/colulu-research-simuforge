@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "simuforge://schemas/gate-criteria.schema.json",
+  "title": "SimuForge 门禁判据（S1–S6）v1",
+  "description": "判据条目 schema。字段名以 examples/boiler-demo/gate-criteria.json 为准（用 value）。顶层接受两种形态：单阶段判据数组（直接喂 simuforge_gate 的 criteria），或 { S1:[...] … S6:[...] } 的阶段包装（模板用这个，阶段名就是包装的键）。",
+  "oneOf": [
+    { "type": "array", "items": { "$ref": "#/definitions/criterion" } },
+    { "$ref": "#/definitions/stageMap" }
+  ],
+  "definitions": {
+    "criterion": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "唯一 id。缺 id 整阶段直接报错；failed[] 里也按 id 记账。"
+        },
+        "check": {
+          "enum": ["no_nan_inf", "conservation_residual", "grid_independence", "topology_readability"],
+          "description": "内置结构化检查名（封闭词表）。未知名字会得到 unknown_check / unknown_operator。"
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 1,
+          "description": "必须是该次 run 真实上报的 metrics 键，并与 domain.json 的变量名逐字一致。拼错 = 门禁静默通过。"
+        },
+        "op": {
+          "enum": ["<=", "<", ">=", ">", "==", "!="],
+          "description": "缺省 <=。只用 ASCII 比较符。"
+        },
+        "value": {
+          "type": "number",
+          "description": "阈值。metric 形态必填；check=no_nan_inf / topology_readability 这类没有阈值。"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "缺省按 true 处理。false = 建议项，进 advisory 不拦；守恒/有限性必须 true。"
+        },
+        "tol": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "grid_independence 用（缺省 0.01）：最细两级结果的相对差上限。"
+        },
+        "maxCrossings": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "topology_readability 用（缺省 12）：允许的最大相交数。"
+        },
+        "knowledgeKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "可选：绑知识键。该键有未裁决冲突时门禁降为 DEGRADED——降权后的 PASS 不许当干净 PASS 汇报。"
+        }
+      },
+      "anyOf": [{ "required": ["check"] }, { "required": ["metric"] }],
+      "allOf": [
+        {
+          "if": { "required": ["metric"] },
+          "then": { "required": ["op", "value"] }
+        },
+        {
+          "if": {
+            "required": ["check"],
+            "properties": { "check": { "const": "grid_independence" } }
+          },
+          "then": { "required": ["tol"] }
+        },
+        {
+          "if": {
+            "required": ["check"],
+            "properties": { "check": { "const": "topology_readability" } }
+          },
+          "then": { "required": ["maxCrossings"] }
+        }
+      ],
+      "description": "check 与 metric 至少其一。conservation_residual 允许同时给 metric 指定用哪条残差指标（与 examples/boiler-demo 一致）。"
+    },
+    "stageMap": {
+      "type": "object",
+      "patternProperties": {
+        "^S[1-6]$": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/criterion" }
+        }
+      },
+      "additionalProperties": false,
+      "description": "阶段包装：键只能是 S1..S6，值是判据数组。这个对象本身就是 \"_stage 注释位\"——阶段语义写在键上，不写注释。"
+    }
+  }
+}

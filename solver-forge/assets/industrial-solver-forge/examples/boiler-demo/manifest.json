@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "boiler-demo",
+  "version": "0.1.0",
+  "solverRef": "solver:boiler-demo@0.1.0",
+  "protocol": "stdio-json-lines",
+  "protocolVersion": "v1",
+  "entry": "solver.mjs",
+  "runtime": { "command": "node", "args": [] },
+  "determinism": { "seed": 42, "floatMode": "strict" },
+  "deps": { "node": "18" },
+  "ops": ["init", "step", "checkpoint", "restore", "finalize"],
+  "deterministic": true,
+  "metrics": [
+    { "name": "T.furnace", "unit": "degC", "direction": "target" },
+    { "name": "T.convection", "unit": "degC", "direction": "target" },
+    { "name": "T.drum", "unit": "degC", "direction": "target" },
+    { "name": "热负荷", "unit": "MW", "direction": "maximise" },
+    { "name": "燃料热功率", "unit": "MW", "direction": "target" },
+    { "name": "能量残差", "unit": "1", "direction": "minimise" },
+    { "name": "最大温度", "unit": "degC", "direction": "minimise" },
+    { "name": "子步数", "unit": "1", "direction": "target" }
+  ]
+}

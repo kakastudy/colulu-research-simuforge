@@ -1,0 +1,53 @@
+{
+  "specVersion": 2,
+  "id": "panel-example-01",
+  "domain": "example-domain",
+  "title": "SimDex · 示例工段观测台",
+  "form": "dashboard",
+  "tick": { "mode": "realtime" },
+  "buffer": 3000,
+  "modules": [
+    {
+      "id": "flow-main",
+      "type": "process-flow",
+      "title": "<主流程：全拓扑 + 沿程剖面（L1 骨架，永不折叠）>",
+      "bind": { "source": "engine" }
+    },
+    {
+      "id": "gauge-main",
+      "type": "gauge",
+      "title": "<主指标 KPI（带 baseline 与限值）>",
+      "bind": { "source": "engine", "fields": ["<metric_main>"] }
+    },
+    {
+      "id": "table-detail",
+      "type": "table",
+      "title": "<指标表：过程量 + 结果量 + 元量>",
+      "bind": { "source": "engine", "fields": ["<metric_main>", "<metric_secondary>"] }
+    },
+    {
+      "id": "scenario-nominal",
+      "type": "scenario",
+      "title": "<工况切换：按钮回传 id，不传索引>",
+      "bind": { "source": "scenario", "batchId": "<batch-id>" }
+    },
+    {
+      "id": "line-trend",
+      "type": "line",
+      "title": "<趋势：窗口秒数必须显式写>",
+      "bind": { "source": "engine", "fields": ["<metric_main>"] },
+      "options": { "windowSec": 600 }
+    },
+    {
+      "id": "alarm-health",
+      "type": "alarm",
+      "title": "<告警队列：唯一允许 fields:[\"*\"] 的模块>",
+      "bind": { "source": "engine", "fields": ["*"] }
+    }
+  ],
+  "layout": {
+    "center": ["flow-main"],
+    "left": ["gauge-main", "table-detail", "scenario-nominal"],
+    "right": ["line-trend", "alarm-health"]
+  }
+}

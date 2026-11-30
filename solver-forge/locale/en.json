@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Industrial Solver Forge",
+    "description": "Installs the industrial-solver-forge skill: small-data first-principles solver R&D, the stdio-json-lines protocol, S1-S6 gates and the evidence chain, human-gated version iteration, multi-domain porting, and the SimuForge workbench contract plus failure playbook."
+  }
+}

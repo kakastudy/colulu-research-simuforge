@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>仿真计算体系 · SimDex × SimuForge</title>
+<style>
+  :root{
+    --ink:#0b1220; --body:#334155; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc;
+    --accent:#1d4ed8; --accent-soft:#eff6ff; --ok:#047857; --ok-soft:#ecfdf5;
+    --warn:#b45309; --warn-soft:#fffbeb; --bad:#b91c1c; --bad-soft:#fef2f2;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{font:14px/1.65 "Inter","Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--body);-webkit-font-smoothing:antialiased}
+  .page{width:1440px;margin:0 auto;padding:52px 64px 64px;background:#fff}
+  h1{font-size:38px;line-height:1.2;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em;font-weight:700}
+  h2{font-size:19px;color:var(--ink);margin:0;font-weight:650}
+  h3{font-size:14px;color:var(--ink);margin:0 0 6px;font-weight:650}
+  p{margin:0 0 8px}
+  code,.mono{font-family:var(--mono);font-size:12.5px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .brand img{height:44px;width:auto;border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px}
+  .brand .name{font-size:15px;font-weight:650;color:var(--ink)}
+  .brand .name span{color:var(--muted);font-weight:400}
+  .lede{font-size:16px;max-width:900px}
+  .meta{text-align:right;font-size:12px;color:var(--muted);min-width:230px}
+  .meta b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
+  .sec{margin-top:36px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .num{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 7px;letter-spacing:.06em}
+  .sec-note{font-size:12.5px;color:var(--muted);margin-left:auto}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+  .card.soft{background:var(--soft)}
+  table{width:100%;border-collapse:collapse;font-size:12.8px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--soft)}
+  td.k{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+  .chip{display:inline-block;font-size:11.5px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;margin:0 4px 4px 0}
+  .chip.ok{color:var(--ok);border-color:#a7f3d0;background:var(--ok-soft)}
+  .chip.bad{color:var(--bad);border-color:#fecaca;background:var(--bad-soft)}
+  .chip.warn{color:var(--warn);border-color:#fde68a;background:var(--warn-soft)}
+  .chip.acc{color:var(--accent);border-color:#bfdbfe;background:var(--accent-soft)}
+  /* layered architecture */
+  .layers{display:grid;gap:8px}
+  .layer{display:grid;grid-template-columns:120px 1fr 320px;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  .layer .lx{font-family:var(--mono);font-size:11px;color:#fff;background:var(--accent);border-radius:4px;padding:2px 6px;justify-self:start}
+  .layer .lt{font-size:14px;font-weight:650;color:var(--ink)}
+  .layer .lt small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+  .layer .ln{font-size:12px;color:var(--body)}
+  .layer.l1{border-left:3px solid #60a5fa} .layer.l2{border-left:3px solid #3b82f6}
+  .layer.l3{border-left:3px solid #2563eb} .layer.l4{border-left:3px solid #1d4ed8}
+  .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+  .node{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+  .node.hi{border-color:#bfdbfe;background:var(--accent-soft)}
+  .arrow{color:var(--muted);font-size:12px}
+  .hash{font-family:var(--mono);font-size:11px;color:var(--muted);word-break:break-all}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;padding:12px 14px;font-size:13px}
+  .callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .callout b{color:var(--ink)}
+  .frame{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .frame .bar{background:var(--soft);border-bottom:1px solid var(--line);padding:6px 12px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .frame pre{margin:0;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--body);white-space:pre}
+  .frame pre b{color:var(--ink)}
+  .ki{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:middle}
+  .kb{background:var(--bad)} .kw{background:var(--warn)} .ka{background:var(--accent)}
+  .foot{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+  .foot .r{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div>
+      <div class="brand">
+        <img src="assets/simdex-logo.jpg" alt="SimDex">
+        <div class="name">SimDex <span>· Simulation &amp; Intelligent Model-based Decision EXecution</span></div>
+      </div>
+      <h1>仿真计算体系：四层两链</h1>
+      <div class="lede">平台交付的不是曲线，是可信度。<br>
+      一次计算在每个时刻只有一个权威快照，每个"通过"都能反查到一条哈希——
+      <b>做不到这两件事的系统，看起来能跑，但说不清"这次跑的是什么"。</b></div>
+    </div>
+    <div class="meta">
+      <b>图 2 / 4 · 仿真计算体系</b>
+      四层架构 · 证据链 + 版本链<br>
+      S1–S6 门禁 · 13 个分区 · 30 个工具<br>
+      运行于 DSH SimuForge 工作台
+    </div>
+  </div>
+
+  <!-- 失败模式 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">A</span><h2>先认清三类失败模式——它们决定架构长什么样</h2>
+      <span class="sec-note">绝大多数"仿真平台"死在第 2、3 条上</span></div>
+    <div class="grid g3">
+      <div class="card" style="border-top:3px solid #b91c1c"><h3>数值不可信</h3>
+        <p style="font-size:12.5px">曲线好看但守恒破了；外推就发散；换一段数据就崩。</p>
+        <p style="font-size:12px;color:var(--muted);margin:0">根因：精度被当唯一目标、单工况验证、参数无边界自动调整。</p>
+        <div style="margin-top:8px"><span class="chip acc">分级门禁</span><span class="chip acc">硬约束一票否决</span><span class="chip acc">不退化</span></div></div>
+      <div class="card" style="border-top:3px solid #b45309"><h3>看不见</h3>
+        <p style="font-size:12.5px">事故后才发现某个中间量早就跑飞；告警与正常态长得一样。</p>
+        <p style="font-size:12px;color:var(--muted);margin:0">根因：只有结果量入口、权重全平、过程量不落盘。</p>
+        <div style="margin-top:8px"><span class="chip acc">帧结构</span><span class="chip acc">三层信息架构</span><span class="chip acc">过程量留痕</span></div></div>
+      <div class="card" style="border-top:3px solid #1d4ed8"><h3>说不清</h3>
+        <p style="font-size:12.5px">"谁改的、依据哪次运行、通过没通过"答不上来。</p>
+        <p style="font-size:12px;color:var(--muted);margin:0">根因：结论与证据混在一起、版本可覆盖、审计缺失。</p>
+        <div style="margin-top:8px"><span class="chip acc">内容寻址</span><span class="chip acc">只增不改</span><span class="chip acc">append-only 审计</span></div></div>
+    </div>
+  </div>
+
+  <!-- 四层 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">B</span><h2>四层架构：判据只有一句——把整层换掉，其余三层还成立吗</h2>
+      <span class="sec-note">拆不动，说明职责串味了</span></div>
+    <div class="layers">
+      <div class="layer l4"><span class="lx">L4 宿主</span>
+        <div class="lt">工作台 / 客户端桥 / Agent 会话 / 插件
+          <small>登记、受管启动、健康探测、门禁编排、迭代投递</small></div>
+        <div class="ln">不做：不写求解器、不定物理阈值</div></div>
+      <div class="layer l3"><span class="lx">L3 服务</span>
+        <div class="lt">单端口 HTTP：页面 + REST + 帧流(SSE) + 审计
+          <small>把计算"看得见"、把动作"留痕"、把状态"探得出"</small></div>
+        <div class="ln">不做：不改引擎状态、不替引擎"修数"</div></div>
+      <div class="layer l2"><span class="lx">L2 求解器</span>
+        <div class="lt">stdio-json-lines 子进程：init → step×N → checkpoint/restore → finalize
+          <small>确定性推进、指标上报、可打断可恢复、子步自管</small></div>
+        <div class="ln">不做：不知道自己被谁显示、不读环境配置</div></div>
+      <div class="layer l1"><span class="lx">L1 领域</span>
+        <div class="lt">领域包：变量 / 单位 / 守恒律 / 拓扑 / 门禁 / 场景
+          <small>物理量的唯一真相；换领域只改这一层</small></div>
+        <div class="ln">不做：不含渲染、不含数值算法</div></div>
+    </div>
+    <div class="callout" style="margin-top:12px">
+      <b>协议最小可中断：</b>五个操作就够了。加第六个，宿主的四态状态机就得改写。
+      <code>t</code> 由 <code>tick × dt</code> 算出，<b>求解器不得读墙钟</b>——读了，重放必然漂移。
+      子步是求解器自己的责任（5% 规则：单子步 ≤ 最快松弛时间的 5%）。
+    </div>
+  </div>
+
+  <!-- 两链 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">C</span><h2>两条链：全部价值的来源</h2>
+      <span class="sec-note">两条链都必须落在磁盘上——不在内存、不在对话里</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>证据链：任何"通过"都要能指回去</h3>
+        <div class="flow" style="margin:10px 0 8px">
+          <span class="node hi">run</span><span class="arrow">→</span>
+          <span class="node">metrics + <b>metricsHash</b></span><span class="arrow">→</span>
+          <span class="node hi">gate S1..S6</span><span class="arrow">→</span>
+          <span class="node">gateEvidence{hash,runId}</span><span class="arrow">→</span>
+          <span class="node hi">promote（人工）</span>
+        </div>
+        <div class="hash">实测：metricsHash = sha256:bf9dfb7499030bacb4a1201aa39ac2234b3bd5ae5707b26d6d3e658641520301</div>
+        <table style="margin-top:8px">
+          <tr><td class="k">runId</td><td><code>.simuforge/runs/&lt;runId&gt;/</code>：manifest + metrics + log，缺一不可读</td></tr>
+          <tr><td class="k">datasetHash</td><td>随行绑定，否则"换数据变好"无法区分是模型变了还是数据变了</td></tr>
+          <tr><td class="k">gateEvidence</td><td>写进候选 manifest；<b>哈希不匹配即视同伪造</b></td></tr>
+          <tr><td class="k">promoted.json</td><td><code>{promotedAt, candidateRef, gateRun, gateHash, note}</code> + 审计行</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>版本链：只增不改，人守门</h3>
+        <div class="flow" style="margin:10px 0 8px">
+          <span class="node">draft/ &nbsp;随便写</span><span class="arrow">→</span>
+          <span class="node hi">candidate/ &nbsp;过门禁才进</span><span class="arrow">→</span>
+          <span class="node">stable/ &nbsp;只读，人批准</span>
+        </div>
+        <table>
+          <tr><td class="k">同名同版本</td><td>拒绝覆盖；要改就出 <code>x.y.z+1</code></td></tr>
+          <tr><td class="k">新版本</td><td>= 旧版本的<b>完整副本 + 差异</b>，绝不原地改</td></tr>
+          <tr><td class="k">回滚</td><td>把指针指回旧版本，<b>不是修改旧版本</b></td></tr>
+          <tr><td class="k">promote 八断言</td><td>manifest 齐 / gate 已 pass / <b>hash 对齐</b> / <code>actor:'user'</code> / 回测≥2 场景 / 目标未被占用 …</td></tr>
+          <tr><td class="k">工具面</td><td><b>不提供 promote / cancel / rollback</b>——这是设计选择，不是技术限制</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="callout bad"><b>为什么工具面不给 promote：</b>只要存在一个"程序自称是用户"的接口，前面的证据链就全部失效——
+        它能绕过门禁、绕过人、绕过审计，直接把坏版本送进 stable。</div>
+      <div class="callout ok"><b>13 个分区的意义：</b>draft / candidate / stable / plant / kb / controls-* / domains / panels / runs / artifacts / audit / checkpoint。
+        权限按 <code>actor × operation</code> 逐格写死（agent 不能删 runs，连 user 都不能改 domains）。</div>
+    </div>
+  </div>
+
+  <!-- 帧 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">D</span><h2>帧：唯一事实源，也是"分得清模型值与实测值"的唯一手段</h2>
+      <span class="sec-note">模型算的量和现场测的量混在一个命名空间里，是所有"看起来对"的事故源头</span></div>
+    <div class="grid g2">
+      <div class="frame">
+        <div class="bar">帧结构（最低字段集）</div>
+<pre>{
+  <b>"t"</b>: 4880400,          // 仿真时间，不是墙钟
+  <b>"index"</b>: 8133,          // 步序
+  <b>"cursor"</b>: 8586,         // 原始数据行号（重放必需）
+  <b>"inputs"</b>:   { ... },    // 本步外部给定
+  <b>"meas"</b>:     { ... },    // 现场实测（可能降级）
+  <b>"metrics"</b>:  { ... },    // 引擎全量指标（过程量+结果量）
+  <b>"decisions"</b>:[ { ruleId, mode, action } ],
+  <b>"predictions"</b>: { PRED30_x, PRED30_RMSE_x, ... },
+  <b>"meta"</b>: { version, paramsHash, degraded:[...] }
+}</pre>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <h3>三条硬性要求</h3>
+          <p style="font-size:12.5px"><span class="ki"></span><b>meas 与 metrics 必须分字段</b>，同一物理量在两处不同名。</p>
+          <p style="font-size:12.5px"><span class="ki kw"></span><b>缺失要显式</b>：依赖字段缺失时"跳过"而不是"判假"——"不知道"和"正常"必须区分。</p>
+          <p style="font-size:12.5px;margin:0"><span class="ki kb"></span><b>降级不显示 0</b>：0 会被当成真实测量参与判断；宁可说"我不知道"。</p>
+        </div>
+        <div class="card">
+          <h3>三态解耦（告警方向性的来源）</h3>
+          <table>
+            <tr><td class="k">material</td><td>进出的、可称重的：流量、进料、电流、水量</td></tr>
+            <tr><td class="k">performance</td><td>设备能不能干好：效率、传热系数、内阻</td></tr>
+            <tr><td class="k">operational</td><td>当下跑在哪：温度、压力、浓度、SOC</td></tr>
+          </table>
+          <p style="font-size:12px;color:var(--muted);margin:8px 0 0">解耦后：运行量异常 → 反查能力量 → 定位物质量。混在扁平列表里，告警只会说"某个数不对"。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 门禁 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">E</span><h2>门禁：分级、四桶、三条铁律</h2>
+      <span class="sec-note">结论只是提案，哈希才是证据</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>S1–S6：让每级失败定位到不同类型的错误</h3>
+        <table>
+          <tr><td class="k">S1 契约</td><td>变量/单位/守恒齐备；三层同名（域 / 求解器 / 门禁）</td></tr>
+          <tr><td class="k">S2 基线</td><td>标称工况正常：KPI 达标、守恒、无振荡撞界</td></tr>
+          <tr><td class="k">S3 精度</td><td>逐通道 RMSE/MAE，对照<b>噪声底</b>而不是愿望</td></tr>
+          <tr><td class="k">S4 泛化</td><td>时间块留出窗口同样达标；单工况不算通过</td></tr>
+          <tr><td class="k" style="color:#b91c1c">S5 守恒/鲁棒</td><td>质量/能量残差、有限性、物理域、扰动不发散 —— <b>一票否决</b></td></tr>
+          <tr><td class="k">S6 证据</td><td><code>gateEvidence.hash === metricsHash</code>；数据集哈希绑定</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <h3>四桶判定：别把"没测到"当"通过"</h3>
+          <table>
+            <tr><td class="k">passed</td><td>通过</td></tr>
+            <tr><td class="k">unknown</td><td><b>没测到</b>（缺指标/缺输入）；required 时额外转成 failed</td></tr>
+            <tr><td class="k">failed</td><td>明确失败且 required</td></tr>
+            <tr><td class="k">advisory</td><td>明确失败但非必需：记账不拦</td></tr>
+          </table>
+          <p style="font-size:12px;margin:8px 0 0"><span class="chip ok">PASS</span><span class="chip warn">DEGRADED（知识冲突未裁决）</span><span class="chip bad">FAIL</span>
+          <span class="chip">每条 failed 必带 suggest</span></p>
+        </div>
+        <div class="callout bad">
+          <b>三条铁律：</b>①硬门禁任一条 FAIL → 整体 FAIL，不做加权平均；②≥2 互异工况且告警落点不同；
+          ③判据只能来自 run 的指标，<b>把数字喂进来会直接抛 <code>SIMUFORGE_IMMUTABLE</code></b>。
+        </div>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:12px">
+      <div class="card soft"><h3>不退化</h3><p style="font-size:12px;margin:0"><code>new ≤ baseline ×(1+tol)</code>，tol≈20%。没有这条，系统会缓慢地"合法地"变坏。</p></div>
+      <div class="card soft"><h3>成熟度</h3><p style="font-size:12px;margin:0">DRAFT → TESTED → <b>VALIDATED（需公开数据）</b> → PRODUCTION。无公开数据封顶 TESTED。</p></div>
+      <div class="card soft"><h3>可信度标签</h3><p style="font-size:12px;margin:0">FACT / INFER / PRIOR / GRAY。同一结论不得混用两种。</p></div>
+      <div class="card soft"><h3>证据预算</h3><p style="font-size:12px;margin:0">单轮 800 tokens 上限；判据不是越多越好，粒度靠阶段划分。</p></div>
+    </div>
+  </div>
+
+  <!-- 工具面 -->
+  <div class="sec">
+    <div class="sec-h"><span class="num">F</span><h2>工作台对象与工具面：四类对象，一条不可逆的顺序</h2>
+      <span class="sec-note">领域包 → 求解器版本 → run/batch + 门禁证据 → 控制计划</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>七个必会动作</h3>
+        <table>
+          <tr><td class="k">simuforge_run</td><td>init→step×ticks→finalize，出 <code>runId</code> 与 <code>metricsHash</code></td></tr>
+          <tr><td class="k">simuforge_batch</td><td>一求解器 × 多工况矩阵（cell 独立，失败不拖垮整批）</td></tr>
+          <tr><td class="k">simuforge_gate</td><td><code>{stage, runId, criteria}</code> → PASS/FAIL/DEGRADED + metricsHash</td></tr>
+          <tr><td class="k">simuforge_evaluate</td><td>读指标 + 基线对比 + 自评（<b>不写门禁证据</b>）</td></tr>
+          <tr><td class="k">simuforge_solver_register</td><td>登记 manifest 到 draft/candidate（同名同版本拒绝）</td></tr>
+          <tr><td class="k">simuforge_panel_create</td><td>看板：center 恰一个 process-flow，left ≤4，right ≤6</td></tr>
+          <tr><td class="k">simuforge_knowledge_write</td><td>同键同值提置信度；同键异值记冲突 → 门禁降 DEGRADED</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>三条接线事实（不知道就会误判）</h3>
+        <p style="font-size:12.5px"><b>①</b> 工具返回的是<b>一段文本</b>（<code>{text}</code>），<code>runId</code>/<code>metricsHash</code>/拒绝码都在文本里，不是结构化 JSON。</p>
+        <p style="font-size:12.5px"><b>②</b> 拒绝统一是 <code>拒绝（&lt;CODE&gt;）：&lt;message&gt;</code>；看到它别当崩溃，按码改。</p>
+        <p style="font-size:12.5px"><b>③</b> <b>没有 promote / cancel / rollback</b>：这三件事只能在人工会话里做。</p>
+        <div class="callout" style="margin-top:10px">
+          <b>观测面三层信息架构：</b>L1 骨架（拓扑/沿程/KPI，永不折叠）→ L2 关注（异常升维、告警队列）→ L3 详情（原理、方程、全量指标、回放，走抽屉不弹浮层）。
+          诊断经验：用户说"信息太多抓不住重点"，问题几乎总是<b>所有模块权重相同</b>。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>SimDex · 仿真计算体系 ｜ 内容来自 industrial-solver-forge <code>references/01</code>、<code>references/06</code>、<code>references/08</code>，并以 DSH SimuForge 工作台实现为实证</div>
+    <div class="r">system · v1.1.0</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "<solver-name>",
+  "version": "0.1.0",
+  "solverRef": "solver:<solver-name>@0.1.0",
+  "protocol": "stdio-json-lines",
+  "protocolVersion": "v1",
+  "entry": "solver.py",
+  "runtime": { "command": "py", "args": ["-3"] },
+  "determinism": { "seed": 42, "floatMode": "strict" },
+  "deps": { "python": "3.10" },
+  "ops": ["init", "step", "checkpoint", "restore", "finalize"],
+  "deterministic": true,
+  "metrics": [
+    { "name": "<state_var_1>", "unit": "<unit>", "direction": "target" },
+    { "name": "<output_var_1>", "unit": "<unit>", "direction": "maximise" },
+    { "name": "<bounded_metric>", "unit": "<unit>", "direction": "minimise" },
+    { "name": "<residual_metric>", "unit": "1", "direction": "minimise" },
+    { "name": "<substeps_metric>", "unit": "1", "direction": "target" }
+  ],
+  "gateEvidence": {
+    "hash": "<sha256 from simuforge_gate.metricsHash — never compute it yourself>",
+    "runId": "<run-YYYYMMDD-NNN>",
+    "gateId": "S5",
+    "note": "<one human sentence: which判决 this hash belongs to>"
+  }
+}

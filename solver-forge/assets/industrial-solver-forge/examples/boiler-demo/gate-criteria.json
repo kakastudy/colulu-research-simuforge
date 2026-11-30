@@ -1,0 +1,7 @@
+[
+  { "id": "no_nan_inf", "check": "no_nan_inf", "required": true },
+  { "id": "energy_conserved", "check": "conservation_residual", "metric": "能量残差", "op": "<=", "value": 0.02, "required": true },
+  { "id": "furnace_limit", "metric": "最大温度", "op": "<=", "value": 1650, "required": true },
+  { "id": "duty_positive", "metric": "热负荷", "op": ">=", "value": 0, "required": true },
+  { "id": "drum_advisory", "metric": "T.drum", "op": "<=", "value": 330, "required": false }
+]

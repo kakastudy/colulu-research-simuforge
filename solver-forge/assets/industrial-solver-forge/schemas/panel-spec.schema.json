@@ -1,0 +1,223 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "simuforge://schemas/panel-spec.schema.json",
+  "title": "SimuForge Panel Spec v2",
+  "description": "会话生成看板的合法文档。结构以工作台校验器为准：三区布局（center 恰一个 process-flow、left ≤4、right ≤6）、模块类型封闭九种、bind 只有四个键。",
+  "type": "object",
+  "required": ["specVersion", "id", "domain", "modules", "layout"],
+  "additionalProperties": false,
+  "properties": {
+    "specVersion": {
+      "const": 2,
+      "description": "恒为 2。写 1 会被判结构坏；平台只认 v2。"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "记录身份，形如 panel-<domain>-01。panel_update 时新 spec.id 必须等于 panelId。"
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "description": "领域 id，与 domain.json 的 id 同一词表。写成未注册的 id，bind.fields 会被记成 unverified（无法对变量表）。"
+    },
+    "title": {
+      "type": "string",
+      "description": "看板标题。写\"这次看什么\"，不写设备清单。"
+    },
+    "form": {
+      "type": "string",
+      "description": "形态标记，工作台用 dashboard。"
+    },
+    "plantRef": {
+      "type": "string",
+      "description": "可选：绑定的工厂版本，形如 plant:<id>@<version>。绑了就必须真实存在。"
+    },
+    "solver": {
+      "type": "object",
+      "description": "可选：求解器引用 {\"ref\":\"solver:<name>@<version>\"}。没有它 start 时必须显式传 solverRef。"
+    },
+    "datasets": {
+      "type": "array",
+      "description": "可选：数据集引用列表。"
+    },
+    "tick": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "enum": ["asap", "realtime"],
+          "description": "asap = 尽快推帧；realtime = 按真实节拍推。写别的值直接被拒。"
+        }
+      },
+      "description": "节拍。必须是对象（只写数字会被判结构坏），或整个省略。"
+    },
+    "buffer": {
+      "type": ["integer", "object"],
+      "minimum": 1,
+      "description": "环形缓冲长度（帧）。省略用平台缺省；写成 0 会让回看永远为空。"
+    },
+    "decisions": {
+      "type": "object",
+      "description": "可选：决策面板配置（动作分级 advisory/confirm/shield）。"
+    },
+    "migration": {
+      "type": "object",
+      "description": "可选：从旧看板迁移的映射。"
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/module" },
+      "description": "模块表。每个模块的 id 必须唯一，且必须出现在 layout 的恰好一个区里。"
+    },
+    "layout": {
+      "type": "object",
+      "required": ["center", "left", "right"],
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "中心区：恰一个模块 id，且该模块 type 必须是 process-flow（全拓扑骨架，永不折叠）。"
+        },
+        "left": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "左栏：≤4 个模块 id。"
+        },
+        "right": {
+          "type": "array",
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "右栏：≤6 个模块 id。"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "bind": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "数据来源：engine（引擎帧）/ scenario（工况批）/ 领域自定义来源名。"
+        },
+        "fields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "绑定的指标名，必须是 domain.json 变量表里的名字（三层同名）。"
+        },
+        "ref": {
+          "type": "string",
+          "description": "可选：引用某个已登记对象（求解器、数据集、工厂）。"
+        },
+        "batchId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "工况批 id。scenario 模块必须有它（或 options.batchId），否则渲染器不知道该切哪一批。"
+        }
+      },
+      "description": "bind 只承载这四个键（校验器原话：source, fields, ref, batchId）。多写一个键就是 422。"
+    },
+    "module": {
+      "type": "object",
+      "required": ["id", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "稳定标识：进 layout、进验收探针、进 URL。改一次结构全部脚本作废。"
+        },
+        "type": {
+          "enum": ["process-flow", "node-inspector", "scenario", "alarm", "line", "gauge", "table", "topology", "heatmap"],
+          "description": "模块类型封闭九种。想加第十种 = 改平台，不是改看板。"
+        },
+        "title": {
+          "type": "string",
+          "description": "模块标题。写\"看什么\"，不写数据值。"
+        },
+        "bind": { "$ref": "#/definitions/bind" },
+        "options": {
+          "type": "object",
+          "description": "模块选项。line 必须有 options.windowSec（>0）；scenario 可在此放 batchId。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["type"],
+            "properties": { "type": { "const": "line" } }
+          },
+          "then": {
+            "required": ["options"],
+            "properties": {
+              "options": {
+                "type": "object",
+                "required": ["windowSec"],
+                "properties": {
+                  "windowSec": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "曲线窗口秒数，必须 >0：渲染器不知道没有它该画多长。"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["type"],
+            "properties": { "type": { "const": "scenario" } }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["bind"],
+                "properties": { "bind": { "required": ["batchId"] } }
+              },
+              {
+                "required": ["options"],
+                "properties": { "options": { "required": ["batchId"] } }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "enum": ["process-flow", "node-inspector", "scenario", "line", "gauge", "table", "topology", "heatmap"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bind": {
+                "properties": {
+                  "fields": {
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^(?!\\*$).+$",
+                      "description": "只有 alarm 允许 fields:[\"*\"]（通配=全部指标）。别的模块写 * 等于放弃三层同名，本 schema 直接拒。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "模块五要素里 schema 能管到的部分（id/类型/数据来源/选项）；空状态、异常状态、交互边界靠评审，不在 JSON 里。"
+    }
+  }
+}
