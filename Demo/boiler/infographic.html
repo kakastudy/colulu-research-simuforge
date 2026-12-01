@@ -82,7 +82,7 @@
   <div class="head">
     <div>
       <div class="brand">
-        <img src="assets/simdex-logo.jpg" alt="SimDex">
+        <img src="simdex-logo.jpg" alt="SimDex">
         <div class="name">SimDex <span>· Simulation &amp; Intelligent Model-based Decision EXecution</span></div>
       </div>
       <h1>成果案例：锅炉燃烧决策支持系统</h1>
@@ -234,25 +234,25 @@
 
     <div class="grid g2">
       <div class="shot">
-        <img src="assets/iterate.png" alt="引擎版本迭代页">
+        <img src="screenshots/iterate.png" alt="引擎版本迭代页">
         <div class="cap"><b>迭代控制台</b>基准版本、采样窗口、策略（数据驱动 / 大模型 / 两者）、执行体与门禁复核在同一屏；运行中锁定参数，避免"界面显示的"和"实际跑的"不一致。</div>
       </div>
       <div class="shot">
-        <img src="assets/iterate-v2.png" alt="迭代界面 v2">
+        <img src="screenshots/iterate-v2.png" alt="迭代界面 v2">
         <div class="cap"><b>迭代界面 v2</b>事件按角色着色（系统 / Agent / 大模型 / 采样 / 再标定 / 校验 / 门禁），结果区逐条 PASS/FAIL，变更参数 from→to 带理由。</div>
       </div>
       <div class="shot">
-        <img src="assets/substrate.png" alt="执行体选择">
+        <img src="screenshots/substrate.png" alt="执行体选择">
         <div class="cap"><b>执行体选择</b>本地 worker / 无界面会话 / 客户端会话共用同一份交接包；能力缺失（CLI 不在、桥不可用）如实显示，不给"大概能跑"。</div>
       </div>
       <div class="shot">
-        <img src="assets/goal-session.png" alt="Goal 会话卡片">
+        <img src="screenshots/goal-session.png" alt="Goal 会话卡片">
         <div class="cap"><b>Goal 会话</b>objective / 现状 / 硬约束 / 完成判据四段式交接后，在本机客户端里跑起来；四条断言（sessionId、goalId、goalMode、attached）缺一即记降级。</div>
       </div>
     </div>
 
     <div class="shot" style="margin-top:12px">
-      <img src="assets/acceptance.png" alt="迭代验收">
+      <img src="screenshots/acceptance.png" alt="迭代验收">
       <div class="cap"><b>迭代验收（自动截图）</b>一次迭代的完整实验记录页：状态条（版本 x→y、执行体、模型来源、计时、门禁结论）、参数改动与理由、逐条门禁结果、落盘与追溯坐标。
         这一页就是"我们凭什么相信这次改动"的答案。</div>
     </div>
@@ -264,25 +264,25 @@
       <span class="sec-note">事故复盘时"结果是什么"通常不争议，"从哪一步开始不对"才是真问题</span></div>
     <div class="grid g2">
       <div class="shot">
-        <img src="assets/verification-overview.png" alt="验证结果总览">
+        <img src="screenshots/verification-overview.png" alt="验证结果总览">
         <div class="cap"><b>验证总览（6 面板）</b>A：RMSE 对照（初始阈值 / 修订门禁 / 实测，对数轴）· B：门禁通过矩阵（11 项）· C/D/E：主汽流量、主汽温度、排烟温度实测 vs 模型（留出周 1008 步）· F：故障注入检出时间线（残差 σ + 4σ 阈值 + 检出标记）。</div>
       </div>
       <div class="shot">
-        <img src="assets/verification-health.png" alt="健康守恒预测排放">
+        <img src="screenshots/verification-health.png" alt="健康守恒预测排放">
         <div class="cap"><b>四类指标同屏</b>健康（降级计数 / NIS / CUSUM）· 守恒（质量/能量残差）· 预测（PRED30/60 与误差带）· 排放（O₂/CO/CO₂/SO₂/NOx）。硬约束与精度指标分开呈现，不混权重。</div>
       </div>
       <div class="shot">
-        <img src="assets/versions.png" alt="版本管理">
+        <img src="screenshots/versions.png" alt="版本管理">
         <div class="cap"><b>版本管理</b>每个版本直接显示门禁结论 + runId + 哈希；同名同版本拒绝覆盖，"只增不改"写在界面上而不是文档里。</div>
       </div>
       <div class="shot">
-        <img src="assets/prod.png" alt="生产运行">
+        <img src="screenshots/prod.png" alt="生产运行">
         <div class="cap"><b>生产运行</b>逐帧回放 + 告警 + 决策；模型值与实测值分字段呈现，降级显式，不拿 0 填缺口。</div>
       </div>
     </div>
     <div class="grid g2" style="margin-top:12px">
       <div class="shot">
-        <img src="assets/cfd.png" alt="CFD 热力图">
+        <img src="screenshots/cfd.png" alt="CFD 热力图">
         <div class="cap"><b>昂贵过程量</b>场级 CFD 走异步 worker + 节流（每 N 帧）+ <code>stale</code> 标记 + 降采样；重算期间旧场继续显示但明确标"过期"，不假装是新场。</div>
       </div>
       <div class="card">

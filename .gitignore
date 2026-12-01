@@ -5,11 +5,11 @@ IndPenSim_V2.01/
 # 逐轮研发日志与证据 JSON（约 46 MB，本地工作产物）
 runs/
 # 稿件 PDF / 渲染 HTML（写作中间物）
-paper/*.pdf
-paper/*.html
+**/paper/*.pdf
+**/paper/*.html
 # 宣传卡片与过程截图
-docs/promo/
-docs/screenshots/
+**/docs/promo/
+**/docs/screenshots/
 
 # ---- Python ----
 __pycache__/
@@ -31,7 +31,10 @@ _dbg.txt
 Thumbs.db
 
 # ---- 内部文档 ----
-docs/README.internal.md
+**/docs/README.internal.md
 
 # ---- 信息图中间产物 ----
-docs/blog/assets/_*
+**/docs/blog/assets/_*
+
+# ---- 方法论资产的运行时残留 ----
+skill/node_modules/

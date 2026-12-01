@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>SimDex 体系 · 信息图索引</title>
+<title>SimDex · 方法论信息图索引</title>
 <style>
   :root{--ink:#0b1220;--body:#334155;--muted:#64748b;--line:#e2e8f0;--soft:#f8fafc;--accent:#1d4ed8;--mono:ui-monospace,Consolas,monospace}
   *{box-sizing:border-box}
@@ -15,7 +15,7 @@
   .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
   .card:hover{border-color:#bfdbfe;box-shadow:0 6px 20px rgba(29,78,216,.08)}
-  .card img{display:block;width:100%;height:260px;object-fit:cover;object-position:top}
+  .card img{display:block;width:100%;height:240px;object-fit:cover;object-position:top}
   .card .b{padding:12px 14px}
   .card b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
   .card span{font-size:12.5px;color:var(--muted)}
@@ -30,40 +30,40 @@
 <div class="wrap">
   <div class="top">
     <img src="assets/simdex-logo.jpg" alt="SimDex">
-    <h1>SimDex 体系 · 信息图索引</h1>
+    <h1>SimDex · 方法论信息图</h1>
   </div>
-  <p class="sub">四张可独立发布的长图。点任一卡片看原尺寸；发博客请上传 <code>shots/</code> 下的 PNG。</p>
+  <p class="sub">三张可独立发布的长图。点开看原尺寸；发博客请上传 <code>shots/</code> 下的 PNG。
+    案例成果图在 <a href="../../Demo/boiler/README.md">Demo/boiler</a>。</p>
 
   <div class="row">
     <a class="card" href="01-workflow.html">
-      <img src="assets/verification-health.png" alt="" style="object-position:center">
+      <img src="shots/01-workflow.png" alt="">
       <div class="b"><b>① 工业求解器研发工作流</b><span>九阶段 · L1→L4 逼近 · 监察五指 · 三条合法终止</span>
         <div class="go">01-workflow.html · 1440×2324</div></div>
     </a>
     <a class="card" href="02-simulation-system.html">
-      <img src="assets/cfd.png" alt="" style="object-position:center">
+      <img src="shots/02-simulation-system.png" alt="">
       <div class="b"><b>② 仿真计算体系</b><span>四层两链 · 帧结构 · S1–S6 门禁 · 13 分区 · 工具面</span>
         <div class="go">02-simulation-system.html · 1440×2874</div></div>
     </a>
     <a class="card" href="03-skill-system.html">
-      <img src="assets/principle.png" alt="" style="object-position:center">
+      <img src="shots/03-skill-system.png" alt="">
       <div class="b"><b>③ Skill 体系</b><span>三层加载 · 17 篇路由 · 6 个脚本 · 34 条自检 · 双形态分发</span>
         <div class="go">03-skill-system.html · 1440×2318</div></div>
     </a>
-    <a class="card" href="04-case-boiler.html">
-      <img src="assets/acceptance.png" alt="" style="object-position:center">
-      <div class="b"><b>④ 成果案例：锅炉燃烧决策支持系统</b><span>15 版迭代 · 89 项指标 · 自迭代七步 · 自动截图</span>
-        <div class="go">04-case-boiler.html · 1440×6529（长图）</div></div>
+    <a class="card" href="../../Demo/boiler/infographic.html">
+      <img src="../../Demo/boiler/infographic.png" alt="">
+      <div class="b"><b>④ 成果案例：锅炉燃烧决策支持系统</b><span>已移入 Demo/boiler/ · 15 版迭代 · 自迭代七步 · 自动截图</span>
+        <div class="go">../../Demo/boiler/infographic.html · 1440×6529</div></div>
     </a>
   </div>
 
   <div class="note">
-    <b>关于事实分级：</b>①–③ 的结构与判据来自仓库本体（<code>SKILL.md</code> / <code>references/</code> / <code>selftest</code>），可逐条核对；
-    ④ 的每个数字来自该工程的 <code>.simuforge/</code> 产物与验证报告，截图是工程自带验收脚本自动抓取的原件。
-    详见 <code>README.md</code>。
+    <b>事实分级：</b>①②③ 的结构与判据来自 <code>skill/</code> 的正文与自检，可逐条核对；
+    ④ 的数字与截图来自锅炉燃烧决策支持系统工程的运行产物，出处见 <code>Demo/boiler/README.md</code>。
   </div>
 
-  <div class="foot"><span>SimDex · Simulation &amp; Intelligent Model-based Decision EXecution</span><span>industrial-solver-forge v1.1.0</span></div>
+  <div class="foot"><span>SimDex · Simulation &amp; Intelligent Model-based Decision EXecution</span><span>skill v1.1.0</span></div>
 </div>
 </body>
 </html>
