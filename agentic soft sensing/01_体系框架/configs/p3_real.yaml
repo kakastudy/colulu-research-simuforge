@@ -1,0 +1,68 @@
+p3_real:
+  phase: p3_real_data_system_integration
+  evidence_kind: single_device_time_split_controlled
+  dataset_id: mendeley_blast_furnace
+  asset_id: evraz_zsmk_blast_furnace
+  process: blast_furnace
+  target: hot_metal_si
+  target_unit: percent
+  feature_set_id: mendeley_v1
+  model_id: ridge
+  physical_bounds: [0.0, 5.0]
+  release_lags_minutes: [0, 120]
+  split:
+    train_fraction: 0.60
+    validation_fraction: 0.15
+    shadow_fraction: 0.10
+    test_fraction: 0.15
+  diagnosis_trigger_fraction: 0.02
+  e5_selection_min_improvement: 0.02
+  e5_refit_if_direct: true
+  calibration_scenarios:
+    - {mechanism: mcar, ratio: 0.10, seed: 42}
+    - {mechanism: mcar, ratio: 0.30, seed: 42}
+    - {mechanism: structural, ratio: 0.20, variant: mixed, seed: 42}
+    - {mechanism: importance, ratio: 0.20, tier: high, seed: 42}
+    - {mechanism: joint, ratio: 0.20, window_hours: 48, seed: 42}
+  scenarios:
+    - id: clean
+      seeds: [42]
+      drift: false
+      missing: none
+      candidate_bias: 0.0
+      shadow_labels_available: true
+    - id: controlled_missing
+      seeds: [42, 43]
+      drift: false
+      missing: mcar
+      missing_ratio: 0.20
+      candidate_bias: 0.0
+      shadow_labels_available: true
+    - id: controlled_stress
+      seeds: [42, 43]
+      drift: true
+      missing: none
+      validation_covariate_shift: true
+      lifecycle_events: true
+      candidate_bias: 0.0
+      shadow_labels_available: true
+    - id: controlled_recoverable_shift
+      seeds: [42, 43]
+      drift: true
+      missing: none
+      target_shift: 0.35
+      validation_shift_start_fraction: 0.30
+      shadow_shift: true
+      test_reversion: true
+      candidate_bias: 0.0
+      shadow_labels_available: true
+  controlled_validation:
+    event_length_rows: 300
+    start_fraction: 0.65
+    start_jitter_rows: 0
+  note: >-
+    This is one Mendeley asset with chronological train/validation/shadow/test splits. Controlled
+    interventions are synthetic modifications of held-out real rows, not observed industrial failures.
+    Validation labels are used only when released before the first shadow origin; shadow labels are
+    used only when released before the first test origin; test labels are used for causal chunk
+    monitoring and final evaluation only. No ZJU training, merge, cross-device or cross-process claim.

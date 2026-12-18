@@ -1,0 +1,26 @@
+phase2:
+  release_lags_minutes: [0, 120]
+  source_fraction: 0.60
+  target_adaptation_fraction: 0.60
+  target_validation_fraction: 0.20
+  target_test_fraction: 0.20
+  target_label_budgets: [0.0, 0.01, 0.05, 0.10, 0.20]
+  seeds: [42, 43, 44]
+  base_model: ridge
+  source_ridge_alpha: 1.0
+  scratch_ridge_alpha: 1.0
+  residual_ridge_alpha: 10.0
+  coral_regularization: 0.001
+  min_internal_selection_labels: 10
+  internal_train_fraction: 0.70
+  shift_threshold: 0.10
+  transfer_tools:
+    - op.parameter_residual_ridge
+    - op.feature_standardization_alignment
+    - op.coral_covariance_alignment
+    - op.rule_transfer_selection
+    - op.capability_agent_transfer_selection
+  note: >-
+    Target label budget is the fraction of the target adaptation pool used for supervised
+    adaptation. Unlabeled target adaptation features are available to all strategies.
+    Validation/test labels are reserved for evaluation and oracle analysis, not planner selection.

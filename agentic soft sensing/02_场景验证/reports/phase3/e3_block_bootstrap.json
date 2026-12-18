@@ -1,0 +1,114 @@
+{
+  "0": {
+    "M0_complete_oracle": {
+      "blocks": 31,
+      "ci_high": 0.20636300143091799,
+      "ci_low": 0.1170919808871823,
+      "resamples": 200
+    },
+    "M1_median": {
+      "blocks": 31,
+      "ci_high": 0.21623012132468178,
+      "ci_low": 0.12203651626799591,
+      "resamples": 200
+    },
+    "M2_knn": {
+      "blocks": 31,
+      "ci_high": 0.20946965424610992,
+      "ci_low": 0.11800564080153599,
+      "resamples": 200
+    },
+    "M3_mice": {
+      "blocks": 31,
+      "ci_high": 0.21353874693262392,
+      "ci_low": 0.12287235502190416,
+      "resamples": 200
+    },
+    "M4_fixed_subset": {
+      "blocks": 31,
+      "ci_high": 0.2255057312801725,
+      "ci_low": 0.12295617841974327,
+      "resamples": 200
+    },
+    "M5_specialist": {
+      "blocks": 31,
+      "ci_high": 0.21237918373366665,
+      "ci_low": 0.11440290738387324,
+      "resamples": 200
+    },
+    "M6_rules": {
+      "blocks": 31,
+      "ci_high": 0.2142263930990027,
+      "ci_low": 0.12260721922151316,
+      "resamples": 200
+    },
+    "M7_agentic": {
+      "blocks": 31,
+      "ci_high": 0.20946965424610992,
+      "ci_low": 0.11800564080153599,
+      "resamples": 200
+    },
+    "M7_agentic_accepted": {
+      "blocks": 31,
+      "ci_high": 0.2019078266489332,
+      "ci_low": 0.11651117160551838,
+      "resamples": 200
+    }
+  },
+  "120": {
+    "M0_complete_oracle": {
+      "blocks": 31,
+      "ci_high": 0.21624777253196414,
+      "ci_low": 0.12614543394893815,
+      "resamples": 200
+    },
+    "M1_median": {
+      "blocks": 31,
+      "ci_high": 0.23431562936648598,
+      "ci_low": 0.13352262751336547,
+      "resamples": 200
+    },
+    "M2_knn": {
+      "blocks": 31,
+      "ci_high": 0.21944349151136897,
+      "ci_low": 0.12592219029950177,
+      "resamples": 200
+    },
+    "M3_mice": {
+      "blocks": 31,
+      "ci_high": 0.2275601598658012,
+      "ci_low": 0.1369419914242289,
+      "resamples": 200
+    },
+    "M4_fixed_subset": {
+      "blocks": 31,
+      "ci_high": 0.2398729006811254,
+      "ci_low": 0.1299140543425389,
+      "resamples": 200
+    },
+    "M5_specialist": {
+      "blocks": 31,
+      "ci_high": 0.226667485414276,
+      "ci_low": 0.12199754424173227,
+      "resamples": 200
+    },
+    "M6_rules": {
+      "blocks": 31,
+      "ci_high": 0.2263653064451854,
+      "ci_low": 0.13335522759906573,
+      "resamples": 200
+    },
+    "M7_agentic": {
+      "blocks": 31,
+      "ci_high": 0.21944349151136897,
+      "ci_low": 0.12592219029950177,
+      "resamples": 200
+    },
+    "M7_agentic_accepted": {
+      "blocks": 31,
+      "ci_high": 0.21164568932483482,
+      "ci_low": 0.1242298792280274,
+      "resamples": 200
+    }
+  }
+}

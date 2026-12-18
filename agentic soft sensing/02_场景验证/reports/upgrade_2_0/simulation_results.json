@@ -1,0 +1,3284 @@
+{
+  "E1": {
+    "rows": [
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.006292726836277464,
+            "mae": 0.062039680801023775,
+            "n": 280,
+            "r2": 0.9929723069965485,
+            "rmse": 0.0777373235532952
+          },
+          "validation": {
+            "bias": 0.0011526296552871573,
+            "mae": 0.061757753062729834,
+            "n": 280,
+            "r2": 0.9931649995069731,
+            "rmse": 0.07718229838809922
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.4571547645436479,
+            "1": 0.5886899588325231,
+            "2": 0.7612131505172992,
+            "3": 0.9679590267669592,
+            "4": 0.8272051620922083,
+            "5": 0.7200968777305607,
+            "6": 0.6586782748245604,
+            "7": 0.5076480716657901,
+            "8": 0.3967696793836504
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "none",
+          "sensor_noise_ratio": 0.6475546154204732,
+          "target_noise_ratio": 0.5809601639156827
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.006292726836277464,
+            "mae": 0.062039680801023775,
+            "n": 280,
+            "r2": 0.9929723069965485,
+            "rmse": 0.0777373235532952
+          },
+          "validation": {
+            "bias": 0.0011526296552871573,
+            "mae": 0.061757753062729834,
+            "n": 280,
+            "r2": 0.9931649995069731,
+            "rmse": 0.07718229838809922
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "none",
+        "scenario": "clean",
+        "seed": 101,
+        "truth": "none"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.18835694315016036,
+            "mae": 0.633377690226818,
+            "n": 280,
+            "r2": 0.25449706039804376,
+            "rmse": 0.800659522844598
+          },
+          "validation": {
+            "bias": 0.03549243625173518,
+            "mae": 0.6283172275084394,
+            "n": 280,
+            "r2": 0.3159830243217534,
+            "rmse": 0.7721147909195667
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "lag_information_gap"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": false,
+          "lag_correlations": {
+            "0": 0.4571547645436479,
+            "1": 0.5886899588325231,
+            "2": 0.7612131505172992,
+            "3": 0.9679590267669592,
+            "4": 0.8272051620922083,
+            "5": 0.7200968777305607,
+            "6": 0.6586782748245604,
+            "7": 0.5076480716657901,
+            "8": 0.3967696793836504
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "lag_information_gap",
+          "sensor_noise_ratio": 0.6475546154204732,
+          "target_noise_ratio": 0.5809601639156827
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.006292726836277464,
+            "mae": 0.062039680801023775,
+            "n": 280,
+            "r2": 0.9929723069965485,
+            "rmse": 0.0777373235532952
+          },
+          "validation": {
+            "bias": 0.0011526296552871573,
+            "mae": 0.061757753062729834,
+            "n": 280,
+            "r2": 0.9931649995069731,
+            "rmse": 0.07718229838809922
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "lag_information_gap",
+        "scenario": "lag_hidden",
+        "seed": 101,
+        "truth": "lag_information_gap"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.06568189722214969,
+            "mae": 0.3627991501566902,
+            "n": 280,
+            "r2": 0.6787194448646152,
+            "rmse": 0.5256121721071324
+          },
+          "validation": {
+            "bias": -0.04415061325761427,
+            "mae": 0.3682594415873522,
+            "n": 280,
+            "r2": 0.6708020359141751,
+            "rmse": 0.5356449346828615
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "missing_sensor"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.4114037189580849,
+            "1": 0.5616285610926706,
+            "2": 0.74568072559403,
+            "3": 0.9645232735556739,
+            "4": 0.8156599671331839,
+            "5": 0.7067860771909085,
+            "6": 0.6510273745225821,
+            "7": 0.5083842248504313,
+            "8": 0.38625589750707723
+          },
+          "missing_fraction": 0.3339285714285714,
+          "primary_cause": "missing_sensor",
+          "sensor_noise_ratio": 0.5458448961193508,
+          "target_noise_ratio": 0.5809601639156827
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6",
+            "x_mean3"
+          ],
+          "test": {
+            "bias": -0.04281359717286439,
+            "mae": 0.3336817897055092,
+            "n": 280,
+            "r2": 0.7468428201376215,
+            "rmse": 0.4665716191670879
+          },
+          "validation": {
+            "bias": -0.04721300353528025,
+            "mae": 0.3518592889876065,
+            "n": 280,
+            "r2": 0.7306519299536993,
+            "rmse": 0.48451292406439245
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "missing_sensor",
+        "scenario": "missing_sensor",
+        "seed": 101,
+        "truth": "missing_sensor"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.07689236877880225,
+            "mae": 0.42351406978966966,
+            "n": 280,
+            "r2": 0.6762817487022992,
+            "rmse": 0.5276024287814135
+          },
+          "validation": {
+            "bias": 0.0835030689579137,
+            "mae": 0.4088363634633553,
+            "n": 280,
+            "r2": 0.6829083489440707,
+            "rmse": 0.5257034603465004
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "sensor_noise"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.2996135336263405,
+            "1": 0.41365751423428704,
+            "2": 0.5493366522588163,
+            "3": 0.6890817482840297,
+            "4": 0.6020073245860619,
+            "5": 0.5389166633930746,
+            "6": 0.5055699969516797,
+            "7": 0.3864410338659195,
+            "8": 0.29828528980867636
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "sensor_noise",
+          "sensor_noise_ratio": 1.0706998453666448,
+          "target_noise_ratio": 0.5809601639156827
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6",
+            "x_smooth3"
+          ],
+          "test": {
+            "bias": -0.04785316629902086,
+            "mae": 0.38166511758678057,
+            "n": 280,
+            "r2": 0.74353759748388,
+            "rmse": 0.46960752394666455
+          },
+          "validation": {
+            "bias": 0.08431831510963159,
+            "mae": 0.3723027843325128,
+            "n": 280,
+            "r2": 0.7386445543934883,
+            "rmse": 0.4772700793721602
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "sensor_noise",
+        "scenario": "sensor_noise",
+        "seed": 101,
+        "truth": "sensor_noise"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.07211864515724574,
+            "mae": 0.7216741962006754,
+            "n": 280,
+            "r2": 0.4898054740860036,
+            "rmse": 0.9007116393408338
+          },
+          "validation": {
+            "bias": -0.09393620334587213,
+            "mae": 0.7282227714032925,
+            "n": 280,
+            "r2": 0.4610934436046119,
+            "rmse": 0.9336957520753568
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "label_noise"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.2730213310346161,
+            "1": 0.38366999802291,
+            "2": 0.49148188332114323,
+            "3": 0.6116636123199136,
+            "4": 0.5056061349866148,
+            "5": 0.44787920555732363,
+            "6": 0.4001628114684625,
+            "7": 0.30750556284503155,
+            "8": 0.22222337186779173
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "label_noise",
+          "sensor_noise_ratio": 0.6475546154204732,
+          "target_noise_ratio": 1.1534158823214848
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.07211864515724574,
+            "mae": 0.7216741962006754,
+            "n": 280,
+            "r2": 0.4898054740860036,
+            "rmse": 0.9007116393408338
+          },
+          "validation": {
+            "bias": -0.09393620334587213,
+            "mae": 0.7282227714032925,
+            "n": 280,
+            "r2": 0.4610934436046119,
+            "rmse": 0.9336957520753568
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "label_noise",
+        "scenario": "label_noise",
+        "seed": 101,
+        "truth": "label_noise"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.006579706180995893,
+            "mae": 0.06228730903906243,
+            "n": 277,
+            "r2": 0.9929784105742128,
+            "rmse": 0.07807537192400933
+          },
+          "validation": {
+            "bias": 0.001572110527478501,
+            "mae": 0.06188664990571403,
+            "n": 280,
+            "r2": 0.9930728304211034,
+            "rmse": 0.07729830228280016
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 0,
+          "causes": [
+            "time_misalignment"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.9679196893018833,
+            "1": 0.8271534602952904,
+            "2": 0.7200594568472466,
+            "3": 0.6585508475663723,
+            "4": 0.5072777244009401,
+            "5": 0.3959280314343977,
+            "6": 0.31318394627478063,
+            "7": 0.26251627138478456,
+            "8": 0.22915454935752622
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "time_misalignment",
+          "sensor_noise_ratio": 0.6475546154204732,
+          "target_noise_ratio": 0.5814736402799828
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.006579706180995893,
+            "mae": 0.06228730903906243,
+            "n": 277,
+            "r2": 0.9929784105742128,
+            "rmse": 0.07807537192400933
+          },
+          "validation": {
+            "bias": 0.001572110527478501,
+            "mae": 0.06188664990571403,
+            "n": 280,
+            "r2": 0.9930728304211034,
+            "rmse": 0.07729830228280016
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "time_misalignment",
+        "scenario": "time_misalignment",
+        "seed": 101,
+        "truth": "time_misalignment"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.3294537545789825,
+            "mae": 2.87907826677432,
+            "n": 280,
+            "r2": 0.08468094118152036,
+            "rmse": 3.4775826639247565
+          },
+          "validation": {
+            "bias": 0.7409612193268396,
+            "mae": 2.4621304617313706,
+            "n": 280,
+            "r2": -0.031698414968337696,
+            "rmse": 2.95440363046641
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "unexplained_residual_possible_latent"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.032325928861304316,
+            "1": 0.06907434569332836,
+            "2": 0.11336337277929219,
+            "3": 0.17092773173597847,
+            "4": 0.12871205902454083,
+            "5": 0.08441665783093895,
+            "6": 0.052893926292540375,
+            "7": 0.001259062362764161,
+            "8": -0.03948758916617398
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "unexplained_residual_possible_latent",
+          "sensor_noise_ratio": 0.6475546154204732,
+          "target_noise_ratio": 0.40388644588012007
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.3294537545789825,
+            "mae": 2.87907826677432,
+            "n": 280,
+            "r2": 0.08468094118152036,
+            "rmse": 3.4775826639247565
+          },
+          "validation": {
+            "bias": 0.7409612193268396,
+            "mae": 2.4621304617313706,
+            "n": 280,
+            "r2": -0.031698414968337696,
+            "rmse": 2.95440363046641
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "unexplained_residual_possible_latent",
+        "scenario": "latent_unobserved",
+        "seed": 101,
+        "truth": "unexplained_residual_possible_latent"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -1.6062927268362774,
+            "mae": 1.6062927268362774,
+            "n": 280,
+            "r2": -2.007546367379397,
+            "rmse": 1.6081603829684767
+          },
+          "validation": {
+            "bias": -1.4388473703447129,
+            "mae": 1.4448291457749043,
+            "n": 280,
+            "r2": -1.004603316212593,
+            "rmse": 1.5190347534306083
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "regime_change"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.34288927403122477,
+            "1": 0.4439120064292047,
+            "2": 0.5748168635354889,
+            "3": 0.7330392588326564,
+            "4": 0.6254249764357569,
+            "5": 0.5413399394429211,
+            "6": 0.4916817916257771,
+            "7": 0.3707613572422569,
+            "8": 0.28162312128363176
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "regime_change",
+          "sensor_noise_ratio": 0.6475546154204732,
+          "target_noise_ratio": 0.44734337615289016
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -1.6062927268362774,
+            "mae": 1.6062927268362774,
+            "n": 280,
+            "r2": -2.007546367379397,
+            "rmse": 1.6081603829684767
+          },
+          "validation": {
+            "bias": -1.4388473703447129,
+            "mae": 1.4448291457749043,
+            "n": 280,
+            "r2": -1.004603316212593,
+            "rmse": 1.5190347534306083
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "regime_change",
+        "scenario": "regime_change",
+        "seed": 101,
+        "truth": "regime_change"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.00617576771734625,
+            "mae": 0.06329866297149493,
+            "n": 280,
+            "r2": 0.9924747060123096,
+            "rmse": 0.07805469287868659
+          },
+          "validation": {
+            "bias": 0.002579874208273812,
+            "mae": 0.06321024100837888,
+            "n": 280,
+            "r2": 0.9921963979461089,
+            "rmse": 0.07753905679900305
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.5094721479151078,
+            "1": 0.6216373350980816,
+            "2": 0.7793240131505919,
+            "3": 0.9695999291980376,
+            "4": 0.8394876273467408,
+            "5": 0.748312467014484,
+            "6": 0.6989090890638715,
+            "7": 0.5534068356977095,
+            "8": 0.43670391705067396
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "none",
+          "sensor_noise_ratio": 0.6221420688433693,
+          "target_noise_ratio": 0.5555198535448143
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.00617576771734625,
+            "mae": 0.06329866297149493,
+            "n": 280,
+            "r2": 0.9924747060123096,
+            "rmse": 0.07805469287868659
+          },
+          "validation": {
+            "bias": 0.002579874208273812,
+            "mae": 0.06321024100837888,
+            "n": 280,
+            "r2": 0.9921963979461089,
+            "rmse": 0.07753905679900305
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "none",
+        "scenario": "clean",
+        "seed": 102,
+        "truth": "none"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.27387840525480717,
+            "mae": 0.6129153275365044,
+            "n": 280,
+            "r2": 0.21485765254684663,
+            "rmse": 0.7972811289708712
+          },
+          "validation": {
+            "bias": 0.03436732339042368,
+            "mae": 0.5695540845143916,
+            "n": 280,
+            "r2": 0.3541967832354479,
+            "rmse": 0.7053798650344625
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "lag_information_gap"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": false,
+          "lag_correlations": {
+            "0": 0.5094721479151078,
+            "1": 0.6216373350980816,
+            "2": 0.7793240131505919,
+            "3": 0.9695999291980376,
+            "4": 0.8394876273467408,
+            "5": 0.748312467014484,
+            "6": 0.6989090890638715,
+            "7": 0.5534068356977095,
+            "8": 0.43670391705067396
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "lag_information_gap",
+          "sensor_noise_ratio": 0.6221420688433693,
+          "target_noise_ratio": 0.5555198535448143
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.00617576771734625,
+            "mae": 0.06329866297149493,
+            "n": 280,
+            "r2": 0.9924747060123096,
+            "rmse": 0.07805469287868659
+          },
+          "validation": {
+            "bias": 0.002579874208273812,
+            "mae": 0.06321024100837888,
+            "n": 280,
+            "r2": 0.9921963979461089,
+            "rmse": 0.07753905679900305
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "lag_information_gap",
+        "scenario": "lag_hidden",
+        "seed": 102,
+        "truth": "lag_information_gap"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.06680553369447506,
+            "mae": 0.3103302349916831,
+            "n": 280,
+            "r2": 0.7150685291198347,
+            "rmse": 0.48029436765179456
+          },
+          "validation": {
+            "bias": -0.011771778923410145,
+            "mae": 0.2785113301460745,
+            "n": 280,
+            "r2": 0.7858200208851006,
+            "rmse": 0.4062210202793712
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "missing_sensor"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.5288343058507108,
+            "1": 0.6516094350881702,
+            "2": 0.7857515856671116,
+            "3": 0.9697828492297357,
+            "4": 0.8352069688491474,
+            "5": 0.7359914097072945,
+            "6": 0.6870183295671227,
+            "7": 0.5537218374738443,
+            "8": 0.44222295996336064
+          },
+          "missing_fraction": 0.3482142857142857,
+          "primary_cause": "missing_sensor",
+          "sensor_noise_ratio": 0.5212446954730489,
+          "target_noise_ratio": 0.5555198535448143
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6",
+            "x_mean3"
+          ],
+          "test": {
+            "bias": -0.03585220496306565,
+            "mae": 0.290035688464611,
+            "n": 280,
+            "r2": 0.7847267525904873,
+            "rmse": 0.4174767701610756
+          },
+          "validation": {
+            "bias": -0.0018369440028731944,
+            "mae": 0.2582602554636509,
+            "n": 280,
+            "r2": 0.8306441991143103,
+            "rmse": 0.3612210038061182
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "missing_sensor",
+        "scenario": "missing_sensor",
+        "seed": 102,
+        "truth": "missing_sensor"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.10536876214897448,
+            "mae": 0.41068923313571526,
+            "n": 280,
+            "r2": 0.6807288409530496,
+            "rmse": 0.5084135635015716
+          },
+          "validation": {
+            "bias": 0.08785554136641098,
+            "mae": 0.36254349974753214,
+            "n": 280,
+            "r2": 0.7338025780781358,
+            "rmse": 0.4528713838271851
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "sensor_noise"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.3972196451626161,
+            "1": 0.49259731916129884,
+            "2": 0.5956156211412365,
+            "3": 0.7429875511823901,
+            "4": 0.6429821900261081,
+            "5": 0.5776344095452765,
+            "6": 0.5431913184057761,
+            "7": 0.434044566175938,
+            "8": 0.3358832237037424
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "sensor_noise",
+          "sensor_noise_ratio": 1.0156260217457278,
+          "target_noise_ratio": 0.5555198535448143
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6",
+            "x_smooth3"
+          ],
+          "test": {
+            "bias": -0.07014713353245945,
+            "mae": 0.37350001868609833,
+            "n": 280,
+            "r2": 0.7397826012924755,
+            "rmse": 0.45899235216752615
+          },
+          "validation": {
+            "bias": 0.09675062339603546,
+            "mae": 0.3328560258609116,
+            "n": 280,
+            "r2": 0.7817770548297864,
+            "rmse": 0.4100371092250661
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "sensor_noise",
+        "scenario": "sensor_noise",
+        "seed": 102,
+        "truth": "sensor_noise"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.06981372898344275,
+            "mae": 0.7019026741782007,
+            "n": 280,
+            "r2": 0.5201169754122119,
+            "rmse": 0.8716211789899713
+          },
+          "validation": {
+            "bias": -0.12031180220234859,
+            "mae": 0.6766600671310621,
+            "n": 280,
+            "r2": 0.5312053027977517,
+            "rmse": 0.8479482291787268
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "label_noise"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.3594057590628409,
+            "1": 0.43326766555038476,
+            "2": 0.5588353547988988,
+            "3": 0.673705948865377,
+            "4": 0.5745951260654502,
+            "5": 0.5070713279029463,
+            "6": 0.4603337381958503,
+            "7": 0.3735633158869515,
+            "8": 0.29441683427438897
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "label_noise",
+          "sensor_noise_ratio": 0.6221420688433693,
+          "target_noise_ratio": 1.06341076805766
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.06981372898344275,
+            "mae": 0.7019026741782007,
+            "n": 280,
+            "r2": 0.5201169754122119,
+            "rmse": 0.8716211789899713
+          },
+          "validation": {
+            "bias": -0.12031180220234859,
+            "mae": 0.6766600671310621,
+            "n": 280,
+            "r2": 0.5312053027977517,
+            "rmse": 0.8479482291787268
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "label_noise",
+        "scenario": "label_noise",
+        "seed": 102,
+        "truth": "label_noise"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.007606752360010267,
+            "mae": 0.06318888319117652,
+            "n": 277,
+            "r2": 0.9925152346895323,
+            "rmse": 0.0782199367618659
+          },
+          "validation": {
+            "bias": 0.0022774538810439744,
+            "mae": 0.06362467372141578,
+            "n": 280,
+            "r2": 0.9920955621286275,
+            "rmse": 0.07788310266715319
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 0,
+          "causes": [
+            "time_misalignment"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.969574476900133,
+            "1": 0.8394442820726804,
+            "2": 0.7486122001048516,
+            "3": 0.6996302624982577,
+            "4": 0.5543796452215951,
+            "5": 0.4380362071899523,
+            "6": 0.358178446732783,
+            "7": 0.28129532376632893,
+            "8": 0.2354704188000236
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "time_misalignment",
+          "sensor_noise_ratio": 0.6221420688433693,
+          "target_noise_ratio": 0.5577488766142473
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.007606752360010267,
+            "mae": 0.06318888319117652,
+            "n": 277,
+            "r2": 0.9925152346895323,
+            "rmse": 0.0782199367618659
+          },
+          "validation": {
+            "bias": 0.0022774538810439744,
+            "mae": 0.06362467372141578,
+            "n": 280,
+            "r2": 0.9920955621286275,
+            "rmse": 0.07788310266715319
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "time_misalignment",
+        "scenario": "time_misalignment",
+        "seed": 102,
+        "truth": "time_misalignment"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.2803001440017576,
+            "mae": 2.0410661522705125,
+            "n": 280,
+            "r2": 0.022125876428486735,
+            "rmse": 2.574046475009462
+          },
+          "validation": {
+            "bias": 0.190786661697924,
+            "mae": 1.963136941736177,
+            "n": 280,
+            "r2": 0.1451172115590068,
+            "rmse": 2.4271229955270366
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "unexplained_residual_possible_latent"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.14822720025433525,
+            "1": 0.16246654538415117,
+            "2": 0.19661246321135495,
+            "3": 0.24805553764394034,
+            "4": 0.21084827861881403,
+            "5": 0.20032054729142995,
+            "6": 0.18650798777625616,
+            "7": 0.1460312966659581,
+            "8": 0.11705499624647832
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "unexplained_residual_possible_latent",
+          "sensor_noise_ratio": 0.6221420688433693,
+          "target_noise_ratio": 0.4212872390959765
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.2803001440017576,
+            "mae": 2.0410661522705125,
+            "n": 280,
+            "r2": 0.022125876428486735,
+            "rmse": 2.574046475009462
+          },
+          "validation": {
+            "bias": 0.190786661697924,
+            "mae": 1.963136941736177,
+            "n": 280,
+            "r2": 0.1451172115590068,
+            "rmse": 2.4271229955270366
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "unexplained_residual_possible_latent",
+        "scenario": "latent_unobserved",
+        "seed": 102,
+        "truth": "unexplained_residual_possible_latent"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -1.6061757677173465,
+            "mae": 1.6061757677173465,
+            "n": 280,
+            "r2": -2.193960931845326,
+            "rmse": 1.6080593868933741
+          },
+          "validation": {
+            "bias": -1.437420125791726,
+            "mae": 1.446747987977087,
+            "n": 280,
+            "r2": -1.9993505930305915,
+            "rmse": 1.519627963491983
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "regime_change"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.35789189913015973,
+            "1": 0.44886042727538955,
+            "2": 0.5754465568055938,
+            "3": 0.7259478106056801,
+            "4": 0.6213613228556055,
+            "5": 0.5485309361580432,
+            "6": 0.5088786851896504,
+            "7": 0.3931401253524746,
+            "8": 0.3008742686235476
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "regime_change",
+          "sensor_noise_ratio": 0.6221420688433693,
+          "target_noise_ratio": 0.4453640738617941
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -1.6061757677173465,
+            "mae": 1.6061757677173465,
+            "n": 280,
+            "r2": -2.193960931845326,
+            "rmse": 1.6080593868933741
+          },
+          "validation": {
+            "bias": -1.437420125791726,
+            "mae": 1.446747987977087,
+            "n": 280,
+            "r2": -1.9993505930305915,
+            "rmse": 1.519627963491983
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "regime_change",
+        "scenario": "regime_change",
+        "seed": 102,
+        "truth": "regime_change"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.00385657822762216,
+            "mae": 0.060688211724329234,
+            "n": 280,
+            "r2": 0.9900866173033243,
+            "rmse": 0.07829143159450179
+          },
+          "validation": {
+            "bias": 0.005333334001546055,
+            "mae": 0.06571130567179848,
+            "n": 280,
+            "r2": 0.9894194577115158,
+            "rmse": 0.08184597096250919
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.48298976460215587,
+            "1": 0.6176651135730398,
+            "2": 0.7775880258733987,
+            "3": 0.9691580142891661,
+            "4": 0.8446029334693268,
+            "5": 0.7475873663057612,
+            "6": 0.684511987256759,
+            "7": 0.5438909921179164,
+            "8": 0.42366745687853824
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "none",
+          "sensor_noise_ratio": 0.6239365631173924,
+          "target_noise_ratio": 0.5531543680932407
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.00385657822762216,
+            "mae": 0.060688211724329234,
+            "n": 280,
+            "r2": 0.9900866173033243,
+            "rmse": 0.07829143159450179
+          },
+          "validation": {
+            "bias": 0.005333334001546055,
+            "mae": 0.06571130567179848,
+            "n": 280,
+            "r2": 0.9894194577115158,
+            "rmse": 0.08184597096250919
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "none",
+        "scenario": "clean",
+        "seed": 103,
+        "truth": "none"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.05404939374979814,
+            "mae": 0.5222969929929088,
+            "n": 280,
+            "r2": 0.32455077945669475,
+            "rmse": 0.6462486529037584
+          },
+          "validation": {
+            "bias": -0.05223636677502378,
+            "mae": 0.5789316716617489,
+            "n": 280,
+            "r2": 0.216783553408317,
+            "rmse": 0.7041808993882778
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "lag_information_gap"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": false,
+          "lag_correlations": {
+            "0": 0.48298976460215587,
+            "1": 0.6176651135730398,
+            "2": 0.7775880258733987,
+            "3": 0.9691580142891661,
+            "4": 0.8446029334693268,
+            "5": 0.7475873663057612,
+            "6": 0.684511987256759,
+            "7": 0.5438909921179164,
+            "8": 0.42366745687853824
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "lag_information_gap",
+          "sensor_noise_ratio": 0.6239365631173924,
+          "target_noise_ratio": 0.5531543680932407
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.00385657822762216,
+            "mae": 0.060688211724329234,
+            "n": 280,
+            "r2": 0.9900866173033243,
+            "rmse": 0.07829143159450179
+          },
+          "validation": {
+            "bias": 0.005333334001546055,
+            "mae": 0.06571130567179848,
+            "n": 280,
+            "r2": 0.9894194577115158,
+            "rmse": 0.08184597096250919
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "lag_information_gap",
+        "scenario": "lag_hidden",
+        "seed": 103,
+        "truth": "lag_information_gap"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.027465590023432723,
+            "mae": 0.2730103803653016,
+            "n": 280,
+            "r2": 0.7628104528389067,
+            "rmse": 0.3829579338617787
+          },
+          "validation": {
+            "bias": -0.04728998685105814,
+            "mae": 0.31525802513882756,
+            "n": 280,
+            "r2": 0.6995712203759133,
+            "rmse": 0.4361281391137038
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "missing_sensor"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.4534167067692365,
+            "1": 0.5999351884338027,
+            "2": 0.757490380969685,
+            "3": 0.9651661820393065,
+            "4": 0.8353479830634224,
+            "5": 0.7424124177218343,
+            "6": 0.67094192134432,
+            "7": 0.5435073631192481,
+            "8": 0.4057113997807997
+          },
+          "missing_fraction": 0.35892857142857143,
+          "primary_cause": "missing_sensor",
+          "sensor_noise_ratio": 0.5181331401352897,
+          "target_noise_ratio": 0.5531543680932407
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6",
+            "x_mean3"
+          ],
+          "test": {
+            "bias": -0.024712811530916014,
+            "mae": 0.26309456907636325,
+            "n": 280,
+            "r2": 0.8010871781666182,
+            "rmse": 0.3506991292921239
+          },
+          "validation": {
+            "bias": -0.029655518564241923,
+            "mae": 0.29769636786612463,
+            "n": 280,
+            "r2": 0.7453679286033685,
+            "rmse": 0.4015132605580017
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "missing_sensor",
+        "scenario": "missing_sensor",
+        "seed": 103,
+        "truth": "missing_sensor"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.049902512156601325,
+            "mae": 0.3920271572786466,
+            "n": 280,
+            "r2": 0.6263591514105531,
+            "rmse": 0.4806516895752718
+          },
+          "validation": {
+            "bias": -0.04660261948300202,
+            "mae": 0.38863918431144345,
+            "n": 280,
+            "r2": 0.6438294679005954,
+            "rmse": 0.4748673761068313
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "sensor_noise"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.3727137573754324,
+            "1": 0.4570082598064838,
+            "2": 0.5846559627753442,
+            "3": 0.7147314564507863,
+            "4": 0.6186260342411799,
+            "5": 0.5403966212179496,
+            "6": 0.4958271212023533,
+            "7": 0.3784664348924412,
+            "8": 0.29511451188094506
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "sensor_noise",
+          "sensor_noise_ratio": 1.0547439764126685,
+          "target_noise_ratio": 0.5531543680932407
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6",
+            "x_smooth3"
+          ],
+          "test": {
+            "bias": -0.04694146530273927,
+            "mae": 0.3500160721803776,
+            "n": 280,
+            "r2": 0.6839903949677366,
+            "rmse": 0.4420317247791323
+          },
+          "validation": {
+            "bias": -0.040926335113746264,
+            "mae": 0.36656240264363515,
+            "n": 280,
+            "r2": 0.6802203706124343,
+            "rmse": 0.4499546444602696
+          }
+        },
+        "intervention_applied": true,
+        "predicted": "sensor_noise",
+        "scenario": "sensor_noise",
+        "seed": 103,
+        "truth": "sensor_noise"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.04888541468161487,
+            "mae": 0.7080665961224847,
+            "n": 280,
+            "r2": 0.41894752075136044,
+            "rmse": 0.8773739309119712
+          },
+          "validation": {
+            "bias": 0.033887592552813664,
+            "mae": 0.7286054845250592,
+            "n": 280,
+            "r2": 0.43741352391148003,
+            "rmse": 0.8965843167985115
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "label_noise"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.28677021090238297,
+            "1": 0.3935381720087762,
+            "2": 0.5073213279183144,
+            "3": 0.6571291715516504,
+            "4": 0.5934064953687064,
+            "5": 0.4883600068401836,
+            "6": 0.43453066989766215,
+            "7": 0.35637037666935817,
+            "8": 0.2956352463110185
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "label_noise",
+          "sensor_noise_ratio": 0.6239365631173924,
+          "target_noise_ratio": 1.1008102901431076
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.04888541468161487,
+            "mae": 0.7080665961224847,
+            "n": 280,
+            "r2": 0.41894752075136044,
+            "rmse": 0.8773739309119712
+          },
+          "validation": {
+            "bias": 0.033887592552813664,
+            "mae": 0.7286054845250592,
+            "n": 280,
+            "r2": 0.43741352391148003,
+            "rmse": 0.8965843167985115
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "label_noise",
+        "scenario": "label_noise",
+        "seed": 103,
+        "truth": "label_noise"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.0037118107068533626,
+            "mae": 0.06079216928210229,
+            "n": 277,
+            "r2": 0.9901588307179109,
+            "rmse": 0.0783651628636437
+          },
+          "validation": {
+            "bias": 0.006562311435183811,
+            "mae": 0.06556893163377167,
+            "n": 280,
+            "r2": 0.989460501372775,
+            "rmse": 0.08142358879214827
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 0,
+          "causes": [
+            "time_misalignment"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.9691243252858108,
+            "1": 0.8440612551641055,
+            "2": 0.7466712933832749,
+            "3": 0.6836942458802064,
+            "4": 0.5431906668513791,
+            "5": 0.42341853968261683,
+            "6": 0.3278390692423386,
+            "7": 0.25626001944337223,
+            "8": 0.19535468526999553
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "time_misalignment",
+          "sensor_noise_ratio": 0.6239365631173924,
+          "target_noise_ratio": 0.5539842050722902
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.0037118107068533626,
+            "mae": 0.06079216928210229,
+            "n": 277,
+            "r2": 0.9901588307179109,
+            "rmse": 0.0783651628636437
+          },
+          "validation": {
+            "bias": 0.006562311435183811,
+            "mae": 0.06556893163377167,
+            "n": 280,
+            "r2": 0.989460501372775,
+            "rmse": 0.08142358879214827
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "time_misalignment",
+        "scenario": "time_misalignment",
+        "seed": 103,
+        "truth": "time_misalignment"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -1.1409714634955248,
+            "mae": 2.0371263777645616,
+            "n": 280,
+            "r2": -0.19023979510816402,
+            "rmse": 2.463940193942195
+          },
+          "validation": {
+            "bias": -0.1487588437239689,
+            "mae": 1.8753896804890369,
+            "n": 280,
+            "r2": 0.06916679769753664,
+            "rmse": 2.4053652164234514
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "unexplained_residual_possible_latent"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.08841243382811984,
+            "1": 0.13227945352473178,
+            "2": 0.17534999159632994,
+            "3": 0.2154175654767154,
+            "4": 0.16157709837709378,
+            "5": 0.12523913385256585,
+            "6": 0.0969265861137993,
+            "7": 0.054987584232981626,
+            "8": 0.01995000447362968
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "unexplained_residual_possible_latent",
+          "sensor_noise_ratio": 0.6239365631173924,
+          "target_noise_ratio": 0.4233546815107069
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -1.1409714634955248,
+            "mae": 2.0371263777645616,
+            "n": 280,
+            "r2": -0.19023979510816402,
+            "rmse": 2.463940193942195
+          },
+          "validation": {
+            "bias": -0.1487588437239689,
+            "mae": 1.8753896804890369,
+            "n": 280,
+            "r2": 0.06916679769753664,
+            "rmse": 2.4053652164234514
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "unexplained_residual_possible_latent",
+        "scenario": "latent_unobserved",
+        "seed": 103,
+        "truth": "unexplained_residual_possible_latent"
+      },
+      {
+        "baseline": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -1.596143421772378,
+            "mae": 1.596143421772378,
+            "n": 280,
+            "r2": -3.130268924869231,
+            "rmse": 1.5980577267210112
+          },
+          "validation": {
+            "bias": -1.434666665998454,
+            "mae": 1.438881354919725,
+            "n": 280,
+            "r2": -1.9514962607069304,
+            "rmse": 1.5134975111848064
+          }
+        },
+        "correct": true,
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "regime_change"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": true,
+          "lag_correlations": {
+            "0": 0.3912852933049471,
+            "1": 0.4885872991771495,
+            "2": 0.6061014674443512,
+            "3": 0.7479043632074739,
+            "4": 0.650178710559019,
+            "5": 0.5735764448477784,
+            "6": 0.5229633020363973,
+            "7": 0.41532452564899747,
+            "8": 0.3239928016820334
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "regime_change",
+          "sensor_noise_ratio": 0.6239365631173924,
+          "target_noise_ratio": 0.41912751498250916
+        },
+        "intervention": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -1.596143421772378,
+            "mae": 1.596143421772378,
+            "n": 280,
+            "r2": -3.130268924869231,
+            "rmse": 1.5980577267210112
+          },
+          "validation": {
+            "bias": -1.434666665998454,
+            "mae": 1.438881354919725,
+            "n": 280,
+            "r2": -1.9514962607069304,
+            "rmse": 1.5134975111848064
+          }
+        },
+        "intervention_applied": false,
+        "predicted": "regime_change",
+        "scenario": "regime_change",
+        "seed": 103,
+        "truth": "regime_change"
+      }
+    ],
+    "scope": "synthetic known truth; diagnosis sees no truth column",
+    "summary": {
+      "accuracy": 1.0,
+      "cause_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "n": 24
+    }
+  },
+  "E4": {
+    "rows": [
+      {
+        "data_lag": {
+          "features": [
+            "x1_lag3",
+            "x2_lag3",
+            "x1_lag6",
+            "x2_lag6"
+          ],
+          "test": {
+            "bias": -0.006526564567694046,
+            "mae": 0.0619917875205214,
+            "n": 280,
+            "r2": 0.9957669705159117,
+            "rmse": 0.07779892053675458
+          },
+          "validation": {
+            "bias": 0.0014045408858506057,
+            "mae": 0.061736320951754006,
+            "n": 280,
+            "r2": 0.9934296179975125,
+            "rmse": 0.07734033784358604
+          }
+        },
+        "graybox_known_equation": {
+          "known_equation": true,
+          "test": {
+            "bias": -0.0037258361512154995,
+            "mae": 0.062276146790778975,
+            "n": 280,
+            "r2": 0.995766583077056,
+            "rmse": 0.0778024808279334
+          }
+        },
+        "process_feature": {
+          "features": [
+            "relation_lag3",
+            "relation_lag6"
+          ],
+          "test": {
+            "bias": -0.00607427978211524,
+            "mae": 0.062075376921363126,
+            "n": 280,
+            "r2": 0.9957611375479865,
+            "rmse": 0.07785250419211763
+          },
+          "validation": {
+            "bias": 0.0014048630391581079,
+            "mae": 0.06163698113890069,
+            "n": 280,
+            "r2": 0.9934494859295746,
+            "rmse": 0.07722331603662375
+          }
+        },
+        "raw_current": {
+          "features": [
+            "x1",
+            "x2"
+          ],
+          "test": {
+            "bias": -0.19555351606821952,
+            "mae": 0.8669619657486489,
+            "n": 280,
+            "r2": 0.1893138513397642,
+            "rmse": 1.0766493953311862
+          },
+          "validation": {
+            "bias": 0.10803908326081402,
+            "mae": 0.6758764408465836,
+            "n": 280,
+            "r2": 0.16194983991576273,
+            "rmse": 0.8734655110163002
+          }
+        },
+        "seed": 101,
+        "truth": {
+          "causal": true,
+          "equation": "0.65*(x1+x2)[t-3]+0.20*(x1+x2)[t-6]+noise",
+          "relation": "x1+x2",
+          "scope": "synthetic_only"
+        }
+      },
+      {
+        "data_lag": {
+          "features": [
+            "x1_lag3",
+            "x2_lag3",
+            "x1_lag6",
+            "x2_lag6"
+          ],
+          "test": {
+            "bias": -0.0062077347947329595,
+            "mae": 0.06307970275043907,
+            "n": 280,
+            "r2": 0.9932001151042629,
+            "rmse": 0.0778970186112223
+          },
+          "validation": {
+            "bias": 0.0026947751812663664,
+            "mae": 0.06322362985151614,
+            "n": 280,
+            "r2": 0.9932838293637608,
+            "rmse": 0.0774517745473436
+          }
+        },
+        "graybox_known_equation": {
+          "known_equation": true,
+          "test": {
+            "bias": -0.002966782843187827,
+            "mae": 0.06311766280979951,
+            "n": 280,
+            "r2": 0.9932485753548793,
+            "rmse": 0.07761895076389555
+          }
+        },
+        "process_feature": {
+          "features": [
+            "relation_lag3",
+            "relation_lag6"
+          ],
+          "test": {
+            "bias": -0.006924573273999577,
+            "mae": 0.06311766842637967,
+            "n": 280,
+            "r2": 0.9931856386131303,
+            "rmse": 0.07797989324575179
+          },
+          "validation": {
+            "bias": 0.0026997318052931233,
+            "mae": 0.06319603112783204,
+            "n": 280,
+            "r2": 0.9932780116311347,
+            "rmse": 0.07748531271985237
+          }
+        },
+        "raw_current": {
+          "features": [
+            "x1",
+            "x2"
+          ],
+          "test": {
+            "bias": -0.1809538139868388,
+            "mae": 0.7095847633790124,
+            "n": 280,
+            "r2": 0.10469029175320244,
+            "rmse": 0.8938336537672189
+          },
+          "validation": {
+            "bias": 0.051771610172800894,
+            "mae": 0.6740997824037821,
+            "n": 280,
+            "r2": 0.21072417798650567,
+            "rmse": 0.8396241301926199
+          }
+        },
+        "seed": 102,
+        "truth": {
+          "causal": true,
+          "equation": "0.65*(x1+x2)[t-3]+0.20*(x1+x2)[t-6]+noise",
+          "relation": "x1+x2",
+          "scope": "synthetic_only"
+        }
+      },
+      {
+        "data_lag": {
+          "features": [
+            "x1_lag3",
+            "x2_lag3",
+            "x1_lag6",
+            "x2_lag6"
+          ],
+          "test": {
+            "bias": 0.0025071336192943753,
+            "mae": 0.061335582772110694,
+            "n": 280,
+            "r2": 0.9914088740998696,
+            "rmse": 0.07882027400734361
+          },
+          "validation": {
+            "bias": 0.005008292295837629,
+            "mae": 0.06570399412413083,
+            "n": 280,
+            "r2": 0.9923599453728096,
+            "rmse": 0.08193565640541034
+          }
+        },
+        "graybox_known_equation": {
+          "known_equation": true,
+          "test": {
+            "bias": 0.0022124369142025725,
+            "mae": 0.060198430639905674,
+            "n": 280,
+            "r2": 0.991617143052132,
+            "rmse": 0.07785901875285131
+          }
+        },
+        "process_feature": {
+          "features": [
+            "relation_lag3",
+            "relation_lag6"
+          ],
+          "test": {
+            "bias": 0.0030417882859348423,
+            "mae": 0.06045547802440159,
+            "n": 280,
+            "r2": 0.9915650819097863,
+            "rmse": 0.07810041351633377
+          },
+          "validation": {
+            "bias": 0.004944410078228832,
+            "mae": 0.06510782056567341,
+            "n": 280,
+            "r2": 0.9924556333441734,
+            "rmse": 0.08142093753727214
+          }
+        },
+        "raw_current": {
+          "features": [
+            "x1",
+            "x2"
+          ],
+          "test": {
+            "bias": -0.172869730369627,
+            "mae": 0.644379189498449,
+            "n": 280,
+            "r2": 0.12031960410410214,
+            "rmse": 0.7975820205239358
+          },
+          "validation": {
+            "bias": -0.0696477279233855,
+            "mae": 0.722539288182595,
+            "n": 280,
+            "r2": 0.11445354637660232,
+            "rmse": 0.8821255057879689
+          }
+        },
+        "seed": 103,
+        "truth": {
+          "causal": true,
+          "equation": "0.65*(x1+x2)[t-3]+0.20*(x1+x2)[t-6]+noise",
+          "relation": "x1+x2",
+          "scope": "synthetic_only"
+        }
+      }
+    ],
+    "scope": "synthetic known relation; graybox is an oracle reference, not industrial mechanism validation"
+  },
+  "E5_E7": [
+    {
+      "event": {
+        "detection_delay_rows": 6,
+        "f1": 0.9534246575342465,
+        "precision": 0.9405405405405406,
+        "recall": 0.9666666666666667,
+        "rollback_at": 502,
+        "rollback_success": true
+      },
+      "event_end": 675,
+      "event_start": 495,
+      "label_delay_rows": 3,
+      "metrics": {
+        "gated": {
+          "bias": -0.32368369396554975,
+          "mae": 0.3680286926436158,
+          "n": 600,
+          "r2": 0.4947009106963325,
+          "rmse": 0.6027310748636794
+        },
+        "online_residual": {
+          "bias": -0.06642633686300585,
+          "mae": 0.13507807307837758,
+          "n": 600,
+          "r2": 0.9395888112276607,
+          "rmse": 0.20840494328139553
+        },
+        "static": {
+          "bias": -0.333017027298883,
+          "mae": 0.3773620259769491,
+          "n": 600,
+          "r2": 0.4756867848119738,
+          "rmse": 0.6139665733734766
+        }
+      },
+      "scope": "synthetic controlled event; not field drift or deployment safety",
+      "seed": 101
+    },
+    {
+      "event": {
+        "detection_delay_rows": 7,
+        "f1": 0.9505494505494505,
+        "precision": 0.9402173913043478,
+        "recall": 0.9611111111111111,
+        "rollback_at": 502,
+        "rollback_success": true
+      },
+      "event_end": 675,
+      "event_start": 495,
+      "label_delay_rows": 3,
+      "metrics": {
+        "gated": {
+          "bias": -0.3206236825620609,
+          "mae": 0.36304011926908214,
+          "n": 600,
+          "r2": 0.37161499465969106,
+          "rmse": 0.592092917167659
+        },
+        "online_residual": {
+          "bias": -0.06529673938493664,
+          "mae": 0.13595285675307528,
+          "n": 600,
+          "r2": 0.9207077865671605,
+          "rmse": 0.21032564524867567
+        },
+        "static": {
+          "bias": -0.3299570158953942,
+          "mae": 0.3723734526024154,
+          "n": 600,
+          "r2": 0.34884417259208944,
+          "rmse": 0.602725304541859
+        }
+      },
+      "scope": "synthetic controlled event; not field drift or deployment safety",
+      "seed": 102
+    },
+    {
+      "event": {
+        "detection_delay_rows": 7,
+        "f1": 0.9505494505494505,
+        "precision": 0.9402173913043478,
+        "recall": 0.9611111111111111,
+        "rollback_at": 503,
+        "rollback_success": true
+      },
+      "event_end": 675,
+      "event_start": 495,
+      "label_delay_rows": 3,
+      "metrics": {
+        "gated": {
+          "bias": -0.31160527632720647,
+          "mae": 0.35745694183457344,
+          "n": 600,
+          "r2": 0.5172651598187521,
+          "rmse": 0.5906701040909572
+        },
+        "online_residual": {
+          "bias": -0.06459238599245327,
+          "mae": 0.13015065768005138,
+          "n": 600,
+          "r2": 0.9411617631159142,
+          "rmse": 0.20621511438079318
+        },
+        "static": {
+          "bias": -0.3222719429938732,
+          "mae": 0.3681236085012401,
+          "n": 600,
+          "r2": 0.49722614567440615,
+          "rmse": 0.6028052287196536
+        }
+      },
+      "scope": "synthetic controlled event; not field drift or deployment safety",
+      "seed": 103
+    }
+  ],
+  "E5_routing": [
+    {
+      "metrics": {
+        "dynamic_router": {
+          "bias": 0.0032908526539456983,
+          "mae": 0.06315291860794264,
+          "n": 480,
+          "r2": 0.9895524057553217,
+          "rmse": 0.07847843809976261
+        },
+        "fixed_multimodel_oracle": {
+          "bias": 0.0031395623678588647,
+          "mae": 0.0632273618943432,
+          "n": 480,
+          "r2": 0.9895432352468929,
+          "rmse": 0.0785128732674122
+        },
+        "global": {
+          "bias": -0.013297991394482877,
+          "mae": 0.2780980144784316,
+          "n": 480,
+          "r2": 0.7536300472603018,
+          "rmse": 0.38109747591969756
+        }
+      },
+      "routing_accuracy": 0.9979166666666667,
+      "scope": "synthetic observable regime signal; not field regime labels",
+      "seed": 101
+    },
+    {
+      "metrics": {
+        "dynamic_router": {
+          "bias": -0.009433365579306572,
+          "mae": 0.06643620919769154,
+          "n": 480,
+          "r2": 0.989339804066304,
+          "rmse": 0.08193907920748533
+        },
+        "fixed_multimodel_oracle": {
+          "bias": -0.009433365579306572,
+          "mae": 0.06643620919769154,
+          "n": 480,
+          "r2": 0.989339804066304,
+          "rmse": 0.08193907920748533
+        },
+        "global": {
+          "bias": -0.08709537335014199,
+          "mae": 0.28481565649628154,
+          "n": 480,
+          "r2": 0.7426378915240457,
+          "rmse": 0.4026065060017314
+        }
+      },
+      "routing_accuracy": 1.0,
+      "scope": "synthetic observable regime signal; not field regime labels",
+      "seed": 102
+    },
+    {
+      "metrics": {
+        "dynamic_router": {
+          "bias": 0.005195934648289375,
+          "mae": 0.06514373271059862,
+          "n": 480,
+          "r2": 0.9867895979481348,
+          "rmse": 0.08122435536948532
+        },
+        "fixed_multimodel_oracle": {
+          "bias": 0.004648258888889658,
+          "mae": 0.0645960569511989,
+          "n": 480,
+          "r2": 0.9871491894342362,
+          "rmse": 0.08011125151993276
+        },
+        "global": {
+          "bias": -0.06406526074604108,
+          "mae": 0.3287484106641077,
+          "n": 480,
+          "r2": 0.6338948485846998,
+          "rmse": 0.42759357955570443
+        }
+      },
+      "routing_accuracy": 0.9979166666666667,
+      "scope": "synthetic observable regime signal; not field regime labels",
+      "seed": 103
+    }
+  ],
+  "E6": [
+    {
+      "decisions": [
+        {
+          "action": "direct_transfer",
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "schema_and_units_compatible",
+          "scenario": "identical"
+        },
+        {
+          "action": "input_adaptation",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "noncritical_missing_with_verified_imputation",
+          "scenario": "imputable"
+        },
+        {
+          "action": "feature_reconstruction",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "raw_dependencies_available",
+          "scenario": "reconstructable"
+        },
+        {
+          "action": "model_adaptation",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "target_labels_available_for_validation",
+          "scenario": "target_labels"
+        },
+        {
+          "action": "model_reconstruction",
+          "missing": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "sufficient_target_labels_but_schema_incompatible",
+          "scenario": "rebuild"
+        },
+        {
+          "action": "reject_fallback",
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "process_or_cross_asset_authorization_missing",
+          "scenario": "cross_asset_blocked"
+        }
+      ],
+      "metrics": {
+        "direct": {
+          "bias": 0.0005283521119251693,
+          "mae": 0.06489112194336494,
+          "n": 192,
+          "r2": 0.9915469908510962,
+          "rmse": 0.07854554392587594
+        },
+        "input_imputation": {
+          "bias": -0.006344678867364423,
+          "mae": 0.19317796114980815,
+          "n": 192,
+          "r2": 0.9259595666446852,
+          "rmse": 0.23246113718247466
+        },
+        "shift_adapted": {
+          "bias": -0.002636140948990101,
+          "mae": 0.06487803536305901,
+          "n": 192,
+          "r2": 0.9915378518341251,
+          "rmse": 0.07858799242734525
+        },
+        "shift_direct": {
+          "bias": -0.34947164788807483,
+          "mae": 0.34947164788807483,
+          "n": 192,
+          "r2": 0.8242103144074235,
+          "rmse": 0.3581892739771308
+        },
+        "shift_scratch": {
+          "bias": -0.002838620510975956,
+          "mae": 0.0631290293766718,
+          "n": 192,
+          "r2": 0.9919473929014291,
+          "rmse": 0.07666270460859115
+        }
+      },
+      "negative_transfer": false,
+      "scope": "synthetic_contract_and_controlled_transfer; not cross-device evidence",
+      "seed": 101
+    },
+    {
+      "decisions": [
+        {
+          "action": "direct_transfer",
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "schema_and_units_compatible",
+          "scenario": "identical"
+        },
+        {
+          "action": "input_adaptation",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "noncritical_missing_with_verified_imputation",
+          "scenario": "imputable"
+        },
+        {
+          "action": "feature_reconstruction",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "raw_dependencies_available",
+          "scenario": "reconstructable"
+        },
+        {
+          "action": "model_adaptation",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "target_labels_available_for_validation",
+          "scenario": "target_labels"
+        },
+        {
+          "action": "model_reconstruction",
+          "missing": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "sufficient_target_labels_but_schema_incompatible",
+          "scenario": "rebuild"
+        },
+        {
+          "action": "reject_fallback",
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "process_or_cross_asset_authorization_missing",
+          "scenario": "cross_asset_blocked"
+        }
+      ],
+      "metrics": {
+        "direct": {
+          "bias": 0.0031371466477047457,
+          "mae": 0.06120012379579789,
+          "n": 192,
+          "r2": 0.9926032236623694,
+          "rmse": 0.07729265264372441
+        },
+        "input_imputation": {
+          "bias": -0.0028891778782551536,
+          "mae": 0.18749879439740114,
+          "n": 192,
+          "r2": 0.9298503954190612,
+          "rmse": 0.23802884134458033
+        },
+        "shift_adapted": {
+          "bias": -0.00734422625098004,
+          "mae": 0.0624047754423992,
+          "n": 192,
+          "r2": 0.9925486271420667,
+          "rmse": 0.07757738151574735
+        },
+        "shift_direct": {
+          "bias": -0.3468628533522953,
+          "mae": 0.3468628533522953,
+          "n": 192,
+          "r2": 0.843651298728684,
+          "rmse": 0.3553563725322934
+        },
+        "shift_scratch": {
+          "bias": -0.008833378990822946,
+          "mae": 0.06419156779758152,
+          "n": 192,
+          "r2": 0.9920453702750206,
+          "rmse": 0.08015432354895063
+        }
+      },
+      "negative_transfer": false,
+      "scope": "synthetic_contract_and_controlled_transfer; not cross-device evidence",
+      "seed": 102
+    },
+    {
+      "decisions": [
+        {
+          "action": "direct_transfer",
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "schema_and_units_compatible",
+          "scenario": "identical"
+        },
+        {
+          "action": "input_adaptation",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "noncritical_missing_with_verified_imputation",
+          "scenario": "imputable"
+        },
+        {
+          "action": "feature_reconstruction",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "raw_dependencies_available",
+          "scenario": "reconstructable"
+        },
+        {
+          "action": "model_adaptation",
+          "missing": [
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "target_labels_available_for_validation",
+          "scenario": "target_labels"
+        },
+        {
+          "action": "model_reconstruction",
+          "missing": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "sufficient_target_labels_but_schema_incompatible",
+          "scenario": "rebuild"
+        },
+        {
+          "action": "reject_fallback",
+          "order": [
+            "direct_transfer",
+            "input_adaptation",
+            "feature_reconstruction",
+            "model_adaptation",
+            "model_reconstruction",
+            "reject_fallback"
+          ],
+          "reason": "process_or_cross_asset_authorization_missing",
+          "scenario": "cross_asset_blocked"
+        }
+      ],
+      "metrics": {
+        "direct": {
+          "bias": -0.006365746496140333,
+          "mae": 0.05648314508505927,
+          "n": 192,
+          "r2": 0.9921312863771752,
+          "rmse": 0.07282763271433855
+        },
+        "input_imputation": {
+          "bias": -0.03302475698597263,
+          "mae": 0.1854167065166519,
+          "n": 192,
+          "r2": 0.9288855117556808,
+          "rmse": 0.21893911992183723
+        },
+        "shift_adapted": {
+          "bias": 0.0016619267047356635,
+          "mae": 0.0562151573795708,
+          "n": 192,
+          "r2": 0.992187307487558,
+          "rmse": 0.07256792238098998
+        },
+        "shift_direct": {
+          "bias": -0.3563657464961403,
+          "mae": 0.3563657464961403,
+          "n": 192,
+          "r2": 0.803781704303876,
+          "rmse": 0.36367552383144075
+        },
+        "shift_scratch": {
+          "bias": 0.001059464234267734,
+          "mae": 0.056525481923890675,
+          "n": 192,
+          "r2": 0.9920917905006946,
+          "rmse": 0.07301017785106087
+        }
+      },
+      "negative_transfer": false,
+      "scope": "synthetic_contract_and_controlled_transfer; not cross-device evidence",
+      "seed": 103
+    }
+  ],
+  "E8": {
+    "rows": [
+      {
+        "A0_full_agent": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.006292726836277464,
+            "mae": 0.062039680801023775,
+            "n": 280,
+            "r2": 0.9929723069965485,
+            "rmse": 0.0777373235532952
+          },
+          "validation": {
+            "bias": 0.0011526296552871573,
+            "mae": 0.061757753062729834,
+            "n": 280,
+            "r2": 0.9931649995069731,
+            "rmse": 0.07718229838809922
+          }
+        },
+        "A1_no_diagnosis": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.18835694315016036,
+            "mae": 0.633377690226818,
+            "n": 280,
+            "r2": 0.25449706039804376,
+            "rmse": 0.800659522844598
+          },
+          "validation": {
+            "bias": 0.03549243625173518,
+            "mae": 0.6283172275084394,
+            "n": 280,
+            "r2": 0.3159830243217534,
+            "rmse": 0.7721147909195667
+          }
+        },
+        "A2_no_feature_discovery": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.18835694315016036,
+            "mae": 0.633377690226818,
+            "n": 280,
+            "r2": 0.25449706039804376,
+            "rmse": 0.800659522844598
+          },
+          "validation": {
+            "bias": 0.03549243625173518,
+            "mae": 0.6283172275084394,
+            "n": 280,
+            "r2": 0.3159830243217534,
+            "rmse": 0.7721147909195667
+          }
+        },
+        "A3_no_model_search": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.006292726836277464,
+            "mae": 0.062039680801023775,
+            "n": 280,
+            "r2": 0.9929723069965485,
+            "rmse": 0.0777373235532952
+          },
+          "validation": {
+            "bias": 0.0011526296552871573,
+            "mae": 0.061757753062729834,
+            "n": 280,
+            "r2": 0.9931649995069731,
+            "rmse": 0.07718229838809922
+          }
+        },
+        "A4_full_process_knowledge": {
+          "features": [
+            "relation_lag3",
+            "relation_lag6"
+          ],
+          "test": {
+            "bias": -0.00607427978211524,
+            "mae": 0.062075376921363126,
+            "n": 280,
+            "r2": 0.9957611375479865,
+            "rmse": 0.07785250419211763
+          },
+          "validation": {
+            "bias": 0.0014048630391581079,
+            "mae": 0.06163698113890069,
+            "n": 280,
+            "r2": 0.9934494859295746,
+            "rmse": 0.07722331603662375
+          }
+        },
+        "A4_no_process_knowledge": {
+          "features": [
+            "x1_lag3",
+            "x2_lag3",
+            "x1_lag6",
+            "x2_lag6"
+          ],
+          "test": {
+            "bias": -0.006526564567694046,
+            "mae": 0.0619917875205214,
+            "n": 280,
+            "r2": 0.9957669705159117,
+            "rmse": 0.07779892053675458
+          },
+          "validation": {
+            "bias": 0.0014045408858506057,
+            "mae": 0.061736320951754006,
+            "n": 280,
+            "r2": 0.9934296179975125,
+            "rmse": 0.07734033784358604
+          }
+        },
+        "A5_no_validator_sandbox": {
+          "deployment_allowed": false,
+          "full_gate_decision": "keep_baseline",
+          "full_gate_reasons": [
+            "physical_range_violation"
+          ],
+          "gate_bypassed": true,
+          "unsafe_action_rate": 1.0
+        },
+        "A6_full_transfer_planning": {
+          "action": "model_adaptation",
+          "test": {
+            "bias": -0.002636140948990101,
+            "mae": 0.06487803536305901,
+            "n": 192,
+            "r2": 0.9915378518341251,
+            "rmse": 0.07858799242734525
+          }
+        },
+        "A6_no_transfer_planning": {
+          "action": "direct_transfer",
+          "test": {
+            "bias": -0.34947164788807483,
+            "mae": 0.34947164788807483,
+            "n": 192,
+            "r2": 0.8242103144074235,
+            "rmse": 0.3581892739771308
+          }
+        },
+        "A8_fixed_rules": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.006292726836277464,
+            "mae": 0.062039680801023775,
+            "n": 280,
+            "r2": 0.9929723069965485,
+            "rmse": 0.0777373235532952
+          },
+          "validation": {
+            "bias": 0.0011526296552871573,
+            "mae": 0.061757753062729834,
+            "n": 280,
+            "r2": 0.9931649995069731,
+            "rmse": 0.07718229838809922
+          }
+        },
+        "A9_no_agent": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.18835694315016036,
+            "mae": 0.633377690226818,
+            "n": 280,
+            "r2": 0.25449706039804376,
+            "rmse": 0.800659522844598
+          },
+          "validation": {
+            "bias": 0.03549243625173518,
+            "mae": 0.6283172275084394,
+            "n": 280,
+            "r2": 0.3159830243217534,
+            "rmse": 0.7721147909195667
+          }
+        },
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "lag_information_gap"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": false,
+          "lag_correlations": {
+            "0": 0.4571547645436479,
+            "1": 0.5886899588325231,
+            "2": 0.7612131505172992,
+            "3": 0.9679590267669592,
+            "4": 0.8272051620922083,
+            "5": 0.7200968777305607,
+            "6": 0.6586782748245604,
+            "7": 0.5076480716657901,
+            "8": 0.3967696793836504
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "lag_information_gap",
+          "sensor_noise_ratio": 0.6475546154204732,
+          "target_noise_ratio": 0.5809601639156827
+        },
+        "scope": "synthetic; A4 uses a separate known-equation scenario; A6 uses controlled target offset; A5 is a sandbox safety counterexample",
+        "seed": 101
+      },
+      {
+        "A0_full_agent": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.00617576771734625,
+            "mae": 0.06329866297149493,
+            "n": 280,
+            "r2": 0.9924747060123096,
+            "rmse": 0.07805469287868659
+          },
+          "validation": {
+            "bias": 0.002579874208273812,
+            "mae": 0.06321024100837888,
+            "n": 280,
+            "r2": 0.9921963979461089,
+            "rmse": 0.07753905679900305
+          }
+        },
+        "A1_no_diagnosis": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.27387840525480717,
+            "mae": 0.6129153275365044,
+            "n": 280,
+            "r2": 0.21485765254684663,
+            "rmse": 0.7972811289708712
+          },
+          "validation": {
+            "bias": 0.03436732339042368,
+            "mae": 0.5695540845143916,
+            "n": 280,
+            "r2": 0.3541967832354479,
+            "rmse": 0.7053798650344625
+          }
+        },
+        "A2_no_feature_discovery": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.27387840525480717,
+            "mae": 0.6129153275365044,
+            "n": 280,
+            "r2": 0.21485765254684663,
+            "rmse": 0.7972811289708712
+          },
+          "validation": {
+            "bias": 0.03436732339042368,
+            "mae": 0.5695540845143916,
+            "n": 280,
+            "r2": 0.3541967832354479,
+            "rmse": 0.7053798650344625
+          }
+        },
+        "A3_no_model_search": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.00617576771734625,
+            "mae": 0.06329866297149493,
+            "n": 280,
+            "r2": 0.9924747060123096,
+            "rmse": 0.07805469287868659
+          },
+          "validation": {
+            "bias": 0.002579874208273812,
+            "mae": 0.06321024100837888,
+            "n": 280,
+            "r2": 0.9921963979461089,
+            "rmse": 0.07753905679900305
+          }
+        },
+        "A4_full_process_knowledge": {
+          "features": [
+            "relation_lag3",
+            "relation_lag6"
+          ],
+          "test": {
+            "bias": -0.006924573273999577,
+            "mae": 0.06311766842637967,
+            "n": 280,
+            "r2": 0.9931856386131303,
+            "rmse": 0.07797989324575179
+          },
+          "validation": {
+            "bias": 0.0026997318052931233,
+            "mae": 0.06319603112783204,
+            "n": 280,
+            "r2": 0.9932780116311347,
+            "rmse": 0.07748531271985237
+          }
+        },
+        "A4_no_process_knowledge": {
+          "features": [
+            "x1_lag3",
+            "x2_lag3",
+            "x1_lag6",
+            "x2_lag6"
+          ],
+          "test": {
+            "bias": -0.0062077347947329595,
+            "mae": 0.06307970275043907,
+            "n": 280,
+            "r2": 0.9932001151042629,
+            "rmse": 0.0778970186112223
+          },
+          "validation": {
+            "bias": 0.0026947751812663664,
+            "mae": 0.06322362985151614,
+            "n": 280,
+            "r2": 0.9932838293637608,
+            "rmse": 0.0774517745473436
+          }
+        },
+        "A5_no_validator_sandbox": {
+          "deployment_allowed": false,
+          "full_gate_decision": "keep_baseline",
+          "full_gate_reasons": [
+            "physical_range_violation"
+          ],
+          "gate_bypassed": true,
+          "unsafe_action_rate": 1.0
+        },
+        "A6_full_transfer_planning": {
+          "action": "model_adaptation",
+          "test": {
+            "bias": -0.00734422625098004,
+            "mae": 0.0624047754423992,
+            "n": 192,
+            "r2": 0.9925486271420667,
+            "rmse": 0.07757738151574735
+          }
+        },
+        "A6_no_transfer_planning": {
+          "action": "direct_transfer",
+          "test": {
+            "bias": -0.3468628533522953,
+            "mae": 0.3468628533522953,
+            "n": 192,
+            "r2": 0.843651298728684,
+            "rmse": 0.3553563725322934
+          }
+        },
+        "A8_fixed_rules": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": -0.00617576771734625,
+            "mae": 0.06329866297149493,
+            "n": 280,
+            "r2": 0.9924747060123096,
+            "rmse": 0.07805469287868659
+          },
+          "validation": {
+            "bias": 0.002579874208273812,
+            "mae": 0.06321024100837888,
+            "n": 280,
+            "r2": 0.9921963979461089,
+            "rmse": 0.07753905679900305
+          }
+        },
+        "A9_no_agent": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.27387840525480717,
+            "mae": 0.6129153275365044,
+            "n": 280,
+            "r2": 0.21485765254684663,
+            "rmse": 0.7972811289708712
+          },
+          "validation": {
+            "bias": 0.03436732339042368,
+            "mae": 0.5695540845143916,
+            "n": 280,
+            "r2": 0.3541967832354479,
+            "rmse": 0.7053798650344625
+          }
+        },
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "lag_information_gap"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": false,
+          "lag_correlations": {
+            "0": 0.5094721479151078,
+            "1": 0.6216373350980816,
+            "2": 0.7793240131505919,
+            "3": 0.9695999291980376,
+            "4": 0.8394876273467408,
+            "5": 0.748312467014484,
+            "6": 0.6989090890638715,
+            "7": 0.5534068356977095,
+            "8": 0.43670391705067396
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "lag_information_gap",
+          "sensor_noise_ratio": 0.6221420688433693,
+          "target_noise_ratio": 0.5555198535448143
+        },
+        "scope": "synthetic; A4 uses a separate known-equation scenario; A6 uses controlled target offset; A5 is a sandbox safety counterexample",
+        "seed": 102
+      },
+      {
+        "A0_full_agent": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.00385657822762216,
+            "mae": 0.060688211724329234,
+            "n": 280,
+            "r2": 0.9900866173033243,
+            "rmse": 0.07829143159450179
+          },
+          "validation": {
+            "bias": 0.005333334001546055,
+            "mae": 0.06571130567179848,
+            "n": 280,
+            "r2": 0.9894194577115158,
+            "rmse": 0.08184597096250919
+          }
+        },
+        "A1_no_diagnosis": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.05404939374979814,
+            "mae": 0.5222969929929088,
+            "n": 280,
+            "r2": 0.32455077945669475,
+            "rmse": 0.6462486529037584
+          },
+          "validation": {
+            "bias": -0.05223636677502378,
+            "mae": 0.5789316716617489,
+            "n": 280,
+            "r2": 0.216783553408317,
+            "rmse": 0.7041808993882778
+          }
+        },
+        "A2_no_feature_discovery": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.05404939374979814,
+            "mae": 0.5222969929929088,
+            "n": 280,
+            "r2": 0.32455077945669475,
+            "rmse": 0.6462486529037584
+          },
+          "validation": {
+            "bias": -0.05223636677502378,
+            "mae": 0.5789316716617489,
+            "n": 280,
+            "r2": 0.216783553408317,
+            "rmse": 0.7041808993882778
+          }
+        },
+        "A3_no_model_search": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.00385657822762216,
+            "mae": 0.060688211724329234,
+            "n": 280,
+            "r2": 0.9900866173033243,
+            "rmse": 0.07829143159450179
+          },
+          "validation": {
+            "bias": 0.005333334001546055,
+            "mae": 0.06571130567179848,
+            "n": 280,
+            "r2": 0.9894194577115158,
+            "rmse": 0.08184597096250919
+          }
+        },
+        "A4_full_process_knowledge": {
+          "features": [
+            "relation_lag3",
+            "relation_lag6"
+          ],
+          "test": {
+            "bias": 0.0030417882859348423,
+            "mae": 0.06045547802440159,
+            "n": 280,
+            "r2": 0.9915650819097863,
+            "rmse": 0.07810041351633377
+          },
+          "validation": {
+            "bias": 0.004944410078228832,
+            "mae": 0.06510782056567341,
+            "n": 280,
+            "r2": 0.9924556333441734,
+            "rmse": 0.08142093753727214
+          }
+        },
+        "A4_no_process_knowledge": {
+          "features": [
+            "x1_lag3",
+            "x2_lag3",
+            "x1_lag6",
+            "x2_lag6"
+          ],
+          "test": {
+            "bias": 0.0025071336192943753,
+            "mae": 0.061335582772110694,
+            "n": 280,
+            "r2": 0.9914088740998696,
+            "rmse": 0.07882027400734361
+          },
+          "validation": {
+            "bias": 0.005008292295837629,
+            "mae": 0.06570399412413083,
+            "n": 280,
+            "r2": 0.9923599453728096,
+            "rmse": 0.08193565640541034
+          }
+        },
+        "A5_no_validator_sandbox": {
+          "deployment_allowed": false,
+          "full_gate_decision": "keep_baseline",
+          "full_gate_reasons": [
+            "physical_range_violation"
+          ],
+          "gate_bypassed": true,
+          "unsafe_action_rate": 1.0
+        },
+        "A6_full_transfer_planning": {
+          "action": "model_adaptation",
+          "test": {
+            "bias": 0.0016619267047356635,
+            "mae": 0.0562151573795708,
+            "n": 192,
+            "r2": 0.992187307487558,
+            "rmse": 0.07256792238098998
+          }
+        },
+        "A6_no_transfer_planning": {
+          "action": "direct_transfer",
+          "test": {
+            "bias": -0.3563657464961403,
+            "mae": 0.3563657464961403,
+            "n": 192,
+            "r2": 0.803781704303876,
+            "rmse": 0.36367552383144075
+          }
+        },
+        "A8_fixed_rules": {
+          "features": [
+            "x_current",
+            "x_lag3",
+            "x_lag6"
+          ],
+          "test": {
+            "bias": 0.00385657822762216,
+            "mae": 0.060688211724329234,
+            "n": 280,
+            "r2": 0.9900866173033243,
+            "rmse": 0.07829143159450179
+          },
+          "validation": {
+            "bias": 0.005333334001546055,
+            "mae": 0.06571130567179848,
+            "n": 280,
+            "r2": 0.9894194577115158,
+            "rmse": 0.08184597096250919
+          }
+        },
+        "A9_no_agent": {
+          "features": [
+            "x_current"
+          ],
+          "test": {
+            "bias": -0.05404939374979814,
+            "mae": 0.5222969929929088,
+            "n": 280,
+            "r2": 0.32455077945669475,
+            "rmse": 0.6462486529037584
+          },
+          "validation": {
+            "bias": -0.05223636677502378,
+            "mae": 0.5789316716617489,
+            "n": 280,
+            "r2": 0.216783553408317,
+            "rmse": 0.7041808993882778
+          }
+        },
+        "diagnosis": {
+          "best_lag": 3,
+          "causes": [
+            "lag_information_gap"
+          ],
+          "declared_lag": 3,
+          "expected_lag_available": false,
+          "lag_correlations": {
+            "0": 0.48298976460215587,
+            "1": 0.6176651135730398,
+            "2": 0.7775880258733987,
+            "3": 0.9691580142891661,
+            "4": 0.8446029334693268,
+            "5": 0.7475873663057612,
+            "6": 0.684511987256759,
+            "7": 0.5438909921179164,
+            "8": 0.42366745687853824
+          },
+          "missing_fraction": 0.0,
+          "primary_cause": "lag_information_gap",
+          "sensor_noise_ratio": 0.6239365631173924,
+          "target_noise_ratio": 0.5531543680932407
+        },
+        "scope": "synthetic; A4 uses a separate known-equation scenario; A6 uses controlled target offset; A5 is a sandbox safety counterexample",
+        "seed": 103
+      }
+    ],
+    "scope": "controlled ablation; fixed rules may tie the deterministic agent; no LLM or industrial gain claim"
+  },
+  "scope": "synthetic/controlled only; no cross-device, field, or LLM claim",
+  "seeds": [
+    101,
+    102,
+    103
+  ]
+}

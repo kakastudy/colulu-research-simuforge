@@ -1,0 +1,38 @@
+{"stage": "e6_ablation_generalization_efficiency", "status": "started", "timestamp": "2026-12-15T03:55:19.736039+00:00"}
+{"fold": 0, "release_lag_minutes": 0, "stage": "e6_fold", "status": "started", "timestamp": "2026-12-15T03:55:32.630129+00:00"}
+{"component": "transfer", "fold": 0, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:55:34.263589+00:00", "wall_seconds": 1.3573325030010892}
+{"component": "missingness", "fold": 0, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:55:48.163914+00:00", "wall_seconds": 13.896833402999619}
+{"component": "model_family", "fold": 0, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:56:21.418137+00:00", "wall_seconds": 33.24981075699907}
+{"component": "lifecycle", "fold": 0, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:57:20.641921+00:00", "wall_seconds": 59.220363786000235}
+{"fold": 0, "release_lag_minutes": 0, "stage": "e6_fold", "status": "completed", "timestamp": "2026-12-15T03:57:20.646418+00:00"}
+{"fold": 1, "release_lag_minutes": 0, "stage": "e6_fold", "status": "started", "timestamp": "2026-12-15T03:57:20.648151+00:00"}
+{"component": "transfer", "fold": 1, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:57:22.374406+00:00", "wall_seconds": 1.4348497329992824}
+{"component": "missingness", "fold": 1, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:57:36.015007+00:00", "wall_seconds": 13.637341010000455}
+{"component": "model_family", "fold": 1, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:58:20.871882+00:00", "wall_seconds": 44.85383343899957}
+{"component": "lifecycle", "fold": 1, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:59:18.198012+00:00", "wall_seconds": 57.32293489299991}
+{"fold": 1, "release_lag_minutes": 0, "stage": "e6_fold", "status": "completed", "timestamp": "2026-12-15T03:59:18.201598+00:00"}
+{"fold": 2, "release_lag_minutes": 0, "stage": "e6_fold", "status": "started", "timestamp": "2026-12-15T03:59:18.203968+00:00"}
+{"component": "transfer", "fold": 2, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:59:19.845551+00:00", "wall_seconds": 1.3243030719986564}
+{"component": "missingness", "fold": 2, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T03:59:33.637383+00:00", "wall_seconds": 13.788471363999633}
+{"component": "model_family", "fold": 2, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:00:31.107303+00:00", "wall_seconds": 57.46613001899823}
+{"component": "lifecycle", "fold": 2, "release_lag_minutes": 0, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:01:38.052719+00:00", "wall_seconds": 66.94185375500092}
+{"fold": 2, "release_lag_minutes": 0, "stage": "e6_fold", "status": "completed", "timestamp": "2026-12-15T04:01:38.056576+00:00"}
+{"fold": 0, "release_lag_minutes": 120, "stage": "e6_fold", "status": "started", "timestamp": "2026-12-15T04:01:38.111220+00:00"}
+{"component": "transfer", "fold": 0, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:01:39.821236+00:00", "wall_seconds": 1.410347594999621}
+{"component": "missingness", "fold": 0, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:01:56.624631+00:00", "wall_seconds": 16.7989151590009}
+{"component": "model_family", "fold": 0, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:02:31.259308+00:00", "wall_seconds": 34.630057099000624}
+{"component": "lifecycle", "fold": 0, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:03:33.903385+00:00", "wall_seconds": 62.64021126099942}
+{"fold": 0, "release_lag_minutes": 120, "stage": "e6_fold", "status": "completed", "timestamp": "2026-12-15T04:03:33.906940+00:00"}
+{"fold": 1, "release_lag_minutes": 120, "stage": "e6_fold", "status": "started", "timestamp": "2026-12-15T04:03:33.908274+00:00"}
+{"component": "transfer", "fold": 1, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:03:35.525639+00:00", "wall_seconds": 1.3078631950011186}
+{"component": "missingness", "fold": 1, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:03:49.749735+00:00", "wall_seconds": 14.220577767000577}
+{"component": "model_family", "fold": 1, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:04:33.807346+00:00", "wall_seconds": 44.053868011000304}
+{"component": "lifecycle", "fold": 1, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:05:32.474639+00:00", "wall_seconds": 58.6638716260004}
+{"fold": 1, "release_lag_minutes": 120, "stage": "e6_fold", "status": "completed", "timestamp": "2026-12-15T04:05:32.477532+00:00"}
+{"fold": 2, "release_lag_minutes": 120, "stage": "e6_fold", "status": "started", "timestamp": "2026-12-15T04:05:32.479283+00:00"}
+{"component": "transfer", "fold": 2, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:05:34.104813+00:00", "wall_seconds": 1.308237535000444}
+{"component": "missingness", "fold": 2, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:05:48.011314+00:00", "wall_seconds": 13.90320204100135}
+{"component": "model_family", "fold": 2, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:06:44.498170+00:00", "wall_seconds": 56.48350435500106}
+{"component": "lifecycle", "fold": 2, "release_lag_minutes": 120, "stage": "e6_component", "status": "completed", "timestamp": "2026-12-15T04:07:49.373350+00:00", "wall_seconds": 64.87015190900092}
+{"fold": 2, "release_lag_minutes": 120, "stage": "e6_fold", "status": "completed", "timestamp": "2026-12-15T04:07:49.377374+00:00"}
+{"stage": "e6_ablation_generalization_efficiency", "status": "completed", "timestamp": "2026-12-15T04:08:03.074051+00:00"}

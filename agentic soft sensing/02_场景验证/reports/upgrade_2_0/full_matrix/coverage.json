@@ -1,0 +1,138 @@
+[
+  {
+    "comparators": [
+      "fixed_rules",
+      "statistical",
+      "agent_hybrid",
+      "known_truth"
+    ],
+    "id": "E1",
+    "scope": "known-truth + real nested diagnosis",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "base",
+      "manual",
+      "automatic",
+      "agent"
+    ],
+    "id": "E2",
+    "scope": "real nested; raw/base, manual, training-ranked automatic, Agent union",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "fixed_pls",
+      "fixed_rf",
+      "manual",
+      "FLAML",
+      "agent",
+      "fixed_rules"
+    ],
+    "id": "E3",
+    "scope": "real nested; fixed, manual, external FLAML, Agent, fixed rules",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "raw",
+      "data_lag",
+      "process_feature",
+      "constrained",
+      "graybox_oracle"
+    ],
+    "id": "E4",
+    "scope": "synthetic known equation + regime; real process feature comparison retained",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "global",
+      "fixed_multimodel_oracle",
+      "S3_online_residual",
+      "drift_retrain",
+      "dynamic_router"
+    ],
+    "id": "E5",
+    "scope": "steady/load/phase/drift/abrupt/recovery + routing",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "T1_direct",
+      "T2_fine_tune",
+      "T3_feature_alignment",
+      "T4_CORAL",
+      "T0_from_scratch",
+      "M2_KNN",
+      "capability_planner"
+    ],
+    "id": "E6",
+    "scope": "synthetic T1/T2/T3/T4/T0/KNN + real controlled missing/reconstruction",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "static",
+      "S3_online_residual",
+      "ungated",
+      "shadow_only",
+      "gated"
+    ],
+    "id": "E7",
+    "scope": "synthetic delays + real nested controlled wrong update",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7_FLAML",
+      "A8_fixed_rules",
+      "A9_no_agent"
+    ],
+    "id": "E8",
+    "scope": "synthetic module ablations + real nested A0–A9",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "local",
+      "langgraph",
+      "mandatory_validator"
+    ],
+    "id": "architecture",
+    "scope": "9 roles + capability asset tool; normal and failure path",
+    "status": "executed"
+  },
+  {
+    "comparators": [
+      "not_executed"
+    ],
+    "id": "real_cross_device",
+    "scope": "external heterogeneous asset: units, shared feature mapping, timestamps, release protocol and authorization",
+    "status": "blocked"
+  },
+  {
+    "comparators": [
+      "not_executed"
+    ],
+    "id": "real_cross_process",
+    "scope": "external process: process/target semantics and authorization not available",
+    "status": "blocked"
+  },
+  {
+    "comparators": [
+      "controlled_simulation_only"
+    ],
+    "id": "real_field_runtime",
+    "scope": "field regime labels, production approval and long-term runtime not available",
+    "status": "not_executed"
+  }
+]

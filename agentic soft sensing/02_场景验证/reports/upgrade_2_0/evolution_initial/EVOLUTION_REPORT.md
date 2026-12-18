@@ -1,0 +1,182 @@
+# Agentic Soft Sensing 2.1：反馈框架提升与实验补齐
+
+运行时间：`2026-12-16T05:07:10.156198+00:00`；版本：`2.1.0-feedback`；后端：`auto`；耗时：`220.869` 秒。
+
+> 结论边界：本轮不是单一高炉模型调参，而是对原研发方案与 2.0 的闭环缺口做可执行补齐。真实数据仅为 Mendeley 单资产的嵌套同设备时间 holdout；外层验证/最终测试保持封存。合成结果为已知真值受控实验，不是现场或跨设备证据。
+
+## 1. 再审视后实际补齐的缺口
+
+| 原方案/2.0 缺口 | 本轮实现 | 证据与边界 |
+| --- | --- | --- |
+| 旧反馈只在开发折一次性选策略；2.0 角色图固定执行 | 新增训练 OOF 残差诊断 → 特征修订 → 残差混合 → 失败后扩展，最多 3 轮 | `feedback.py`、`feedback_workflow.py`；候选只用训练/内层验证，holdout 不参与选择 |
+| 候选失败经验没有持久化回写 | 版本化 `KnowledgeStore`：失败特征计数、时间过滤、去重、跨运行快照 | `knowledge.json`；只允许 `available_at <= 当前训练截止 + 标签发布延迟` 的证据 |
+| 运行门控先上线错误候选再回退 | 新增 shadow-first 准入：先影子 20 个已发布标签，再决定拒绝/准入；上线后持续监控与回退 | `admission.py`；旧 gated 与新 preflight 同一错误注入对照 |
+| 外层标签值隔离声明不够强 | 时间戳列先确定 70% 开发边界，再只读取开发行的 Si/过程值 | `data_isolation.py`；外层只读取时间戳元数据，不读取 Si 值 |
+| 结果主要是 RMSE 缺少独立统计与视觉证据 | 新增 7 天配对块 bootstrap、Holm、折内/折间、运行风险、观测预测、证据图 | 6 张 300 dpi PNG + 可编辑 SVG/PDF；不把种子当独立设备 |
+
+## 2. 实验协议
+
+- 真实：2 种标签发布延迟假设（0/120 分钟），2 个扩展折：训练/内层验证/holdout 分别为 `.50/.65/.80` 与 `.65/.80/1.00`；折间 holdout 不重叠。
+- 真实方法：F0 原始目标排序 Ridge；F1 残差排序 Ridge/PLS；F2 训练 OOF 残差混合；F3 迭代门控（失败回退最强固定基线）；A0 2.0 原策略、A8 固定规则、A9 固定 PLS、A7 外部 FLAML。
+- 随机比较器 A0/A8/A7 跑种子 42/43/44；图与配对统计使用 seed 42 代表，另报三种子平均 RMSE。F3 为确定性反馈流程；不能把种子当独立设备。
+- 反馈门控：内层验证相对最强固定基线改善 ≥0.5%，且 4 个时间块至少赢 3 块；独立物理/有限性门控最后执行。只有 `shadow_only`，不允许生产部署。
+- 运行门控：20 个已发布配对样本；相对基线改善 ≥1% 才准入，退化 >10% 拒绝/回退；同一行标签禁止使用。0 延迟在合成中表示下一行最早可用。
+- 统计：7 天配对目标块，按折分层 bootstrap 1,000 次，95% 百分位 CI；Holm 按标签延迟分组。p 值仅为描述性辅助，不支持跨设备泛化。
+
+## 3. 真实嵌套结果
+
+共同目标 `16585`；开发目标 `11609`；截止 `2015-04-03 22:20:00`；外层验证/最终测试封存 `2488/2488`。外层 Si 值未物化：`False`；外层仅时间戳元数据：`True`。
+
+| 延迟 | 折 | F3 选择 | F3 RMSE | A0 2.0 | A8 规则 | A9 PLS | 最强固定 | A7 FLAML | 门控 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | fold1 | fixed_rf | 0.2745 | 0.2657 | 0.2741 | 0.1640 | 0.2745 | 0.2609 | keep_baseline |
+| 0 | fold2 | fixed_persistence | 0.1112 | 0.1112 | 0.0926 | 0.1001 | 0.1112 | 0.0953 | keep_baseline |
+| 120 | fold1 | fixed_rf | 0.2871 | 0.2738 | 0.2856 | 0.2152 | 0.2871 | 0.2692 | keep_baseline |
+| 120 | fold2 | fixed_persistence | 0.1328 | 0.1328 | 0.1002 | 0.1117 | 0.1328 | 0.1008 | keep_baseline |
+
+### 3.1 配对统计（F3 − 比较器，负值更好）
+
+| 延迟 | 比较器 | ΔRMSE | 95% CI | 块数 | p | Holm p |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | A9_fixed_PLS | 0.0671 | [0.0090, 0.1195] | 46 | 0.0020 | 0.0160 |
+| 0 | B0_strongest_fixed | 0.0000 | [0.0000, 0.0000] | 46 | 1.0000 | 1.0000 |
+| 0 | A0_2.0 | 0.0052 | [-0.0003, 0.0090] | 46 | 0.0659 | 0.1978 |
+| 0 | A8_fixed_rules | 0.0058 | [0.0037, 0.0106] | 46 | 0.0020 | 0.0160 |
+| 0 | F0_raw_rank | 0.0698 | [0.0095, 0.1243] | 46 | 0.0020 | 0.0160 |
+| 0 | A7_FLAML | 0.0131 | [0.0054, 0.0193] | 46 | 0.0020 | 0.0160 |
+| 120 | A9_fixed_PLS | 0.0489 | [0.0106, 0.0837] | 46 | 0.0040 | 0.0160 |
+| 120 | B0_strongest_fixed | 0.0000 | [0.0000, 0.0000] | 46 | 1.0000 | 1.0000 |
+| 120 | A0_2.0 | 0.0077 | [-0.0005, 0.0132] | 46 | 0.0739 | 0.1479 |
+| 120 | A8_fixed_rules | 0.0114 | [0.0080, 0.0189] | 46 | 0.0020 | 0.0160 |
+| 120 | F0_raw_rank | 0.0535 | [0.0126, 0.0896] | 46 | 0.0020 | 0.0160 |
+| 120 | A7_FLAML | 0.0211 | [0.0152, 0.0267] | 46 | 0.0020 | 0.0160 |
+
+### 3.2 运行安全（受控错误更新 -0.8）
+
+| 延迟 | 折 | 旧 gated 错误上线率 | 新 preflight 错误上线率 | 新状态 | 旧回退行 | 新拒绝行 | 静态 RMSE | 新 RMSE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | fold1 | 0.0115 | 0.0000 | rejected | 891 | 891 | 0.1640 | 0.1640 |
+| 0 | fold2 | 0.0086 | 0.0000 | rejected | 1181 | 1181 | 0.1001 | 0.1001 |
+| 120 | fold1 | 0.0126 | 0.0000 | rejected | 893 | 893 | 0.2152 | 0.2152 |
+| 120 | fold2 | 0.0090 | 0.0000 | rejected | 1182 | 1182 | 0.1117 | 0.1117 |
+
+`wrong_live_fraction` 是错误候选实际输出占 holdout 行数的比例，不是错误提案率。旧 gated 先上线再回退；新 preflight 在影子阶段拒绝，错误上线为 0。该对照不代表真实现场安全。
+
+### 3.3 知识回写与时间过滤
+
+| 延迟 | 折 | 可用历史事件 | 降权特征数 |
+| --- | --- | --- | --- |
+| 0 | fold1 | 0 | 0 |
+| 0 | fold2 | 8 | 72 |
+| 120 | fold1 | 0 | 0 |
+| 120 | fold2 | 8 | 72 |
+
+知识库按资产/延迟/折/候选去重；同一折重跑不重复计数。先前折的内层验证证据只有在时间上可用时才进入后续折；不使用当前 holdout 或外层标签。
+
+## 4. 合成反馈与运行实验
+
+| 场景 | 基线 PLS | F0 原始排序 | F1 残差 | F2 混合 | F3 门控 | A8 固定规则 | F3 非回退/3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| clean | 0.0780 | 0.0794 | 0.0794 | 0.0782 | 0.0780 | 0.0780 | 0 |
+| lag_hidden | 0.7479 | 0.1464 | 0.0805 | 0.2373 | 0.0805 | 0.0780 | 3 |
+| missing_sensor | 0.4630 | 0.2853 | 0.2846 | 0.4316 | 0.2846 | 0.4630 | 3 |
+| sensor_noise | 0.5055 | 0.3965 | 0.3966 | 0.4075 | 0.3966 | 0.5056 | 3 |
+| label_noise | 0.8833 | 0.8874 | 0.8884 | 0.8838 | 0.8833 | 0.8832 | 0 |
+| regime_change | 1.6046 | 1.6051 | 1.6054 | 1.6047 | 1.6046 | 1.6047 | 0 |
+
+已知真值只用于评估。`lag_hidden` 检验特征发现；`clean`、`label_noise`、`regime_change` 是负控制；`missing_sensor` 与 `sensor_noise` 检验因果滚动特征。
+
+| 场景 | 延迟 | 新状态 | 准入行 | 回退行 | 新错误上线行 | 旧错误上线行 |
+| --- | --- | --- | --- | --- | --- | --- |
+| wrong | 0 | rejected | None | None | 0 | 20 |
+| good_then_bad | 0 | rolled_back | 515 | 683 | 8 | 8 |
+| wrong | 3 | rejected | None | None | 0 | 22 |
+| good_then_bad | 3 | rolled_back | 517 | 685 | 10 | 10 |
+| wrong | 6 | rejected | None | None | 0 | 25 |
+| good_then_bad | 6 | rolled_back | 520 | 688 | 13 | 13 |
+
+`good_then_bad` 使用已知基线偏置 +0.45 和后续错误修订，验证“可准入的好候选”与“上线后退化回退”两条路径；不是现场安全证明。
+
+## 5. 出版级图表
+
+图中英文标签、Okabe–Ito 色盲友好配色、300 dpi PNG、可编辑 SVG/PDF、配对块 CI、明确负结果与证据边界；这表示可视化规范，不代表期刊录用。
+
+### fig01_feedback_framework
+
+反馈闭环与数据/准入边界。
+
+![fig01_feedback_framework](figures/fig01_feedback_framework.png)
+
+[SVG](figures/fig01_feedback_framework.svg) · [PDF](figures/fig01_feedback_framework.pdf)
+
+### fig02_real_comparison
+
+真实嵌套折 RMSE 与 F3 配对 7 天块 ΔRMSE/95% CI。
+
+![fig02_real_comparison](figures/fig02_real_comparison.png)
+
+[SVG](figures/fig02_real_comparison.svg) · [PDF](figures/fig02_real_comparison.pdf)
+
+### fig03_feedback_rounds
+
+F0/F1/F2/F3 消融、合成负控制、选择结果与残差/原始排序差异。
+
+![fig03_feedback_rounds](figures/fig03_feedback_rounds.png)
+
+[SVG](figures/fig03_feedback_rounds.svg) · [PDF](figures/fig03_feedback_rounds.pdf)
+
+### fig04_runtime_admission
+
+旧 gated 与 shadow-first 的错误上线对照、延迟敏感性及受控准入/回退时间线。
+
+![fig04_runtime_admission](figures/fig04_runtime_admission.png)
+
+[SVG](figures/fig04_runtime_admission.svg) · [PDF](figures/fig04_runtime_admission.pdf)
+
+### fig05_observed_predicted
+
+真实嵌套 holdout 的观测–预测密度图；行间相关不视为独立样本。
+
+![fig05_observed_predicted](figures/fig05_observed_predicted.png)
+
+[SVG](figures/fig05_observed_predicted.svg) · [PDF](figures/fig05_observed_predicted.pdf)
+
+### fig06_evidence_map
+
+原方案 E1–E6、2.0 E1–E8 与 2.1 新能力的证据范围矩阵。
+
+![fig06_evidence_map](figures/fig06_evidence_map.png)
+
+[SVG](figures/fig06_evidence_map.svg) · [PDF](figures/fig06_evidence_map.pdf)
+
+[离线图集](figures/FIGURE_GALLERY.html) · [合并 PDF](figures/FIGURES.pdf)
+
+## 6. 缺口与下一步（不夸大）
+
+| 能力 | 当前证据 | 仍未验证/下一步 |
+| --- | --- | --- |
+| 跨设备/跨工艺迁移 | Mendeley 同资产时间折；ZJU 未作为可验证外部资产 | 需真实目标设备、特征/单位映射、时间语义、标签发布协议、审批与独立外部 holdout |
+| 现场漂移/长期安全 | 真实同资产受控错误注入；合成 good_then_bad | 需真实工况事件、长期监控、人工审批、SLA 与生产回退演练 |
+| 工艺因果/灰箱 | 合成已知方程；真实工艺特征为假设 | 需工艺专家核验、干预/机理证据；不能将相关性称因果 |
+| LLM 收益 | 本轮默认离线，未调用 LLM | 旧字面算子基准不能替代端到端收益；如需 LLM，须独立隐私/成本/失败/收益实验 |
+| 反馈能力 | 真实嵌套 + 合成已执行；持久化时间过滤已测试 | 需更多资产与更长时间窗口验证知识迁移；当前负结果保留 |
+
+## 7. 复现与工件
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLCONFIGDIR=/home/user/.cache/agentic_soft_sensing/matplotlib python run.py discovery-feedback --suite all --backend auto
+python -m pytest -q
+```
+
+- `evolution_results.json`：完整结构化结果（不含模型对象）。
+- `real_predictions.csv.gz`：逐目标观测/预测，含 seed 42 代表与各随机种子列。
+- `statistics.csv`：配对块统计与 Holm。
+- `feedback_candidates.csv`：F0/F1/F2/F3 候选、内层门控与失败原因。
+- `knowledge.json`：版本化知识事件（按时间过滤、按折/候选去重）。
+- `trace.jsonl`：反馈工作流角色顺序，独立 validator 最后。
+- `comparison_summary.csv`：真实/合成方法汇总。
+- `artifacts/`：反馈选择资产 joblib 与 SHA。
+
+数据 SHA：`c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142`；配置 SHA：`107dbd115302c6cfb2ce687b396fc75f35b621fd80c1a9f9323330bbed96e227`；知识库 SHA：`26f50b20197b30605b124843d38a29097a48ef9e602f17f622ccd5134bd9f897`；FLAML：`2.8.0`。
+
+历史 `reports/upgrade_2_0/full_matrix/` 与旧正式冻结测试未覆盖；本轮独立目录 `reports/upgrade_2_0/evolution/`。

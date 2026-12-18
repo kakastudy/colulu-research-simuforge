@@ -1,0 +1,33 @@
+task_id,method,selected,expected,selection_correct,expected_operator_retrieved,dependency_complete,invalid_tool_calls,tool_calls,elapsed_seconds
+random_missing,O0_name,['op.knn_imputation'],"['op.standard_scaling', 'op.knn_imputation']",False,False,False,0,1,9.875300020212308e-05
+random_missing,O1_single_tool,['op.median_imputation'],"['op.standard_scaling', 'op.knn_imputation']",False,False,True,0,1,7.740000000922009e-07
+random_missing,O2_rules,"['op.standard_scaling', 'op.knn_imputation']","['op.standard_scaling', 'op.knn_imputation']",True,True,True,0,2,3.983000169682782e-06
+random_missing,O3_agent,"['op.standard_scaling', 'op.knn_imputation']","['op.standard_scaling', 'op.knn_imputation']",True,True,True,0,2,4.29499959864188e-06
+structural_missing,O0_name,['op.dynamic_feature_subset'],['op.dynamic_feature_subset'],True,True,True,0,1,3.3414000427001156e-05
+structural_missing,O1_single_tool,['op.median_imputation'],['op.dynamic_feature_subset'],False,False,True,0,1,4.579997039400041e-07
+structural_missing,O2_rules,['op.dynamic_feature_subset'],['op.dynamic_feature_subset'],True,True,True,0,1,1.6249996406259015e-06
+structural_missing,O3_agent,['op.dynamic_feature_subset'],['op.dynamic_feature_subset'],True,True,True,0,1,1.571999746374786e-06
+uncertainty,O0_name,['op.validation_residual_interval'],['op.validation_residual_interval'],True,True,True,0,1,3.182599994033808e-05
+uncertainty,O1_single_tool,['op.validation_residual_interval'],['op.validation_residual_interval'],True,True,True,0,1,4.0200029616244137e-07
+uncertainty,O2_rules,['op.validation_residual_interval'],['op.validation_residual_interval'],True,True,True,0,1,1.100000190490391e-06
+uncertainty,O3_agent,['op.validation_residual_interval'],['op.validation_residual_interval'],True,True,True,0,1,1.3469998521031812e-06
+drift,O0_name,['op.drift_detection'],"['op.zscore_anomaly', 'op.residual_monitor', 'op.drift_detection']",False,False,False,0,1,3.0031000278540887e-05
+drift,O1_single_tool,['op.zscore_anomaly'],"['op.zscore_anomaly', 'op.residual_monitor', 'op.drift_detection']",False,False,True,0,1,1.8999980966327712e-07
+drift,O2_rules,"['op.zscore_anomaly', 'op.residual_monitor', 'op.drift_detection']","['op.zscore_anomaly', 'op.residual_monitor', 'op.drift_detection']",True,True,True,0,3,1.5320001693908125e-06
+drift,O3_agent,"['op.zscore_anomaly', 'op.residual_monitor', 'op.drift_detection']","['op.zscore_anomaly', 'op.residual_monitor', 'op.drift_detection']",True,True,True,0,3,1.993999831029214e-06
+sensor_bias,O0_name,['op.causal_asof_join'],['op.zscore_anomaly'],False,False,True,0,1,3.354700038471492e-05
+sensor_bias,O1_single_tool,['op.zscore_anomaly'],['op.zscore_anomaly'],True,True,True,0,1,2.1500000002561137e-07
+sensor_bias,O2_rules,['op.zscore_anomaly'],['op.zscore_anomaly'],True,True,True,0,1,7.580001692986116e-07
+sensor_bias,O3_agent,['op.zscore_anomaly'],['op.zscore_anomaly'],True,True,True,0,1,1.1610000001383014e-06
+sensor_stuck,O0_name,['op.stuck_sensor_detection'],['op.stuck_sensor_detection'],True,True,True,0,1,2.78369998341077e-05
+sensor_stuck,O1_single_tool,['op.zscore_anomaly'],['op.stuck_sensor_detection'],False,False,True,0,1,2.400001903879456e-07
+sensor_stuck,O2_rules,['op.stuck_sensor_detection'],['op.stuck_sensor_detection'],True,True,True,0,1,7.819999154889956e-07
+sensor_stuck,O3_agent,['op.stuck_sensor_detection'],['op.stuck_sensor_detection'],True,True,True,0,1,1.1340007404214703e-06
+target_shift,O0_name,['op.parameter_residual_ridge'],['op.residual_monitor'],False,False,False,0,1,2.996500006702263e-05
+target_shift,O1_single_tool,['op.zscore_anomaly'],['op.residual_monitor'],False,False,True,0,1,3.010000000358559e-07
+target_shift,O2_rules,['op.residual_monitor'],['op.residual_monitor'],True,True,True,0,1,8.759998308960348e-07
+target_shift,O3_agent,['op.residual_monitor'],['op.residual_monitor'],True,True,True,0,1,1.1729998732334934e-06
+composed_missing_pipeline,O0_name,['op.risk_rejection'],"['op.standard_scaling', 'op.knn_imputation', 'op.output_validation']",False,False,False,0,1,3.2262999411614146e-05
+composed_missing_pipeline,O1_single_tool,['op.knn_imputation'],"['op.standard_scaling', 'op.knn_imputation', 'op.output_validation']",False,False,False,0,1,2.130000211764127e-07
+composed_missing_pipeline,O2_rules,"['op.standard_scaling', 'op.knn_imputation', 'op.output_validation']","['op.standard_scaling', 'op.knn_imputation', 'op.output_validation']",True,True,True,0,3,1.2669997886405326e-06
+composed_missing_pipeline,O3_agent,"['op.standard_scaling', 'op.knn_imputation', 'op.output_validation']","['op.standard_scaling', 'op.knn_imputation', 'op.output_validation']",True,True,True,0,3,1.6009998944355175e-06

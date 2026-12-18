@@ -1,0 +1,12 @@
+case,accepted,reasons,action
+good,True,[],accept_candidate
+insufficient_evidence,False,"[""insufficient_shadow_evidence""]",reject_candidate_keep_current
+nonfinite,False,"[""nonfinite_or_empty_prediction""]",reject_candidate_keep_current
+wrong_shape,False,"[""wrong_prediction_shape""]",reject_candidate_keep_current
+risk_increase,False,"[""risk_increase""]",reject_candidate_keep_current
+absolute_risk,False,"[""absolute_risk_exceeded""]",reject_candidate_keep_current
+coverage,False,"[""interval_coverage_below_minimum""]",reject_candidate_keep_current
+physical_range,False,"[""physical_range_violation""]",reject_candidate_keep_current
+input_missing,False,"[""input_missing_fraction_exceeded""]",reject_candidate_keep_current
+input_physical,False,"[""input_physical_range_violation""]",reject_candidate_keep_current
+no_improvement,False,"[""insufficient_improvement""]",reject_candidate_keep_current

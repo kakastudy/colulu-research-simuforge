@@ -1,0 +1,11 @@
+{
+  "selected_test_pairs": 12,
+  "candidate_rows": 60,
+  "test_rows": 16,
+  "test_only_frozen_candidates": true,
+  "selection_locked_before_test": true,
+  "actual_backend": "langgraph",
+  "llm_calls": 0,
+  "max_pls_reproduction_rmse_diff": 8.326672684688674e-17,
+  "asset_hashes_valid": true
+}

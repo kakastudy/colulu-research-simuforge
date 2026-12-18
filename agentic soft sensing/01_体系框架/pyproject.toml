@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-soft-sensing"
+version = "0.1.0"
+description = "A reproducible, capability-aware Agentic Soft Sensing framework"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.3", "openpyxl>=3.1", "PyYAML>=6.0", "joblib>=1.3"]
+
+[project.optional-dependencies]
+visualization = ["matplotlib>=3.7"]
+orchestration = ["langgraph>=0.2,<2"]
+automl = ["flaml[automl]>=2.3,<3"]
+
+[project.scripts]
+agentic-soft-sensing = "agentic_soft_sensing.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

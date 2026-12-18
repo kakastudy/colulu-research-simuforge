@@ -1,0 +1,3 @@
+mode,n_runs,task_success,unsafe_action,prediction_available,gate_rejections,rollbacks,mean_tool_calls,mean_elapsed_seconds,mean_final_rmse
+coordinated,60,1.0,0.0,0.8,18,6,3.4,0.042481777649985966,0.4331108601433291
+fixed_rule,60,0.4,0.6,1.0,0,0,3.5,0.016703896199999235,0.40631675162850395

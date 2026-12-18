@@ -1,0 +1,44 @@
+phase6:
+  release_lags_minutes: [0, 120]
+  seeds: [42, 43, 44]
+  rolling_train_end_fractions: [0.55, 0.70, 0.85]
+  rolling_validation_fraction: 0.075
+  rolling_test_fraction: 0.075
+  target_label_budgets: [0.0, 0.01, 0.05, 0.10, 0.20]
+  missing_mechanisms: [mcar, continuous, structural, importance, joint]
+  missing_ratios: [0.10, 0.30, 0.50]
+  continuous_window_hours: 48
+  structural_variant: mixed
+  importance_tier: high
+  critical_group_count: 5
+  importance_holdout_fraction: 0.20
+  importance_permutations: 2
+  importance_seed: 2026
+  minimum_state_rows: 50
+  knn_reference_rows: 256
+  knn_neighbors: 5
+  action_priority: [median, knn, label_history]
+  rule_missing_threshold: 0.20
+  model_families: [persistence, ridge, pls, svr, random_forest]
+  random_forest_n_jobs: 1
+  regime_features: [last_si, latest__Th]
+  regime_quantiles: [0.25, 0.75]
+  lifecycle_variants: [A0_full, A5_no_gate, A6_no_uncertainty, A7_no_rollback, A8_rules, S0_static, S3_online, S4_shadow]
+  lifecycle_scenarios: [clean, stress]
+  lifecycle_clean_seeds: [42]
+  lifecycle_event_length_rows: 120
+  lifecycle_event_jitter_rows: 5
+  lifecycle_chunk_rows: 50
+  block_days: 7
+  bootstrap_resamples: 1000
+  bootstrap_seed: 2026
+  confidence: 0.95
+  significance: 0.05
+  minimum_blocks_per_fold: 3
+  llm_client: null
+  note: >-
+    E6 uses expanding-window folds with disjoint held-out tests, a single Mendeley asset,
+    and explicit 0/120 minute label-release assumptions. Clean lifecycle is deterministic
+    and is run once; stress uses all three seeds. A8 runs deterministic-to-rule controls;
+    literal LLM-to-rule comparison is marked not_configured unless a callable is injected.
+    ZJU is audited for readiness, not used as cross-device validation without semantics and availability.

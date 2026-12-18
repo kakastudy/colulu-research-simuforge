@@ -1,0 +1,146 @@
+[
+  {
+    "table": 1,
+    "caption": "表 1　证据层级与结论边界",
+    "file": "tables/table_01.csv",
+    "section": "summary"
+  },
+  {
+    "table": 2,
+    "caption": "表 2　关键结果速览",
+    "file": "tables/table_02.csv",
+    "section": "summary"
+  },
+  {
+    "table": 3,
+    "caption": "表 3　职责与边界",
+    "file": "tables/table_03.csv",
+    "section": "architecture"
+  },
+  {
+    "table": 4,
+    "caption": "表 4　数据与时间切分",
+    "file": "tables/table_04.csv",
+    "section": "protocol"
+  },
+  {
+    "table": 5,
+    "caption": "表 5　V2.0 实验覆盖",
+    "file": "tables/table_05.csv",
+    "section": "protocol"
+  },
+  {
+    "table": 6,
+    "caption": "表 6　真实外层 RMSE 与门控（单位：Si 百分点）",
+    "file": "tables/table_06.csv",
+    "section": "outer"
+  },
+  {
+    "table": 7,
+    "caption": "表 7　特征选择与策略冻结",
+    "file": "tables/table_07.csv",
+    "section": "outer"
+  },
+  {
+    "table": 23,
+    "caption": "表 23　逐行预测诊断（seed 42；Si 百分点，R² 无量纲）",
+    "file": "tables/table_23.csv",
+    "section": "prediction-distribution"
+  },
+  {
+    "table": 24,
+    "caption": "表 24　高误差窗口与滚动峰值（n=74 / 269；Si 百分点）",
+    "file": "tables/table_24.csv",
+    "section": "prediction-temporal"
+  },
+  {
+    "table": 8,
+    "caption": "表 8　嵌套真实对照（RMSE，Si 百分点）",
+    "file": "tables/table_08.csv",
+    "section": "nested"
+  },
+  {
+    "table": 9,
+    "caption": "表 9　E1 已知真值干预（均值；未干预场景前后相同）",
+    "file": "tables/table_09.csv",
+    "section": "diagnosis"
+  },
+  {
+    "table": 10,
+    "caption": "表 10　合成 E1 诊断对照",
+    "file": "tables/table_10.csv",
+    "section": "diagnosis"
+  },
+  {
+    "table": 11,
+    "caption": "表 11　E4 完整矩阵已知方程与工况对照",
+    "file": "tables/table_11.csv",
+    "section": "knowledge"
+  },
+  {
+    "table": 12,
+    "caption": "表 12　E5 路由对照",
+    "file": "tables/table_12.csv",
+    "section": "knowledge"
+  },
+  {
+    "table": 13,
+    "caption": "表 13　E5 事件与模型对照（RMSE 均值）",
+    "file": "tables/table_13.csv",
+    "section": "events"
+  },
+  {
+    "table": 14,
+    "caption": "表 14　E6 合成策略对照（RMSE；预算 0/20/100/200 中选列）",
+    "file": "tables/table_14.csv",
+    "section": "transfer"
+  },
+  {
+    "table": 15,
+    "caption": "表 15　真实人工资产受控缺失/重构（RMSE）",
+    "file": "tables/table_15.csv",
+    "section": "transfer"
+  },
+  {
+    "table": 16,
+    "caption": "表 16　合成 E7（RMSE；错误输出占比为门控实际暴露）",
+    "file": "tables/table_16.csv",
+    "section": "safety"
+  },
+  {
+    "table": 17,
+    "caption": "表 17　真实同设备受控错误更新（RMSE）",
+    "file": "tables/table_17.csv",
+    "section": "safety"
+  },
+  {
+    "table": 18,
+    "caption": "表 18　合成 E8 消融（RMSE 均值）",
+    "file": "tables/table_18.csv",
+    "section": "ablation"
+  },
+  {
+    "table": 19,
+    "caption": "表 19　真实嵌套 E8 消融（RMSE）",
+    "file": "tables/table_19.csv",
+    "section": "ablation"
+  },
+  {
+    "table": 20,
+    "caption": "表 20　成果与证据边界汇总",
+    "file": "tables/table_20.csv",
+    "section": "conclusion"
+  },
+  {
+    "table": 21,
+    "caption": "表 21　来源索引",
+    "file": "tables/table_21.csv",
+    "section": "sources"
+  },
+  {
+    "table": 22,
+    "caption": "表 22　历史标识与审计",
+    "file": "tables/table_22.csv",
+    "section": "sources"
+  }
+]

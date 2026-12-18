@@ -1,0 +1,86 @@
+datasets:
+  mendeley_blast_furnace:
+    title: Process data collected by blast-furnace sensors
+    contributor: Vladimir Trofimov
+    doi: 10.17632/6d7jbc7tb5.1
+    license: CC BY 4.0
+    source_url: https://data.mendeley.com/datasets/6d7jbc7tb5/1
+    role: primary_single_asset_benchmark
+    asset_id: evraz_zsmk_blast_furnace
+    location: Novokuznetsk, Russian Federation
+    data_root_relative: blast_furnace_mendeley/raw
+    process_file: 1_blast_furnace_data_first_dataset.xlsx
+    subset_file: 2_blast_furnace_data_second_dataset.xlsx
+    attribute_file: 3_attribute_information.txt
+    process_sheet: data
+    label_sheet: Si
+    symbol_sheet: symbols
+    timestamp_column: dt
+    target_column: Si
+    target_semantic_id: hot_metal_silicon_content
+    target_semantic_evidence:
+    - ../data/blast_furnace_mendeley/data_dictionary.csv
+    - https://data.mendeley.com/datasets/6d7jbc7tb5/1
+    target_unit: percent
+    timezone: unknown
+    label_release_time_available: false
+    label_release_policy_approved: false
+    sensor_timestamp_semantics: assumed_available_at_dt
+    sensor_timestamp_semantics_verified: false
+    use_for_phase1_baseline: true
+    notes:
+    - Second workbook is a fully overlapping annotated subset, not an independent
+      furnace.
+    - The paper describes nine states but the downloaded subset contains eight distinct
+      state labels.
+    - No separate lab result-release timestamp is provided.
+    expected_sha256:
+      first: c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142
+      second: 8b006b89504b2ca7abc50a7cf782753a0f7d1b7fae8605eab34940c6ade2b805
+      attributes: 7de66a8a86fc7bbe99749a258ee6bbd00808a3ae3d371731564e1faddb5cd830
+  zju_ironmaking:
+    title: The data and code of blast furnace ironmaking
+    contributor: Feng Yan, Liyuan Kong, Yanrui Li
+    doi: 10.1021/acsomega.4c01254
+    license: repository_research_only_no_commercial
+    source_url: https://github.com/ylkyc/ironmaking-zju
+    commit: 16b976a7239b66a7bd4e4166a0a969026cf1c0cb
+    role: external_source_for_later_validation
+    asset_id: south_china_steel_plant_blast_furnace
+    location: South China
+    data_root_relative: ironmaking_zju/raw
+    process_file: dataset_with_timestamp.xlsx
+    csv_file: dataset_svr_copy.csv
+    timestamp_column: 化验时间
+    target_column: SI
+    target_semantic_id: hot_metal_silicon_content
+    target_mapping_verified: true
+    target_mapping_scope: target_kind_only_not_assay_unit_or_availability
+    target_semantic_evidence:
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC11191081/#sec2.2.6
+    - https://pmc.ncbi.nlm.nih.gov/articles/PMC11191081/#notes-1
+    - https://raw.githubusercontent.com/ylkyc/ironmaking-zju/16b976a7239b66a7bd4e4166a0a969026cf1c0cb/Si_prediction/01%20SVR/SVR.py
+    target_unit: unknown
+    target_unit_evidence: []
+    timezone: unknown
+    label_release_time_available: false
+    label_release_policy_approved: false
+    sensor_timestamp_semantics: unknown
+    sensor_timestamp_semantics_verified: false
+    forecast_horizon_minutes: null
+    horizon_conversion_verified: false
+    feature_mapping_verified: false
+    verified_feature_mapping: []
+    use_former_si: false
+    asset_identity_scope: source_reports_south_china_steel_plant_no_furnace_serial
+    research_use_allowed: true
+    use_for_phase1_baseline: false
+    notes:
+    - The workbook is under original data but its sheet name includes filtter_isolation_rem;
+      preprocessing cannot be excluded.
+    - Fomer SI equals CSV last but is not equal to previous SI; construction and availability
+      are unknown.
+    - Do not merge with Mendeley data without feature and label semantic alignment.
+    expected_sha256:
+      workbook: 36ce56dd62537e219104a153b3b1a3425bfad55a979d72d8d0e047318ca3fee4
+      csv: 838f6294e920fd3994c488aa7ddb0b7508d966c504ab39180d8171eeb3f40947

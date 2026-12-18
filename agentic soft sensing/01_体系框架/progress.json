@@ -1,0 +1,146 @@
+{
+  "project": "agentic_soft_sensing",
+  "initial_plan": "../uploads/Agentic_Soft_Sensing_Research_Framework_and_Experiments.md",
+  "initial_plan_version": "Research Framework v1.0",
+  "objective": "Build a complete, extensible, verifiable Agentic Soft Sensing system; blast furnace is the first case, not the boundary.",
+  "current_phase": "p3_external_validation_preparation_external_blocked",
+  "last_completed_phase": "p3_external_validation_preparation",
+  "phases": {
+    "p0": {
+      "status": "completed",
+      "evidence": [
+        "reports/phase1/data_audit.json",
+        "docs/DATA_PROTOCOL.md"
+      ]
+    },
+    "phase1_foundation": {
+      "status": "completed",
+      "evidence": [
+        "reports/phase1/PHASE1_REPORT.md",
+        "reports/phase1/test_results.txt",
+        "reports/phase1/model_registry.json"
+      ]
+    },
+    "phase2_transfer": {
+      "status": "completed",
+      "evidence": [
+        "reports/phase2/PHASE2_REPORT.md",
+        "reports/phase2/e1_results.json",
+        "reports/phase2/e2_results.json",
+        "reports/phase2/test_results.txt"
+      ]
+    },
+    "phase3_adaptation": {
+      "status": "completed",
+      "evidence": [
+        "reports/phase3/PHASE3_REPORT.md",
+        "reports/phase3/e3_results.json",
+        "reports/phase3/e3_risk_coverage_summary.csv",
+        "reports/phase3/e3_block_bootstrap.json",
+        "reports/phase3/test_results.txt"
+      ]
+    },
+    "phase4_intelligence": {
+      "status": "completed",
+      "evidence": [
+        "reports/phase4/PHASE4_REPORT.md",
+        "reports/phase4/e4_results.json",
+        "reports/phase4/e4_diagnosis_summary.csv",
+        "reports/phase4/e4_uncertainty_summary.csv",
+        "reports/phase4/e4_operator_summary.csv",
+        "reports/phase4/test_results.txt"
+      ]
+    },
+    "phase5_lifecycle": {
+      "status": "completed",
+      "evidence": [
+        "reports/phase5/PHASE5_REPORT.md",
+        "reports/phase5/e5_results.json",
+        "reports/phase5/e5_summary.csv",
+        "reports/phase5/e5_drift_events.csv",
+        "reports/phase5/e5_decisions.csv",
+        "reports/phase5/e5_rollbacks.csv",
+        "reports/phase5/e5_model_cards.csv",
+        "reports/phase5/test_results.txt"
+      ]
+    },
+    "e6_ablation_generalization_efficiency": {
+      "status": "completed",
+      "evidence": [
+        "reports/phase6/PHASE6_REPORT.md",
+        "reports/phase6/e6_results.json",
+        "reports/phase6/e6_statistics.csv",
+        "reports/phase6/e6_efficiency.csv",
+        "reports/phase6/e6_resources.csv",
+        "reports/phase6/e6_lifecycle_predictions.csv.gz",
+        "reports/phase6/test_results.txt"
+      ]
+    },
+    "p3_system_integration_and_external_readiness": {
+      "status": "completed_synthetic_external_blocked",
+      "evidence": [
+        "reports/p3/P3_REPORT.md",
+        "reports/p3/p3_results.json",
+        "reports/p3/p3_system_summary.csv",
+        "reports/p3/p3_external_checks.csv",
+        "reports/p3/p3_knowledge.csv",
+        "reports/p3/test_results.txt"
+      ]
+    },
+    "p3_real_data_system_integration": {
+      "status": "completed_single_device_external_blocked",
+      "evidence": [
+        "reports/p3_real/P3_REAL_REPORT.md",
+        "reports/p3_real/p3_real_results.json",
+        "reports/p3_real/p3_real_summary.csv",
+        "reports/p3_real/p3_real_detail.csv",
+        "reports/p3_real/p3_real_predictions.csv.gz",
+        "reports/p3_real/test_results.txt",
+        "reports/p3_real/run_manifest.json",
+        "reports/p3_real/trace.jsonl"
+      ]
+    },
+    "p3_external_validation_preparation": {
+      "status": "completed_audit_only_external_blocked",
+      "evidence": [
+        "reports/p3_external/P3_EXTERNAL_READINESS.md",
+        "reports/p3_external/p3_external_readiness.json",
+        "reports/p3_external/p3_external_checks.csv",
+        "reports/p3_external/p3_external_feature_candidates.csv",
+        "reports/p3_external/p3_external_actions.csv",
+        "reports/p3_external/run_manifest.json",
+        "reports/p3_external/trace.jsonl"
+      ]
+    }
+  },
+  "hypotheses": {
+    "H1": "preliminary_manual_benchmark_only",
+    "H2": "tested_single_temporal_split_not_conclusive",
+    "H3": "tested_controlled_missingness_M7_equals_KNN",
+    "H4": "tested_risk_coverage_rejection_has_failures",
+    "H5": "deterministic_proxies_A9_planning_only_no_downstream_literal_LLM_not_configured",
+    "H6": "preliminary_feature_diagnosis_uncertainty_operator_evidence",
+    "H7": "three_fold_A0_point_estimates_better_than_S4_A5_A7_not_universal",
+    "H8": "three_fold_S0_point_estimates_better_than_A0_but_not_significant_S3_significantly_better"
+  },
+  "limitations": [
+    "Actual lab result-release time and timezone are unavailable.",
+    "ZJU is audit-only; target kind is identified as hot-metal silicon content, but target units, shared feature/location mapping, sensor availability, label release, timezone and horizon are unverified.",
+    "Transfer, adaptation, diagnosis and lifecycle planners are deterministic, not LLMs; no LLM client is configured.",
+    "Direct transfer was strongest in the current E2 split; adaptation can cause negative transfer.",
+    "M7 E3 selected KNN for all missing states, so it is identical to fixed M2 on forced predictions.",
+    "Artificial missingness and controlled diagnosis/lifecycle interventions are not observed industrial failures.",
+    "E5 is an offline controlled lifecycle simulation, not real deployment or a security sandbox; human interventions are zero in simulation.",
+    "E6 is single-device and controlled; A8 is a deterministic-to-rule proxy, A9 planning-only has no numerical downstream; ZJU readiness is blocked.",
+    "P3 real integration is single-device chronological evidence; controlled interventions are not observed failures. ZJU remains audit-only and external cross-device/cross-process validation is blocked; preparation evidence is available."
+  ],
+  "latest_full_test_count": 84,
+  "external_gate_blockers": [
+    "target_units",
+    "feature_mapping",
+    "sensor_timestamp_semantics",
+    "label_release_protocol",
+    "timezone",
+    "horizon_alignment"
+  ]
+}

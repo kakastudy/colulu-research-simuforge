@@ -1,0 +1,241 @@
+operators:
+  - operator_id: op.causal_asof_join
+    version: 1.0.0
+    category: temporal_alignment
+    inputs: [process_data, label_data, forecast_origin, sensor_delay_minutes, label_release_lag_minutes]
+    outputs: [latest_sensor_row, released_label_history]
+    dependencies: []
+    failure_policy: reject_invalid_timestamps_or_insufficient_history
+    constraints: [no_future_data, timestamp_sort_required]
+  - operator_id: op.rolling_features
+    version: 1.0.0
+    category: feature_engineering
+    inputs: [process_data, forecast_origin, history_window_hours]
+    outputs: [latest_sensor_features, mean6h_sensor_features, sensor_age_minutes]
+    dependencies: [op.causal_asof_join]
+    failure_policy: skip_insufficient_sensor_history
+    constraints: [past_only, no_test_fitting]
+  - operator_id: op.label_history
+    version: 1.0.0
+    category: feature_engineering
+    inputs: [released_label_history, forecast_origin]
+    outputs: [last_si, si_mean_3, si_age_minutes, released_label_count_24h]
+    dependencies: [op.causal_asof_join]
+    failure_policy: skip_if_released_label_history_insufficient
+    constraints: [released_labels_only]
+  - operator_id: op.median_imputation
+    version: 1.0.0
+    category: preprocessing
+    inputs: [numeric_feature_matrix]
+    outputs: [numeric_feature_matrix]
+    dependencies: []
+    failure_policy: fit_on_training_only; reject_all_missing_feature
+    constraints: [train_only_fit]
+  - operator_id: op.standard_scaling
+    version: 1.0.0
+    category: preprocessing
+    inputs: [numeric_feature_matrix]
+    outputs: [numeric_feature_matrix]
+    dependencies: []
+    failure_policy: fit_on_training_only
+    constraints: [train_only_fit, nan_passthrough]
+  - operator_id: op.output_validation
+    version: 1.0.0
+    category: verification
+    inputs: [prediction_vector, target_schema]
+    outputs: [validity_report]
+    dependencies: []
+    failure_policy: reject_nonfinite_or_wrong_shape
+    constraints: [deterministic, no_llm_approval]
+  - operator_id: op.parameter_residual_ridge
+    version: 1.0.0
+    category: transfer
+    inputs: [source_model, target_features, target_labels]
+    outputs: [adapted_model]
+    dependencies: [op.median_imputation, op.standard_scaling]
+    failure_policy: reject_without_target_labels
+    constraints: [target_labels_only, no_test_fitting]
+  - operator_id: op.feature_standardization_alignment
+    version: 1.0.0
+    category: transfer
+    inputs: [source_features, target_features]
+    outputs: [aligned_target_features]
+    dependencies: [op.standard_scaling]
+    failure_policy: reject_empty_domain
+    constraints: [unlabeled_target_features_only, source_space]
+  - operator_id: op.coral_covariance_alignment
+    version: 1.0.0
+    category: transfer
+    inputs: [source_features, target_features]
+    outputs: [covariance_alignment_matrix]
+    dependencies: [op.standard_scaling]
+    failure_policy: reject_nonfinite_covariance
+    constraints: [regularized, source_space]
+  - operator_id: op.rule_transfer_selection
+    version: 1.0.0
+    category: planning
+    inputs: [target_budget, shift_metrics]
+    outputs: [strategy_id]
+    dependencies: []
+    failure_policy: direct_transfer_if_no_evidence
+    constraints: [deterministic, no_test_labels]
+  - operator_id: op.capability_agent_transfer_selection
+    version: 1.0.0
+    category: planning
+    inputs: [model_capability, target_budget, shift_metrics, adaptation_labels]
+    outputs: [strategy_id, plan]
+    dependencies: [op.rule_transfer_selection]
+    failure_policy: reject_incompatible_capability
+    constraints: [deterministic, internal_chronological_holdout, no_test_labels]
+  - operator_id: op.missingness_simulation
+    version: 1.0.0
+    category: evaluation
+    inputs: [timestamps, sensor_groups, mechanism, ratio, seed]
+    outputs: [group_missing_mask]
+    dependencies: []
+    failure_policy: reject_invalid_mechanism_or_ratio
+    constraints: [controlled_simulation, grouped_latest_and_rolling, no_real_failure_claim]
+  - operator_id: op.knn_imputation
+    version: 1.0.0
+    category: preprocessing
+    inputs: [numeric_feature_matrix, training_reference]
+    outputs: [imputed_feature_matrix]
+    dependencies: [op.standard_scaling]
+    failure_policy: reject_no_reference
+    constraints: [train_only_reference, deterministic, fixed_neighbors]
+  - operator_id: op.mice_imputation
+    version: 1.0.0
+    category: preprocessing
+    inputs: [numeric_feature_matrix, training_reference]
+    outputs: [imputed_feature_matrix]
+    dependencies: [op.standard_scaling]
+    failure_policy: reject_unfitted_chain
+    constraints: [train_only_fit, artificial_training_mask, single_posterior_chain]
+  - operator_id: op.dynamic_feature_subset
+    version: 1.0.0
+    category: model_selection
+    inputs: [available_groups, subset_model_bank, training_importance]
+    outputs: [model_id, prediction]
+    dependencies: []
+    failure_policy: label_history_fallback
+    constraints: [no_missing_required_group, validation_ranked, no_test_labels]
+  - operator_id: op.risk_rejection
+    version: 1.0.0
+    category: verification
+    inputs: [missing_mask, training_importance, candidate_predictions, validation_threshold]
+    outputs: [risk_score, accept_reject]
+    dependencies: [op.dynamic_feature_subset]
+    failure_policy: reject_above_validation_threshold
+    constraints: [deterministic, no_test_labels, explicit_rejection_penalty]
+  - operator_id: op.validation_residual_interval
+    version: 1.0.0
+    category: uncertainty
+    inputs: [validation_residuals, confidence]
+    outputs: [residual_quantile, prediction_interval]
+    dependencies: []
+    failure_policy: global_fallback_if_state_insufficient
+    constraints: [validation_only, not_formal_conformal_under_drift]
+  - operator_id: op.feature_stability
+    version: 1.0.0
+    category: feature_intelligence
+    inputs: [training_blocks, feature_groups, model]
+    outputs: [importance_ranks, stability, redundancy]
+    dependencies: []
+    failure_policy: reject_insufficient_training_blocks
+    constraints: [training_only, chronological_blocks]
+  - operator_id: op.zscore_anomaly
+    version: 1.0.0
+    category: diagnosis
+    inputs: [numeric_feature_matrix, training_statistics]
+    outputs: [zscore, anomaly_flag]
+    dependencies: []
+    failure_policy: reject_missing_training_statistics
+    constraints: [train_only_reference, deterministic]
+  - operator_id: op.stuck_sensor_detection
+    version: 1.0.0
+    category: diagnosis
+    inputs: [sensor_history, training_variance]
+    outputs: [stuck_flag, variance_ratio]
+    dependencies: []
+    failure_policy: insufficient_history
+    constraints: [causal_window, deterministic]
+  - operator_id: op.residual_monitor
+    version: 1.0.0
+    category: diagnosis
+    inputs: [released_labels, historical_predictions, forecast_origin]
+    outputs: [residual_ewma, target_shift_flag]
+    dependencies: []
+    failure_policy: reject_unreleased_labels
+    constraints: [released_labels_only, causal, no_future_labels]
+  - operator_id: op.drift_detection
+    version: 1.0.0
+    category: diagnosis
+    inputs: [numeric_feature_matrix, training_reference, released_residuals]
+    outputs: [covariate_drift, concept_drift]
+    dependencies: [op.zscore_anomaly, op.residual_monitor]
+    failure_policy: insufficient_evidence_keep_current
+    constraints: [causal, validation_calibrated]
+  - operator_id: op.expanding_ensemble_uncertainty
+    version: 1.0.0
+    category: uncertainty
+    inputs: [chronological_training_windows, model]
+    outputs: [ensemble_mean, ensemble_std]
+    dependencies: []
+    failure_policy: reject_insufficient_windows
+    constraints: [training_only, validation_calibrated]
+  - operator_id: op.shadow_evaluation
+    version: 1.0.0
+    category: lifecycle
+    inputs: [candidate_model, current_model, released_shadow_features, released_shadow_labels]
+    outputs: [shadow_rmse, shadow_risk, interval_coverage]
+    dependencies: [op.output_validation]
+    failure_policy: keep_current_if_insufficient_shadow
+    constraints: [chronological_holdout, released_labels_only]
+  - operator_id: op.candidate_admission
+    version: 1.0.0
+    category: verification
+    inputs: [shadow_metrics, candidate_predictions, input_quality, admission_policy]
+    outputs: [accept_reject, reasons]
+    dependencies: [op.shadow_evaluation, op.output_validation]
+    failure_policy: reject_and_keep_current
+    constraints: [independent_gate, deterministic, no_llm_approval, physical_range]
+  - operator_id: op.version_management
+    version: 1.0.0
+    category: lifecycle
+    inputs: [model, version, evidence, stable_version]
+    outputs: [model_card, version_history, fingerprint]
+    dependencies: []
+    failure_policy: retain_stable_version
+    constraints: [immutable_stable_base, auditable]
+  - operator_id: op.rollback_monitor
+    version: 1.0.0
+    category: lifecycle
+    inputs: [active_predictions, stable_predictions, released_labels, rollback_policy]
+    outputs: [degradation, rollback_decision]
+    dependencies: [op.residual_monitor, op.version_management]
+    failure_policy: keep_current_if_insufficient_monitoring_evidence
+    constraints: [released_labels_only, persistent_degradation, stable_fallback]
+  - operator_id: op.sandbox_execution
+    version: 1.0.0
+    category: execution
+    inputs: [callable, arguments, timeout_seconds, memory_limit_mb]
+    outputs: [result, error, elapsed_seconds, peak_memory_mb]
+    dependencies: []
+    failure_policy: isolate_failure_and_keep_current
+    constraints: [process_isolation, timeout, address_space_limit, not_security_boundary]
+  - operator_id: op.online_residual_adaptation
+    version: 1.0.0
+    category: lifecycle
+    inputs: [base_model, released_labels, features, learning_rate]
+    outputs: [online_prediction, update_count]
+    dependencies: [op.median_imputation, op.standard_scaling]
+    failure_policy: fallback_to_base_on_invalid_output
+    constraints: [released_labels_only, sequential_updates, train_only_preprocessing]
+  - operator_id: op.lifecycle_planning
+    version: 1.0.0
+    category: planning
+    inputs: [drift_evidence, shadow_metrics, admission_policy, version_state]
+    outputs: [propose, deploy, reject, rollback, keep]
+    dependencies: [op.drift_detection, op.shadow_evaluation, op.candidate_admission, op.rollback_monitor, op.version_management]
+    failure_policy: keep_current_on_insufficient_evidence
+    constraints: [deterministic, independent_verification, auditable]

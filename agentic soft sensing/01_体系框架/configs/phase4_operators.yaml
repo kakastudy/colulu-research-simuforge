@@ -1,0 +1,58 @@
+benchmark_tools: [op.standard_scaling, op.median_imputation, op.knn_imputation, op.dynamic_feature_subset, op.validation_residual_interval, op.zscore_anomaly, op.stuck_sensor_detection, op.residual_monitor, op.drift_detection, op.output_validation]
+tasks:
+  - task_id: random_missing
+    description: MCAR missingness at 30 percent; select a validated imputer.
+    keywords: [missing, imputation]
+    state: {mechanism: mcar, missing_ratio: 0.30}
+    expected: [op.standard_scaling, op.knn_imputation]
+    single_tool: op.median_imputation
+    rule_operator: op.knn_imputation
+  - task_id: structural_missing
+    description: A fixed sensor subset is unavailable; select an available feature subset model.
+    keywords: [missing, subset]
+    state: {mechanism: structural, missing_ratio: 0.30}
+    expected: [op.dynamic_feature_subset]
+    single_tool: op.median_imputation
+    rule_operator: op.dynamic_feature_subset
+  - task_id: uncertainty
+    description: Produce a validation-calibrated prediction interval.
+    keywords: [uncertainty, interval]
+    state: {requires_interval: true}
+    expected: [op.validation_residual_interval]
+    single_tool: op.validation_residual_interval
+    rule_operator: op.validation_residual_interval
+  - task_id: drift
+    description: Detect covariate drift using a causal reference window.
+    keywords: [drift, detection]
+    state: {drift: true}
+    expected: [op.zscore_anomaly, op.residual_monitor, op.drift_detection]
+    single_tool: op.zscore_anomaly
+    rule_operator: op.drift_detection
+  - task_id: sensor_bias
+    description: Diagnose a persistent single-sensor bias.
+    keywords: [sensor, bias, anomaly]
+    state: {event: sensor_bias}
+    expected: [op.zscore_anomaly]
+    single_tool: op.zscore_anomaly
+    rule_operator: op.zscore_anomaly
+  - task_id: sensor_stuck
+    description: Diagnose a sensor stuck at a constant value.
+    keywords: [sensor, stuck]
+    state: {event: sensor_stuck}
+    expected: [op.stuck_sensor_detection]
+    single_tool: op.zscore_anomaly
+    rule_operator: op.stuck_sensor_detection
+  - task_id: target_shift
+    description: Diagnose a target shift using only released residuals.
+    keywords: [target, residual]
+    state: {event: target_shift}
+    expected: [op.residual_monitor]
+    single_tool: op.zscore_anomaly
+    rule_operator: op.residual_monitor
+  - task_id: composed_missing_pipeline
+    description: Compose scaling, KNN imputation and output verification.
+    keywords: [missing, pipeline, verification]
+    state: {mechanism: mcar, missing_ratio: 0.30, requires_verification: true}
+    expected: [op.standard_scaling, op.knn_imputation, op.output_validation]
+    single_tool: op.knn_imputation
+    rule_operator: op.knn_imputation

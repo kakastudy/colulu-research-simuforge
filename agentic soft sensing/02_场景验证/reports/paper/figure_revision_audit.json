@@ -1,0 +1,40 @@
+{
+  "figure_2": {
+    "e1_exact_match_counts": {
+      "M1_name_category": 1,
+      "M2_input_names": 5,
+      "M3_semantic_unit_domain": 9,
+      "M4_capability_agent": 10,
+      "M5_capability_rules": 10
+    },
+    "m3_failed_tasks": [
+      "requires_uncertainty"
+    ],
+    "tasks": 10,
+    "methods": 5
+  },
+  "figure_3": {
+    "fold_2_paired_blocks_per_budget_lag": 16,
+    "bootstrap_resamples": 1000,
+    "fold_2_direct_tie_runs": 30,
+    "fold_2_direct_tie_rows": 37290,
+    "fold_2_total_rows": 37290,
+    "budget_0_T0": "unavailable"
+  },
+  "figure_4": {
+    "lag_0_exact_ties": 20,
+    "lag_0_knn_rmse_min": 0.1061565439819093,
+    "lag_0_knn_rmse_max": 0.1131651340707398,
+    "lag_120_better": 8,
+    "lag_120_ties": 10,
+    "lag_120_worse": 2,
+    "all_fold_better": 8,
+    "all_fold_ties": 30,
+    "all_fold_worse": 2,
+    "fold_2_exact_tie_conditions": 40,
+    "fold_2_exact_ties": 120,
+    "fold_2_exact_tie_rows": 149160,
+    "fold_2_total_rows": 149160,
+    "mice_worse_than_knn": 40
+  }
+}

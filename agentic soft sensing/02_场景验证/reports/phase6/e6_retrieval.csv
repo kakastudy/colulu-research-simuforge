@@ -1,0 +1,31 @@
+task_id,variant,expected,selected,plan,precision,recall,f1,exact_set_match,top1_accuracy,incompatible_rejection_rate,planning_seconds,tool_calls
+full_mendeley_si,A0_full,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""ridge"", ""persistence"", ""pls"", ""random_forest"", ""svr""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.0062450200002786005,5
+full_mendeley_si,A1_no_capability,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""ridge""]","[""name_or_category_match""]",1.0,0.2,0.33333333333333337,0.0,1.0,1.0,0.0011432039991632337,1
+full_mendeley_si,M5_capability_rules,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""ridge"", ""persistence"", ""pls"", ""random_forest"", ""svr""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005440736000309698,1
+history_only_si,A0_full,"[""persistence""]","[""persistence""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.004617861000951962,5
+history_only_si,A1_no_capability,"[""persistence""]","[""persistence""]","[""name_or_category_match""]",1.0,1.0,1.0,1.0,1.0,1.0,3.789199945458677e-05,1
+history_only_si,M5_capability_rules,"[""persistence""]","[""persistence""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.004595041000357014,1
+wrong_target,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005541133999940939,5
+wrong_target,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.0012281109993637074,1
+wrong_target,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.00576931700015848,1
+wrong_unit,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005599625999821001,5
+wrong_unit,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.0011241379997954937,1
+wrong_unit,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005756819000453106,1
+missing_hot_blast_temperature,A0_full,"[""persistence""]","[""persistence""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005688062999979593,5
+missing_hot_blast_temperature,A1_no_capability,"[""persistence""]","[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.2,1.0,0.33333333333333337,0.0,1.0,0.0,0.0010915329985436983,1
+missing_hot_blast_temperature,M5_capability_rules,"[""persistence""]","[""persistence""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005227280000326573,1
+unsupported_horizon,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.006155897999633453,5
+unsupported_horizon,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.001018255999952089,1
+unsupported_horizon,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005570164999880944,1
+requires_uncertainty,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.0054606889989372576,5
+requires_uncertainty,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.0009369889994559344,1
+requires_uncertainty,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005565724999541999,1
+unknown_feature_set,A0_full,"[""persistence""]","[""persistence""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.006647468000664958,5
+unknown_feature_set,A1_no_capability,"[""persistence""]","[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.2,1.0,0.33333333333333337,0.0,1.0,0.0,0.0012180049998278264,1
+unknown_feature_set,M5_capability_rules,"[""persistence""]","[""persistence""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005749390000346466,1
+missing_history,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.006147050999061321,5
+missing_history,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.0012696230005531106,1
+missing_history,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.0055036039993865415,1
+preferred_random_forest,A0_full,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""random_forest"", ""persistence"", ""pls"", ""ridge"", ""svr""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005529895999643486,5
+preferred_random_forest,A1_no_capability,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""random_forest""]","[""name_or_category_match""]",1.0,0.2,0.33333333333333337,0.0,1.0,1.0,0.0011952900003961986,1
+preferred_random_forest,M5_capability_rules,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""random_forest"", ""persistence"", ""pls"", ""ridge"", ""svr""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.005733550000513787,1

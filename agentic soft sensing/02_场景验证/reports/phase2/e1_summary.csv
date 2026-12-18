@@ -1,0 +1,6 @@
+method,tasks,precision,recall,f1,incompatible_rejection_rate,top1_accuracy,exact_set_match,mean_elapsed_seconds,mean_tool_calls
+M1_name_category,10,0.33999999999999997,0.33999999999999997,0.23333333333333334,0.3,0.5,0.1,0.0012080620000233465,1.0
+M2_input_names,10,0.52,0.6,0.5333333333333333,0.5,0.6,0.5,0.0011910081000678474,1.0
+M3_semantic_unit_domain,10,0.9,0.9,0.9,0.9,0.9,0.9,0.0012155274001997896,4.0
+M4_capability_agent,10,1.0,1.0,1.0,1.0,1.0,1.0,0.006168003599850635,5.0
+M5_capability_rules,10,1.0,1.0,1.0,1.0,1.0,1.0,0.006266280899944831,1.0

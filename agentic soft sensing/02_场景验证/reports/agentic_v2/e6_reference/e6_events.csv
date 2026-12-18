@@ -1,0 +1,109 @@
+release_lag_minutes,fold,scenario,seed,event_id,type,start,end,start_time,end_time,groups,preexisting_alarm,detected,delay_rows,specific_signal,specific_preexisting_alarm,specific_detected,specific_delay_rows
+0,0,stress,42,0,covariate_shift,123,243,2015-01-12 21:00:00,2015-01-22 00:45:00,"[""Fb"", ""Pt"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+0,0,stress,42,1,target_shift,309,429,2015-01-26 14:50:00,2015-02-03 18:00:00,[],False,True,21.0,persistent_residual,False,False,
+0,0,stress,42,2,concept_shift,492,612,2015-02-08 00:50:00,2015-02-16 12:30:00,"[""Fb""]",False,True,106.0,persistent_residual,False,False,
+0,0,stress,42,3,sensor_bias,679,799,2015-02-22 06:50:00,2015-03-02 13:15:00,"[""Pt""]",False,True,2.0,persistent_z,False,True,2.0
+0,0,stress,42,4,input_quality,875,995,2015-03-07 21:50:00,2015-03-16 08:40:00,"[""Fb"", ""Pt"", ""Pc"", ""Ph"", ""Tt4"", ""H2"", ""dP"", ""Tp5""]",False,True,2.0,persistent_missing,False,True,2.0
+0,0,stress,42,5,sustained_error,1059,1179,2015-03-20 16:55:00,2015-03-30 08:20:00,[],False,True,14.0,persistent_residual,False,False,
+0,0,stress,43,0,covariate_shift,126,246,2015-01-13 02:45:00,2015-01-22 06:15:00,"[""Fb"", ""Pt"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+0,0,stress,43,1,target_shift,311,431,2015-01-26 17:20:00,2015-02-03 22:10:00,[],False,True,19.0,persistent_residual,False,False,
+0,0,stress,43,2,concept_shift,495,615,2015-02-08 11:10:00,2015-02-16 18:15:00,"[""Fb""]",False,True,103.0,persistent_residual,False,False,
+0,0,stress,43,3,sensor_bias,683,803,2015-02-22 12:10:00,2015-03-02 19:45:00,"[""Pt""]",False,True,2.0,persistent_z,False,True,2.0
+0,0,stress,43,4,input_quality,874,994,2015-03-07 19:55:00,2015-03-16 07:25:00,"[""Fb"", ""Pt"", ""Pc"", ""Ph"", ""Tt4"", ""H2"", ""dP"", ""Tp5""]",False,True,2.0,persistent_missing,False,True,2.0
+0,0,stress,43,5,sustained_error,1057,1177,2015-03-20 13:20:00,2015-03-30 04:40:00,[],False,True,16.0,persistent_residual,False,False,
+0,0,stress,44,0,covariate_shift,124,244,2015-01-12 23:00:00,2015-01-22 02:15:00,"[""Fb"", ""Pt"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+0,0,stress,44,1,target_shift,314,434,2015-01-26 21:15:00,2015-02-04 02:55:00,[],False,True,16.0,persistent_residual,False,False,
+0,0,stress,44,2,concept_shift,501,621,2015-02-08 23:25:00,2015-02-17 04:25:00,"[""Fb""]",False,True,97.0,persistent_residual,False,False,
+0,0,stress,44,3,sensor_bias,683,803,2015-02-22 12:10:00,2015-03-02 19:45:00,"[""Pt""]",False,True,2.0,persistent_z,False,True,2.0
+0,0,stress,44,4,input_quality,871,991,2015-03-07 15:00:00,2015-03-16 03:00:00,"[""Fb"", ""Pt"", ""Pc"", ""Ph"", ""Tt4"", ""H2"", ""dP"", ""Tp5""]",True,False,,persistent_missing,False,True,2.0
+0,0,stress,44,5,sustained_error,1061,1181,2015-03-20 19:45:00,2015-03-30 10:50:00,[],False,True,12.0,persistent_residual,False,False,
+0,1,stress,42,0,covariate_shift,123,243,2015-07-15 09:10:00,2015-07-25 00:20:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+0,1,stress,42,1,target_shift,309,429,2015-07-29 16:10:00,2015-08-09 03:25:00,[],False,True,21.0,persistent_residual,False,False,
+0,1,stress,42,2,concept_shift,492,612,2015-08-14 11:00:00,2015-08-24 14:50:00,"[""Pt""]",False,True,81.0,persistent_residual,False,False,
+0,1,stress,42,3,sensor_bias,679,799,2015-08-29 14:35:00,2015-09-08 19:25:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+0,1,stress,42,4,input_quality,875,995,2015-09-15 02:50:00,2015-09-24 02:20:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPl"", ""dPu"", ""Tp7"", ""Tp5""]",False,True,2.0,persistent_missing,False,True,2.0
+0,1,stress,42,5,sustained_error,1059,1179,2015-09-28 12:10:00,2015-10-06 18:00:00,[],False,True,79.0,persistent_residual,False,False,
+0,1,stress,43,0,covariate_shift,126,246,2015-07-15 14:50:00,2015-07-25 05:15:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+0,1,stress,43,1,target_shift,311,431,2015-07-29 20:30:00,2015-08-09 08:35:00,[],False,True,19.0,persistent_residual,False,False,
+0,1,stress,43,2,concept_shift,495,615,2015-08-14 16:40:00,2015-08-24 21:15:00,"[""Pt""]",False,True,78.0,persistent_residual,False,False,
+0,1,stress,43,3,sensor_bias,683,803,2015-08-29 20:45:00,2015-09-09 03:00:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+0,1,stress,43,4,input_quality,874,994,2015-09-15 01:00:00,2015-09-24 00:10:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPl"", ""dPu"", ""Tp7"", ""Tp5""]",False,True,2.0,persistent_missing,False,True,2.0
+0,1,stress,43,5,sustained_error,1057,1177,2015-09-28 09:05:00,2015-10-06 14:30:00,[],False,True,81.0,persistent_residual,False,False,
+0,1,stress,44,0,covariate_shift,124,244,2015-07-15 10:45:00,2015-07-25 01:50:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+0,1,stress,44,1,target_shift,314,434,2015-07-30 01:50:00,2015-08-09 13:50:00,[],False,True,16.0,persistent_residual,False,False,
+0,1,stress,44,2,concept_shift,501,621,2015-08-15 05:50:00,2015-08-25 09:05:00,"[""Pt""]",False,True,72.0,persistent_residual,False,False,
+0,1,stress,44,3,sensor_bias,683,803,2015-08-29 20:45:00,2015-09-09 03:00:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+0,1,stress,44,4,input_quality,871,991,2015-09-14 20:20:00,2015-09-23 19:10:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPl"", ""dPu"", ""Tp7"", ""Tp5""]",False,True,2.0,persistent_missing,False,True,2.0
+0,1,stress,44,5,sustained_error,1061,1181,2015-09-28 15:45:00,2015-10-06 22:00:00,[],False,True,77.0,persistent_residual,False,False,
+0,2,stress,42,0,covariate_shift,123,243,2016-02-06 22:15:00,2016-02-17 03:05:00,"[""Ph"", ""Fb"", ""Pt""]",False,True,17.0,persistent_z,False,True,17.0
+0,2,stress,42,1,target_shift,308,428,2016-02-22 11:20:00,2016-03-03 13:45:00,[],False,True,38.0,persistent_residual,False,False,
+0,2,stress,42,2,concept_shift,492,612,2016-03-08 20:50:00,2016-03-19 22:15:00,"[""Ph""]",True,False,,persistent_residual,False,False,
+0,2,stress,42,3,sensor_bias,678,798,2016-03-25 09:40:00,2016-04-04 14:30:00,"[""Fb""]",False,True,2.0,persistent_z,False,True,2.0
+0,2,stress,42,4,input_quality,875,995,2016-04-11 08:05:00,2016-04-21 07:35:00,"[""Ph"", ""Fb"", ""Pt"", ""dPl"", ""Pc"", ""dPu"", ""dP"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+0,2,stress,42,5,sustained_error,1058,1178,2016-04-25 23:20:00,2016-05-06 00:50:00,[],False,True,38.0,persistent_residual,False,False,
+0,2,stress,43,0,covariate_shift,126,246,2016-02-07 03:25:00,2016-02-17 09:25:00,"[""Ph"", ""Fb"", ""Pt""]",False,True,14.0,persistent_z,False,True,14.0
+0,2,stress,43,1,target_shift,310,430,2016-02-22 16:00:00,2016-03-03 16:45:00,[],False,True,36.0,persistent_residual,False,False,
+0,2,stress,43,2,concept_shift,495,615,2016-03-09 02:55:00,2016-03-20 04:55:00,"[""Ph""]",True,False,,persistent_residual,False,False,
+0,2,stress,43,3,sensor_bias,682,802,2016-03-25 17:40:00,2016-04-04 21:00:00,"[""Fb""]",False,True,2.0,persistent_z,False,True,2.0
+0,2,stress,43,4,input_quality,874,994,2016-04-11 05:30:00,2016-04-21 06:15:00,"[""Ph"", ""Fb"", ""Pt"", ""dPl"", ""Pc"", ""dPu"", ""dP"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+0,2,stress,43,5,sustained_error,1056,1176,2016-04-25 21:00:00,2016-05-05 20:45:00,[],False,True,40.0,persistent_residual,False,False,
+0,2,stress,44,0,covariate_shift,124,244,2016-02-06 23:55:00,2016-02-17 05:15:00,"[""Ph"", ""Fb"", ""Pt""]",False,True,16.0,persistent_z,False,True,16.0
+0,2,stress,44,1,target_shift,313,433,2016-02-22 22:30:00,2016-03-03 21:30:00,[],False,True,33.0,persistent_residual,False,False,
+0,2,stress,44,2,concept_shift,501,621,2016-03-09 15:25:00,2016-03-20 15:50:00,"[""Ph""]",True,False,,persistent_residual,False,False,
+0,2,stress,44,3,sensor_bias,682,802,2016-03-25 17:40:00,2016-04-04 21:00:00,"[""Fb""]",False,True,2.0,persistent_z,False,True,2.0
+0,2,stress,44,4,input_quality,871,991,2016-04-10 22:25:00,2016-04-21 02:00:00,"[""Ph"", ""Fb"", ""Pt"", ""dPl"", ""Pc"", ""dPu"", ""dP"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+0,2,stress,44,5,sustained_error,1060,1180,2016-04-26 02:40:00,2016-05-06 04:50:00,[],False,True,36.0,persistent_residual,False,False,
+120,0,stress,42,0,covariate_shift,123,243,2015-01-12 21:00:00,2015-01-22 00:45:00,"[""Pt"", ""Ph"", ""Fb""]",False,True,2.0,persistent_z,False,True,2.0
+120,0,stress,42,1,target_shift,309,429,2015-01-26 14:50:00,2015-02-03 18:00:00,[],False,True,21.0,persistent_residual,False,False,
+120,0,stress,42,2,concept_shift,492,612,2015-02-08 00:50:00,2015-02-16 12:30:00,"[""Pt""]",False,True,7.0,persistent_residual,False,True,7.0
+120,0,stress,42,3,sensor_bias,679,799,2015-02-22 06:50:00,2015-03-02 13:15:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,0,stress,42,4,input_quality,875,995,2015-03-07 21:50:00,2015-03-16 08:40:00,"[""Pt"", ""Ph"", ""Fb"", ""Pc"", ""dP"", ""Tt4"", ""H2"", ""Tp5""]",False,True,2.0,persistent_missing,False,True,2.0
+120,0,stress,42,5,sustained_error,1059,1179,2015-03-20 16:55:00,2015-03-30 08:20:00,[],False,True,14.0,persistent_residual,False,True,110.0
+120,0,stress,43,0,covariate_shift,126,246,2015-01-13 02:45:00,2015-01-22 06:15:00,"[""Pt"", ""Ph"", ""Fb""]",False,True,2.0,persistent_z,False,True,2.0
+120,0,stress,43,1,target_shift,311,431,2015-01-26 17:20:00,2015-02-03 22:10:00,[],False,True,19.0,persistent_residual,False,False,
+120,0,stress,43,2,concept_shift,495,615,2015-02-08 11:10:00,2015-02-16 18:15:00,"[""Pt""]",False,True,76.0,persistent_residual,False,True,76.0
+120,0,stress,43,3,sensor_bias,683,803,2015-02-22 12:10:00,2015-03-02 19:45:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,0,stress,43,4,input_quality,874,994,2015-03-07 19:55:00,2015-03-16 07:25:00,"[""Pt"", ""Ph"", ""Fb"", ""Pc"", ""dP"", ""Tt4"", ""H2"", ""Tp5""]",False,True,2.0,persistent_missing,False,True,2.0
+120,0,stress,43,5,sustained_error,1057,1177,2015-03-20 13:20:00,2015-03-30 04:40:00,[],False,True,16.0,persistent_residual,False,True,112.0
+120,0,stress,44,0,covariate_shift,124,244,2015-01-12 23:00:00,2015-01-22 02:15:00,"[""Pt"", ""Ph"", ""Fb""]",False,True,2.0,persistent_z,False,True,2.0
+120,0,stress,44,1,target_shift,314,434,2015-01-26 21:15:00,2015-02-04 02:55:00,[],False,True,16.0,persistent_residual,False,False,
+120,0,stress,44,2,concept_shift,501,621,2015-02-08 23:25:00,2015-02-17 04:25:00,"[""Pt""]",False,True,6.0,persistent_residual,False,True,6.0
+120,0,stress,44,3,sensor_bias,683,803,2015-02-22 12:10:00,2015-03-02 19:45:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,0,stress,44,4,input_quality,871,991,2015-03-07 15:00:00,2015-03-16 03:00:00,"[""Pt"", ""Ph"", ""Fb"", ""Pc"", ""dP"", ""Tt4"", ""H2"", ""Tp5""]",True,False,,persistent_missing,False,True,2.0
+120,0,stress,44,5,sustained_error,1061,1181,2015-03-20 19:45:00,2015-03-30 10:50:00,[],False,True,12.0,persistent_residual,False,True,108.0
+120,1,stress,42,0,covariate_shift,123,243,2015-07-15 09:10:00,2015-07-25 00:20:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+120,1,stress,42,1,target_shift,309,429,2015-07-29 16:10:00,2015-08-09 03:25:00,[],False,True,22.0,persistent_residual,False,False,
+120,1,stress,42,2,concept_shift,492,612,2015-08-14 11:00:00,2015-08-24 14:50:00,"[""Pt""]",False,True,12.0,persistent_residual,False,True,12.0
+120,1,stress,42,3,sensor_bias,679,799,2015-08-29 14:35:00,2015-09-08 19:25:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,1,stress,42,4,input_quality,875,995,2015-09-15 02:50:00,2015-09-24 02:20:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""Tp5"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+120,1,stress,42,5,sustained_error,1059,1179,2015-09-28 12:10:00,2015-10-06 18:00:00,[],False,True,79.0,persistent_residual,False,False,
+120,1,stress,43,0,covariate_shift,126,246,2015-07-15 14:50:00,2015-07-25 05:15:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+120,1,stress,43,1,target_shift,311,431,2015-07-29 20:30:00,2015-08-09 08:35:00,[],False,True,20.0,persistent_residual,False,False,
+120,1,stress,43,2,concept_shift,495,615,2015-08-14 16:40:00,2015-08-24 21:15:00,"[""Pt""]",False,True,9.0,persistent_residual,False,True,9.0
+120,1,stress,43,3,sensor_bias,683,803,2015-08-29 20:45:00,2015-09-09 03:00:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,1,stress,43,4,input_quality,874,994,2015-09-15 01:00:00,2015-09-24 00:10:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""Tp5"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+120,1,stress,43,5,sustained_error,1057,1177,2015-09-28 09:05:00,2015-10-06 14:30:00,[],False,True,81.0,persistent_residual,False,False,
+120,1,stress,44,0,covariate_shift,124,244,2015-07-15 10:45:00,2015-07-25 01:50:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,2.0,persistent_z,False,True,2.0
+120,1,stress,44,1,target_shift,314,434,2015-07-30 01:50:00,2015-08-09 13:50:00,[],False,True,17.0,persistent_residual,False,False,
+120,1,stress,44,2,concept_shift,501,621,2015-08-15 05:50:00,2015-08-25 09:05:00,"[""Pt""]",False,True,5.0,persistent_residual,False,True,5.0
+120,1,stress,44,3,sensor_bias,683,803,2015-08-29 20:45:00,2015-09-09 03:00:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,1,stress,44,4,input_quality,871,991,2015-09-14 20:20:00,2015-09-23 19:10:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""Tp5"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+120,1,stress,44,5,sustained_error,1061,1181,2015-09-28 15:45:00,2015-10-06 22:00:00,[],False,True,77.0,persistent_residual,False,False,
+120,2,stress,42,0,covariate_shift,123,243,2016-02-06 22:15:00,2016-02-17 03:05:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,17.0,persistent_z,False,True,17.0
+120,2,stress,42,1,target_shift,308,428,2016-02-22 11:20:00,2016-03-03 13:45:00,[],False,True,38.0,persistent_residual,False,False,
+120,2,stress,42,2,concept_shift,492,612,2016-03-08 20:50:00,2016-03-19 22:15:00,"[""Pt""]",True,False,,persistent_residual,False,False,
+120,2,stress,42,3,sensor_bias,678,798,2016-03-25 09:40:00,2016-04-04 14:30:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,2,stress,42,4,input_quality,875,995,2016-04-11 08:05:00,2016-04-21 07:35:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""dP"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+120,2,stress,42,5,sustained_error,1058,1178,2016-04-25 23:20:00,2016-05-06 00:50:00,[],False,True,38.0,persistent_residual,False,False,
+120,2,stress,43,0,covariate_shift,126,246,2016-02-07 03:25:00,2016-02-17 09:25:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,14.0,persistent_z,False,True,14.0
+120,2,stress,43,1,target_shift,310,430,2016-02-22 16:00:00,2016-03-03 16:45:00,[],False,True,36.0,persistent_residual,False,False,
+120,2,stress,43,2,concept_shift,495,615,2016-03-09 02:55:00,2016-03-20 04:55:00,"[""Pt""]",True,False,,persistent_residual,False,False,
+120,2,stress,43,3,sensor_bias,682,802,2016-03-25 17:40:00,2016-04-04 21:00:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,2,stress,43,4,input_quality,874,994,2016-04-11 05:30:00,2016-04-21 06:15:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""dP"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+120,2,stress,43,5,sustained_error,1056,1176,2016-04-25 21:00:00,2016-05-05 20:45:00,[],False,True,40.0,persistent_residual,False,False,
+120,2,stress,44,0,covariate_shift,124,244,2016-02-06 23:55:00,2016-02-17 05:15:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,16.0,persistent_z,False,True,16.0
+120,2,stress,44,1,target_shift,313,433,2016-02-22 22:30:00,2016-03-03 21:30:00,[],False,True,33.0,persistent_residual,False,False,
+120,2,stress,44,2,concept_shift,501,621,2016-03-09 15:25:00,2016-03-20 15:50:00,"[""Pt""]",True,False,,persistent_residual,False,False,
+120,2,stress,44,3,sensor_bias,682,802,2016-03-25 17:40:00,2016-04-04 21:00:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,2,stress,44,4,input_quality,871,991,2016-04-10 22:25:00,2016-04-21 02:00:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""dP"", ""Tp7""]",False,True,2.0,persistent_missing,False,True,2.0
+120,2,stress,44,5,sustained_error,1060,1180,2016-04-26 02:40:00,2016-05-06 04:50:00,[],False,True,36.0,persistent_residual,False,False,

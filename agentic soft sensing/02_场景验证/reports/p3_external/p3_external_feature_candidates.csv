@@ -1,0 +1,11 @@
+source_feature,target_feature,status,reason
+Tc,Cold blast temperature,candidate,仅名称层面相似；ZJU 单位与跨资产测点位置未验证。
+Th,Hot blast temperature,candidate,仅名称层面相似；ZJU 单位与跨资产测点位置未验证。
+Pc,Cold blast pressure,candidate,仅名称层面相似；ZJU 单位、表压/绝压口径与测点位置未验证。
+Ph,Hot blast pressure,candidate,仅名称层面相似；ZJU 单位、表压/绝压口径与测点位置未验证。
+Pt,Top gas pressure,candidate,仅名称层面相似；ZJU 单位、表压/绝压口径与测点位置未验证。
+dP,Total pressure drop,candidate,仅名称层面相似；压差参考端点、ZJU 单位与测点位置未验证。
+Fo,Enriching oxygen flow,candidate,仅名称层面相似；ZJU 单位、流量参考条件与测点位置未验证。
+Fb,Cold blast flow,ambiguous,Mendeley 仅称为鼓风流量，未说明它是否与冷风流量为同一测点。
+Tt1-Tt4,Top temperature,ambiguous,Mendeley 有四个炉顶气体温度传感器，ZJU 只有一个字段；聚合方式和安装位置未确定。
+,Fomer SI,excluded,不等于上一行 SI；构造与因果可用性未知，不映射为 last_si。

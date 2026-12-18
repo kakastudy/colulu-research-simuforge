@@ -1,0 +1,13 @@
+cohort,scenario,label_delay_rows,n,shadow_wrong_rows_mean,legacy_wrong_rows_mean,shadow_wrong_fraction_mean,legacy_wrong_fraction_mean,promoted,rolled_back,rejected
+reference,wrong,0,3,0.0,20.0,0.0,0.03333333333333333,0,0,3
+reference,wrong,3,3,0.0,22.0,0.0,0.03666666666666667,0,0,3
+reference,wrong,6,3,0.0,25.0,0.0,0.041666666666666664,0,0,3
+reference,good_then_bad,0,3,8.0,8.0,0.013333333333333334,0.013333333333333334,3,3,0
+reference,good_then_bad,3,3,10.0,10.0,0.016666666666666666,0.016666666666666666,3,3,0
+reference,good_then_bad,6,3,13.0,13.0,0.021666666666666667,0.021666666666666667,3,3,0
+confirmation,wrong,0,5,0.0,20.0,0.0,0.03333333333333333,0,0,5
+confirmation,wrong,3,5,0.0,22.0,0.0,0.03666666666666667,0,0,5
+confirmation,wrong,6,5,0.0,25.0,0.0,0.041666666666666664,0,0,5
+confirmation,good_then_bad,0,5,7.6,7.6,0.012666666666666668,0.012666666666666668,5,5,0
+confirmation,good_then_bad,3,5,9.6,9.6,0.015999999999999997,0.015999999999999997,5,5,0
+confirmation,good_then_bad,6,5,12.6,12.6,0.021,0.021,5,5,0

@@ -1,0 +1,616 @@
+[
+  {
+    "capability_id": "mendeley_nested_lag_0_fold1",
+    "evidence": {
+      "cross_device_validated": false,
+      "holdout": {
+        "bias": -0.03184498977988323,
+        "mae": 0.11830328590129205,
+        "n": 1742,
+        "r2": 0.31934094268892865,
+        "rmse": 0.26574353931855604
+      },
+      "outer_test_accessed": false,
+      "validation": {
+        "bias": 0.014644381492070254,
+        "mae": 0.052202632372030496,
+        "n": 1741,
+        "r2": 0.4113043911017117,
+        "rmse": 0.0698519746558326
+      }
+    },
+    "feature": {
+      "count": 95,
+      "names": [
+        "latest__Fb",
+        "latest__Ph",
+        "latest__Pc",
+        "latest__Tc",
+        "latest__Fo",
+        "latest__dP",
+        "latest__dPu",
+        "latest__dPl",
+        "latest__Pt",
+        "latest__Th",
+        "latest__CO2",
+        "latest__H2",
+        "latest__Tt1",
+        "latest__Tt2",
+        "latest__Tt3",
+        "latest__Tt4",
+        "latest__Tp1",
+        "latest__Tp2",
+        "latest__Tp3",
+        "latest__Tp4",
+        "latest__Tp5",
+        "latest__Tp6",
+        "latest__Tp7",
+        "latest__Tp8",
+        "latest__Tp9",
+        "latest__Tp10",
+        "latest__R",
+        "mean6h__Fb",
+        "mean6h__Ph",
+        "mean6h__Pc",
+        "mean6h__Tc",
+        "mean6h__Fo",
+        "mean6h__dP",
+        "mean6h__dPu",
+        "mean6h__dPl",
+        "mean6h__Pt",
+        "mean6h__Th",
+        "mean6h__CO2",
+        "mean6h__H2",
+        "mean6h__Tt1",
+        "mean6h__Tt2",
+        "mean6h__Tt3",
+        "mean6h__Tt4",
+        "mean6h__Tp1",
+        "mean6h__Tp2",
+        "mean6h__Tp3",
+        "mean6h__Tp4",
+        "mean6h__Tp5",
+        "mean6h__Tp6",
+        "mean6h__Tp7",
+        "mean6h__Tp8",
+        "mean6h__Tp9",
+        "mean6h__Tp10",
+        "mean6h__R",
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes",
+        "si_lag2",
+        "si_lag3",
+        "si_mean_6",
+        "si_std_3",
+        "si_std_6",
+        "si_trend_3",
+        "lag1h__Fb",
+        "lag1h__Tt1",
+        "lag1h__Tt4",
+        "lag1h__Tt2",
+        "lag3h__Tt1",
+        "lag3h__Tt4",
+        "lag1h__Tt3",
+        "lag3h__Tt2",
+        "lag3h__Tt3",
+        "lag6h__Tt1",
+        "lag1h__H2",
+        "lag6h__Tt4",
+        "mean3h__Fb",
+        "mean3h__Tt1",
+        "mean3h__Tt4",
+        "mean3h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean3h__Tt3",
+        "mean12h__Tt2",
+        "mean12h__Tt3",
+        "mean3h__H2",
+        "mean12h__Fb",
+        "std12h__Tt2",
+        "pressure_balance_residual",
+        "gas_h2_co2_ratio",
+        "oxygen_to_blast_ratio",
+        "top_temperature_spread",
+        "peripheral_temperature_spread",
+        "peripheral_temperature_mean"
+      ],
+      "registry_version": "2.0.0"
+    },
+    "model": {
+      "artifact": {
+        "path": "artifacts/lag_0/fold1/agent_selected.joblib",
+        "sha256": "05455f5e6a9f37f30711d093f14ec1535c0685c01df366e8ad9acd24fb3a3afd"
+      },
+      "candidate_id": "model_agent_union_hist_gradient",
+      "seed": 42
+    },
+    "observation": {
+      "asset_id": "evraz_zsmk_blast_furnace",
+      "release_lag_minutes": 0,
+      "scope": "same-device nested development holdout",
+      "split": {
+        "holdout": {
+          "end": "2014-10-20 11:20:00",
+          "rows": 1742,
+          "start": "2014-05-25 22:05:00"
+        },
+        "train": {
+          "end": "2014-01-27 12:20:00",
+          "rows": 5804,
+          "start": "2013-01-01 07:50:00"
+        },
+        "validation": {
+          "end": "2014-05-25 20:25:00",
+          "rows": 1741,
+          "start": "2014-01-27 13:45:00"
+        }
+      }
+    },
+    "operator": {
+      "causal": true,
+      "version": "2.0.0"
+    },
+    "process_knowledge": {
+      "industrial_causality_validated": false
+    },
+    "strategy": {
+      "deployment_allowed": false,
+      "fallback": "fixed_rf",
+      "gate": {
+        "decision": "shadow_only",
+        "deployment_allowed": false,
+        "reasons": [
+          "validation_margin_met",
+          "production_deployment_not_authorized"
+        ]
+      }
+    },
+    "version": "2.0.0-matrix"
+  },
+  {
+    "capability_id": "mendeley_nested_lag_0_fold2",
+    "evidence": {
+      "cross_device_validated": false,
+      "holdout": {
+        "bias": 6.459948320413433e-05,
+        "mae": 0.07837639965546943,
+        "n": 2322,
+        "r2": -0.1333658571692562,
+        "rmse": 0.1111863440390734
+      },
+      "outer_test_accessed": false,
+      "validation": {
+        "bias": -8.036739380022969e-05,
+        "mae": 0.0899081515499426,
+        "n": 1742,
+        "r2": 0.7904287897385807,
+        "rmse": 0.14745642879390553
+      }
+    },
+    "feature": {
+      "count": 59,
+      "names": [
+        "latest__Fb",
+        "latest__Ph",
+        "latest__Pc",
+        "latest__Tc",
+        "latest__Fo",
+        "latest__dP",
+        "latest__dPu",
+        "latest__dPl",
+        "latest__Pt",
+        "latest__Th",
+        "latest__CO2",
+        "latest__H2",
+        "latest__Tt1",
+        "latest__Tt2",
+        "latest__Tt3",
+        "latest__Tt4",
+        "latest__Tp1",
+        "latest__Tp2",
+        "latest__Tp3",
+        "latest__Tp4",
+        "latest__Tp5",
+        "latest__Tp6",
+        "latest__Tp7",
+        "latest__Tp8",
+        "latest__Tp9",
+        "latest__Tp10",
+        "latest__R",
+        "mean6h__Fb",
+        "mean6h__Ph",
+        "mean6h__Pc",
+        "mean6h__Tc",
+        "mean6h__Fo",
+        "mean6h__dP",
+        "mean6h__dPu",
+        "mean6h__dPl",
+        "mean6h__Pt",
+        "mean6h__Th",
+        "mean6h__CO2",
+        "mean6h__H2",
+        "mean6h__Tt1",
+        "mean6h__Tt2",
+        "mean6h__Tt3",
+        "mean6h__Tt4",
+        "mean6h__Tp1",
+        "mean6h__Tp2",
+        "mean6h__Tp3",
+        "mean6h__Tp4",
+        "mean6h__Tp5",
+        "mean6h__Tp6",
+        "mean6h__Tp7",
+        "mean6h__Tp8",
+        "mean6h__Tp9",
+        "mean6h__Tp10",
+        "mean6h__R",
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes"
+      ],
+      "registry_version": "2.0.0"
+    },
+    "model": {
+      "artifact": {
+        "path": "artifacts/lag_0/fold2/agent_selected.joblib",
+        "sha256": "8acba289e2e4c3efe3be045d666365573205d1a0d5d49febf4644a331e178bb8"
+      },
+      "candidate_id": "fixed_persistence",
+      "seed": 42
+    },
+    "observation": {
+      "asset_id": "evraz_zsmk_blast_furnace",
+      "release_lag_minutes": 0,
+      "scope": "same-device nested development holdout",
+      "split": {
+        "holdout": {
+          "end": "2015-04-03 22:20:00",
+          "rows": 2322,
+          "start": "2014-10-20 13:05:00"
+        },
+        "train": {
+          "end": "2014-05-25 20:25:00",
+          "rows": 7545,
+          "start": "2013-01-01 07:50:00"
+        },
+        "validation": {
+          "end": "2014-10-20 11:20:00",
+          "rows": 1742,
+          "start": "2014-05-25 22:05:00"
+        }
+      }
+    },
+    "operator": {
+      "causal": true,
+      "version": "2.0.0"
+    },
+    "process_knowledge": {
+      "industrial_causality_validated": false
+    },
+    "strategy": {
+      "deployment_allowed": false,
+      "fallback": "fixed_persistence",
+      "gate": {
+        "decision": "keep_baseline",
+        "deployment_allowed": false,
+        "reasons": [
+          "validation_margin_not_met"
+        ]
+      }
+    },
+    "version": "2.0.0-matrix"
+  },
+  {
+    "capability_id": "mendeley_nested_lag_120_fold1",
+    "evidence": {
+      "cross_device_validated": false,
+      "holdout": {
+        "bias": -0.04351176046347042,
+        "mae": 0.13225211317198407,
+        "n": 1742,
+        "r2": 0.27744283167692174,
+        "rmse": 0.2738003556297824
+      },
+      "outer_test_accessed": false,
+      "validation": {
+        "bias": 0.019603540007071273,
+        "mae": 0.059930888180359944,
+        "n": 1741,
+        "r2": 0.24075317004565167,
+        "rmse": 0.0793276854831214
+      }
+    },
+    "feature": {
+      "count": 95,
+      "names": [
+        "latest__Fb",
+        "latest__Ph",
+        "latest__Pc",
+        "latest__Tc",
+        "latest__Fo",
+        "latest__dP",
+        "latest__dPu",
+        "latest__dPl",
+        "latest__Pt",
+        "latest__Th",
+        "latest__CO2",
+        "latest__H2",
+        "latest__Tt1",
+        "latest__Tt2",
+        "latest__Tt3",
+        "latest__Tt4",
+        "latest__Tp1",
+        "latest__Tp2",
+        "latest__Tp3",
+        "latest__Tp4",
+        "latest__Tp5",
+        "latest__Tp6",
+        "latest__Tp7",
+        "latest__Tp8",
+        "latest__Tp9",
+        "latest__Tp10",
+        "latest__R",
+        "mean6h__Fb",
+        "mean6h__Ph",
+        "mean6h__Pc",
+        "mean6h__Tc",
+        "mean6h__Fo",
+        "mean6h__dP",
+        "mean6h__dPu",
+        "mean6h__dPl",
+        "mean6h__Pt",
+        "mean6h__Th",
+        "mean6h__CO2",
+        "mean6h__H2",
+        "mean6h__Tt1",
+        "mean6h__Tt2",
+        "mean6h__Tt3",
+        "mean6h__Tt4",
+        "mean6h__Tp1",
+        "mean6h__Tp2",
+        "mean6h__Tp3",
+        "mean6h__Tp4",
+        "mean6h__Tp5",
+        "mean6h__Tp6",
+        "mean6h__Tp7",
+        "mean6h__Tp8",
+        "mean6h__Tp9",
+        "mean6h__Tp10",
+        "mean6h__R",
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes",
+        "si_lag2",
+        "si_lag3",
+        "si_mean_6",
+        "si_std_3",
+        "si_std_6",
+        "si_trend_3",
+        "lag1h__Fb",
+        "lag1h__Tt1",
+        "lag1h__Tt4",
+        "lag1h__Tt2",
+        "lag3h__Tt1",
+        "lag3h__Tt4",
+        "lag1h__Tt3",
+        "lag3h__Tt2",
+        "lag3h__Tt3",
+        "lag6h__Tt1",
+        "lag1h__H2",
+        "lag6h__Tt4",
+        "mean3h__Fb",
+        "mean3h__Tt1",
+        "mean3h__Tt4",
+        "mean3h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean3h__Tt3",
+        "mean12h__Tt2",
+        "mean12h__Tt3",
+        "mean3h__H2",
+        "mean12h__Fb",
+        "std12h__Tt2",
+        "pressure_balance_residual",
+        "gas_h2_co2_ratio",
+        "oxygen_to_blast_ratio",
+        "top_temperature_spread",
+        "peripheral_temperature_spread",
+        "peripheral_temperature_mean"
+      ],
+      "registry_version": "2.0.0"
+    },
+    "model": {
+      "artifact": {
+        "path": "artifacts/lag_120/fold1/agent_selected.joblib",
+        "sha256": "48d099ed41ecf90c3b3ef4b0fe9cf2107b7000f8b29054a624dcae0e8df93645"
+      },
+      "candidate_id": "model_agent_union_hist_gradient",
+      "seed": 42
+    },
+    "observation": {
+      "asset_id": "evraz_zsmk_blast_furnace",
+      "release_lag_minutes": 120,
+      "scope": "same-device nested development holdout",
+      "split": {
+        "holdout": {
+          "end": "2014-10-20 11:20:00",
+          "rows": 1742,
+          "start": "2014-05-25 22:05:00"
+        },
+        "train": {
+          "end": "2014-01-27 12:20:00",
+          "rows": 5804,
+          "start": "2013-01-01 07:50:00"
+        },
+        "validation": {
+          "end": "2014-05-25 20:25:00",
+          "rows": 1741,
+          "start": "2014-01-27 13:45:00"
+        }
+      }
+    },
+    "operator": {
+      "causal": true,
+      "version": "2.0.0"
+    },
+    "process_knowledge": {
+      "industrial_causality_validated": false
+    },
+    "strategy": {
+      "deployment_allowed": false,
+      "fallback": "fixed_rf",
+      "gate": {
+        "decision": "shadow_only",
+        "deployment_allowed": false,
+        "reasons": [
+          "validation_margin_met",
+          "production_deployment_not_authorized"
+        ]
+      }
+    },
+    "version": "2.0.0-matrix"
+  },
+  {
+    "capability_id": "mendeley_nested_lag_120_fold2",
+    "evidence": {
+      "cross_device_validated": false,
+      "holdout": {
+        "bias": 0.0005512489233419464,
+        "mae": 0.09710594315245477,
+        "n": 2322,
+        "r2": -0.6179152460358395,
+        "rmse": 0.13284471191931876
+      },
+      "outer_test_accessed": false,
+      "validation": {
+        "bias": 0.0024397244546498294,
+        "mae": 0.11842135476463836,
+        "n": 1742,
+        "r2": 0.6740085160507596,
+        "rmse": 0.1839081723139503
+      }
+    },
+    "feature": {
+      "count": 59,
+      "names": [
+        "latest__Fb",
+        "latest__Ph",
+        "latest__Pc",
+        "latest__Tc",
+        "latest__Fo",
+        "latest__dP",
+        "latest__dPu",
+        "latest__dPl",
+        "latest__Pt",
+        "latest__Th",
+        "latest__CO2",
+        "latest__H2",
+        "latest__Tt1",
+        "latest__Tt2",
+        "latest__Tt3",
+        "latest__Tt4",
+        "latest__Tp1",
+        "latest__Tp2",
+        "latest__Tp3",
+        "latest__Tp4",
+        "latest__Tp5",
+        "latest__Tp6",
+        "latest__Tp7",
+        "latest__Tp8",
+        "latest__Tp9",
+        "latest__Tp10",
+        "latest__R",
+        "mean6h__Fb",
+        "mean6h__Ph",
+        "mean6h__Pc",
+        "mean6h__Tc",
+        "mean6h__Fo",
+        "mean6h__dP",
+        "mean6h__dPu",
+        "mean6h__dPl",
+        "mean6h__Pt",
+        "mean6h__Th",
+        "mean6h__CO2",
+        "mean6h__H2",
+        "mean6h__Tt1",
+        "mean6h__Tt2",
+        "mean6h__Tt3",
+        "mean6h__Tt4",
+        "mean6h__Tp1",
+        "mean6h__Tp2",
+        "mean6h__Tp3",
+        "mean6h__Tp4",
+        "mean6h__Tp5",
+        "mean6h__Tp6",
+        "mean6h__Tp7",
+        "mean6h__Tp8",
+        "mean6h__Tp9",
+        "mean6h__Tp10",
+        "mean6h__R",
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes"
+      ],
+      "registry_version": "2.0.0"
+    },
+    "model": {
+      "artifact": {
+        "path": "artifacts/lag_120/fold2/agent_selected.joblib",
+        "sha256": "8acba289e2e4c3efe3be045d666365573205d1a0d5d49febf4644a331e178bb8"
+      },
+      "candidate_id": "fixed_persistence",
+      "seed": 42
+    },
+    "observation": {
+      "asset_id": "evraz_zsmk_blast_furnace",
+      "release_lag_minutes": 120,
+      "scope": "same-device nested development holdout",
+      "split": {
+        "holdout": {
+          "end": "2015-04-03 22:20:00",
+          "rows": 2322,
+          "start": "2014-10-20 13:05:00"
+        },
+        "train": {
+          "end": "2014-05-25 20:25:00",
+          "rows": 7545,
+          "start": "2013-01-01 07:50:00"
+        },
+        "validation": {
+          "end": "2014-10-20 11:20:00",
+          "rows": 1742,
+          "start": "2014-05-25 22:05:00"
+        }
+      }
+    },
+    "operator": {
+      "causal": true,
+      "version": "2.0.0"
+    },
+    "process_knowledge": {
+      "industrial_causality_validated": false
+    },
+    "strategy": {
+      "deployment_allowed": false,
+      "fallback": "fixed_persistence",
+      "gate": {
+        "decision": "keep_baseline",
+        "deployment_allowed": false,
+        "reasons": [
+          "validation_margin_not_met"
+        ]
+      }
+    },
+    "version": "2.0.0-matrix"
+  }
+]

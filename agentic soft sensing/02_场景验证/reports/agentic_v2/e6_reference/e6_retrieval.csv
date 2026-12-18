@@ -1,0 +1,31 @@
+task_id,variant,expected,selected,plan,precision,recall,f1,exact_set_match,top1_accuracy,incompatible_rejection_rate,planning_seconds,tool_calls
+full_mendeley_si,A0_full,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""ridge"", ""persistence"", ""pls"", ""random_forest"", ""svr""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.00865733899991028,5
+full_mendeley_si,A1_no_capability,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""ridge""]","[""name_or_category_match""]",1.0,0.2,0.33333333333333337,0.0,1.0,1.0,0.00153466799929447,1
+full_mendeley_si,M5_capability_rules,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""ridge"", ""persistence"", ""pls"", ""random_forest"", ""svr""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.007984906998899532,1
+history_only_si,A0_full,"[""persistence""]","[""persistence""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.006261825999899884,5
+history_only_si,A1_no_capability,"[""persistence""]","[""persistence""]","[""name_or_category_match""]",1.0,1.0,1.0,1.0,1.0,1.0,1.4278000890044495e-05,1
+history_only_si,M5_capability_rules,"[""persistence""]","[""persistence""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.006406563001291943,1
+wrong_target,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.007408374000078766,5
+wrong_target,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.001475457998822094,1
+wrong_target,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008129916001053061,1
+wrong_unit,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008061054999416228,5
+wrong_unit,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.0014612739996664459,1
+wrong_unit,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008239360000516172,1
+missing_hot_blast_temperature,A0_full,"[""persistence""]","[""persistence""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.007766294000248308,5
+missing_hot_blast_temperature,A1_no_capability,"[""persistence""]","[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.2,1.0,0.33333333333333337,0.0,1.0,0.0,0.0015820409989828477,1
+missing_hot_blast_temperature,M5_capability_rules,"[""persistence""]","[""persistence""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008076000000073691,1
+unsupported_horizon,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008105601998977363,5
+unsupported_horizon,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.0016109799998957897,1
+unsupported_horizon,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.00997804799953883,1
+requires_uncertainty,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008824202999676345,5
+requires_uncertainty,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.0014896649990987498,1
+requires_uncertainty,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.00888283499989484,1
+unknown_feature_set,A0_full,"[""persistence""]","[""persistence""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.0082874969994009,5
+unknown_feature_set,A1_no_capability,"[""persistence""]","[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.2,1.0,0.33333333333333337,0.0,1.0,0.0,0.0016620140013401397,1
+unknown_feature_set,M5_capability_rules,"[""persistence""]","[""persistence""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.010626707000483293,1
+missing_history,A0_full,[],[],"[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008362385999134858,5
+missing_history,A1_no_capability,[],"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""name_or_category_match""]",0.0,0.0,0.0,0.0,0.0,0.0,0.0019124260015814798,1
+missing_history,M5_capability_rules,[],[],"[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.0076960530004726024,1
+preferred_random_forest,A0_full,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""random_forest"", ""persistence"", ""pls"", ""ridge"", ""svr""]","[""parse_task"", ""check_schema"", ""check_semantics_and_units"", ""check_capability_constraints"", ""rank_candidates""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008546079998268397,5
+preferred_random_forest,A1_no_capability,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""random_forest""]","[""name_or_category_match""]",1.0,0.2,0.33333333333333337,0.0,1.0,1.0,0.0015159759987000143,1
+preferred_random_forest,M5_capability_rules,"[""persistence"", ""pls"", ""random_forest"", ""ridge"", ""svr""]","[""random_forest"", ""persistence"", ""pls"", ""ridge"", ""svr""]","[""full_profile_rule_filter""]",1.0,1.0,1.0,1.0,1.0,1.0,0.008115287999316934,1

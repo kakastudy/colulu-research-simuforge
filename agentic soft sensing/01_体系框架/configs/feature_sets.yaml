@@ -1,0 +1,5 @@
+feature_sets:
+  mendeley_v1:
+    process_variables: [Fb, Ph, Pc, Tc, Fo, dP, dPu, dPl, Pt, Th, CO2, H2, Tt1, Tt2, Tt3, Tt4, Tp1, Tp2, Tp3, Tp4, Tp5, Tp6, Tp7, Tp8, Tp9, Tp10, R]
+    prefixes: [latest__, mean6h__]
+    derived_features: [last_si, si_mean_3, si_age_minutes, released_label_count_24h, sensor_age_minutes]

@@ -1,0 +1,471 @@
+[
+  {
+    "capability_id": "mendeley_si_discovery_lag_0",
+    "evidence": {
+      "cross_device_validated": false,
+      "failure_boundaries": [
+        "single_asset_time_holdout",
+        "label_release_lag_is_assumption",
+        "no external validation",
+        "no LLM gain claim"
+      ],
+      "field_deployment": false,
+      "test": {
+        "mean": 0.1503199024601464,
+        "n": 3,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "std": 0.0005685163609978276
+      },
+      "validation": {
+        "bias": 0.0011209311746607931,
+        "mae": 0.06833327186054165,
+        "n": 2488,
+        "r2": 0.20254874914028265,
+        "rmse": 0.09425021293144391
+      }
+    },
+    "feature": {
+      "count": 95,
+      "names": [
+        "latest__Fb",
+        "latest__Ph",
+        "latest__Pc",
+        "latest__Tc",
+        "latest__Fo",
+        "latest__dP",
+        "latest__dPu",
+        "latest__dPl",
+        "latest__Pt",
+        "latest__Th",
+        "latest__CO2",
+        "latest__H2",
+        "latest__Tt1",
+        "latest__Tt2",
+        "latest__Tt3",
+        "latest__Tt4",
+        "latest__Tp1",
+        "latest__Tp2",
+        "latest__Tp3",
+        "latest__Tp4",
+        "latest__Tp5",
+        "latest__Tp6",
+        "latest__Tp7",
+        "latest__Tp8",
+        "latest__Tp9",
+        "latest__Tp10",
+        "latest__R",
+        "mean6h__Fb",
+        "mean6h__Ph",
+        "mean6h__Pc",
+        "mean6h__Tc",
+        "mean6h__Fo",
+        "mean6h__dP",
+        "mean6h__dPu",
+        "mean6h__dPl",
+        "mean6h__Pt",
+        "mean6h__Th",
+        "mean6h__CO2",
+        "mean6h__H2",
+        "mean6h__Tt1",
+        "mean6h__Tt2",
+        "mean6h__Tt3",
+        "mean6h__Tt4",
+        "mean6h__Tp1",
+        "mean6h__Tp2",
+        "mean6h__Tp3",
+        "mean6h__Tp4",
+        "mean6h__Tp5",
+        "mean6h__Tp6",
+        "mean6h__Tp7",
+        "mean6h__Tp8",
+        "mean6h__Tp9",
+        "mean6h__Tp10",
+        "mean6h__R",
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes",
+        "si_lag2",
+        "si_lag3",
+        "si_mean_6",
+        "si_std_3",
+        "si_std_6",
+        "si_trend_3",
+        "lag1h__Tt4",
+        "lag1h__Tt2",
+        "lag1h__Tp7",
+        "lag3h__Tt2",
+        "lag3h__Tt4",
+        "lag1h__Tt3",
+        "lag1h__Tt1",
+        "lag1h__Fb",
+        "lag3h__Tp7",
+        "lag6h__Tt2",
+        "lag1h__Tp8",
+        "lag6h__Tt4",
+        "mean12h__Tt4",
+        "mean3h__Tt4",
+        "mean12h__Tt2",
+        "mean3h__Tt2",
+        "mean3h__Tt1",
+        "mean3h__Tp7",
+        "mean3h__Tt3",
+        "mean12h__Tt1",
+        "mean3h__Fb",
+        "mean12h__Tp7",
+        "mean12h__Tt3",
+        "mean3h__Tp8",
+        "pressure_balance_residual",
+        "gas_h2_co2_ratio",
+        "oxygen_to_blast_ratio",
+        "top_temperature_spread",
+        "peripheral_temperature_spread",
+        "peripheral_temperature_mean"
+      ],
+      "registry_version": "2.0.0",
+      "set": "agent_union"
+    },
+    "model": {
+      "artifact": {
+        "path": "artifacts/lag_0/agent_selected.joblib",
+        "sha256": "e60316561a7036f4ebdc79e9584ae7cbdb7a75af932cae3c083745095c31df4d"
+      },
+      "candidate_id": "model_agent_union_extra_trees",
+      "id": "extra_trees",
+      "params": {},
+      "seed": 42
+    },
+    "observation": {
+      "asset_id": "evraz_zsmk_blast_furnace",
+      "common_targets": 16585,
+      "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+      "dataset_id": "mendeley_blast_furnace",
+      "horizon_minutes": 60,
+      "release_lag_is_assumption": true,
+      "release_lag_minutes": 0,
+      "sensor_delay_minutes": 0,
+      "split": {
+        "test": {
+          "end": "2016-05-11 08:50:00",
+          "rows": 2488,
+          "start": "2015-10-12 03:00:00"
+        },
+        "train": {
+          "end": "2015-04-03 22:20:00",
+          "rows": 11609,
+          "start": "2013-01-01 07:50:00"
+        },
+        "validation": {
+          "end": "2015-10-12 01:40:00",
+          "rows": 2488,
+          "start": "2015-04-04 00:20:00"
+        }
+      },
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "test_sealed_until_independent_validation": true,
+      "timezone": "unknown"
+    },
+    "operator": {
+      "ids": [
+        "op.base_label_history",
+        "op.base_latest",
+        "op.base_mean6h",
+        "op.base_sensor_age",
+        "op.gas_ratio",
+        "op.label_history",
+        "op.oxygen_ratio",
+        "op.pressure_balance",
+        "op.sensor_lag",
+        "op.sensor_window",
+        "op.temperature_spread"
+      ],
+      "versions": {
+        "op.base_label_history": "1.0.0",
+        "op.base_latest": "1.0.0",
+        "op.base_mean6h": "1.0.0",
+        "op.base_sensor_age": "1.0.0",
+        "op.gas_ratio": "2.0.0",
+        "op.label_history": "2.0.0",
+        "op.oxygen_ratio": "2.0.0",
+        "op.pressure_balance": "2.0.0",
+        "op.sensor_lag": "2.0.0",
+        "op.sensor_window": "2.0.0",
+        "op.temperature_spread": "2.0.0"
+      }
+    },
+    "process_knowledge": {
+      "failure_boundaries": [
+        "no external process mapping",
+        "no industrial causal validation",
+        "unknown R unit remains unknown"
+      ],
+      "industrial_causality_validated": false,
+      "relations": [
+        {
+          "expression": "dP - dPu - dPl",
+          "finite_rows": 14097,
+          "id": "pressure_balance",
+          "median_abs_residual": 0.0,
+          "tolerance": 0.05,
+          "unit": "kgf_per_cm2",
+          "violation_rate": 0.0
+        },
+        {
+          "expression": "Tt1:Tt4 and Tp1:Tp10 spread/mean",
+          "id": "temperature_groups",
+          "validated": false
+        },
+        {
+          "expression": "Fo/(60*Fb)",
+          "id": "oxygen_blast_ratio",
+          "validated": false
+        }
+      ],
+      "source": "Mendeley data dictionary; process relations are hypotheses",
+      "version": "2.0.0"
+    },
+    "strategy": {
+      "budget": {
+        "max_feature_candidates": 48,
+        "max_feature_count": 96,
+        "max_model_trials": 14,
+        "max_seconds": 900,
+        "target_label_budget": null
+      },
+      "deployment_allowed": false,
+      "fallback": "fixed_rf",
+      "gate": {
+        "decision": "shadow_only",
+        "deployment_allowed": false,
+        "reasons": [
+          "validation_margin_met",
+          "production_deployment_not_authorized"
+        ]
+      },
+      "historical_reference": "fixed_pls",
+      "transfer_order": [
+        "direct_transfer",
+        "input_adaptation",
+        "feature_reconstruction",
+        "model_adaptation",
+        "model_reconstruction",
+        "reject_fallback"
+      ]
+    },
+    "version": "2.0.0-research"
+  },
+  {
+    "capability_id": "mendeley_si_discovery_lag_120",
+    "evidence": {
+      "cross_device_validated": false,
+      "failure_boundaries": [
+        "single_asset_time_holdout",
+        "label_release_lag_is_assumption",
+        "no external validation",
+        "no LLM gain claim"
+      ],
+      "field_deployment": false,
+      "test": {
+        "mean": 0.18937343232647383,
+        "n": 1,
+        "seeds": [
+          42
+        ],
+        "std": 0.0
+      },
+      "validation": {
+        "bias": -0.0010989916532317485,
+        "mae": 0.07045570607931531,
+        "n": 2488,
+        "r2": 0.18551699998095195,
+        "rmse": 0.09525138084363317
+      }
+    },
+    "feature": {
+      "count": 59,
+      "names": [
+        "latest__Fb",
+        "latest__Ph",
+        "latest__Pc",
+        "latest__Tc",
+        "latest__Fo",
+        "latest__dP",
+        "latest__dPu",
+        "latest__dPl",
+        "latest__Pt",
+        "latest__Th",
+        "latest__CO2",
+        "latest__H2",
+        "latest__Tt1",
+        "latest__Tt2",
+        "latest__Tt3",
+        "latest__Tt4",
+        "latest__Tp1",
+        "latest__Tp2",
+        "latest__Tp3",
+        "latest__Tp4",
+        "latest__Tp5",
+        "latest__Tp6",
+        "latest__Tp7",
+        "latest__Tp8",
+        "latest__Tp9",
+        "latest__Tp10",
+        "latest__R",
+        "mean6h__Fb",
+        "mean6h__Ph",
+        "mean6h__Pc",
+        "mean6h__Tc",
+        "mean6h__Fo",
+        "mean6h__dP",
+        "mean6h__dPu",
+        "mean6h__dPl",
+        "mean6h__Pt",
+        "mean6h__Th",
+        "mean6h__CO2",
+        "mean6h__H2",
+        "mean6h__Tt1",
+        "mean6h__Tt2",
+        "mean6h__Tt3",
+        "mean6h__Tt4",
+        "mean6h__Tp1",
+        "mean6h__Tp2",
+        "mean6h__Tp3",
+        "mean6h__Tp4",
+        "mean6h__Tp5",
+        "mean6h__Tp6",
+        "mean6h__Tp7",
+        "mean6h__Tp8",
+        "mean6h__Tp9",
+        "mean6h__Tp10",
+        "mean6h__R",
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes"
+      ],
+      "registry_version": "2.0.0",
+      "set": "base"
+    },
+    "model": {
+      "artifact": {
+        "path": "artifacts/lag_120/agent_selected.joblib",
+        "sha256": "ec169f59ee73965780b84388fa5980b9d706c0e94a3da6933bd97c9f63c657bb"
+      },
+      "candidate_id": "fixed_rf",
+      "id": "random_forest",
+      "params": {},
+      "seed": 42
+    },
+    "observation": {
+      "asset_id": "evraz_zsmk_blast_furnace",
+      "common_targets": 16585,
+      "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+      "dataset_id": "mendeley_blast_furnace",
+      "horizon_minutes": 60,
+      "release_lag_is_assumption": true,
+      "release_lag_minutes": 120,
+      "sensor_delay_minutes": 0,
+      "split": {
+        "test": {
+          "end": "2016-05-11 08:50:00",
+          "rows": 2488,
+          "start": "2015-10-12 03:00:00"
+        },
+        "train": {
+          "end": "2015-04-03 22:20:00",
+          "rows": 11609,
+          "start": "2013-01-01 07:50:00"
+        },
+        "validation": {
+          "end": "2015-10-12 01:40:00",
+          "rows": 2488,
+          "start": "2015-04-04 00:20:00"
+        }
+      },
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "test_sealed_until_independent_validation": true,
+      "timezone": "unknown"
+    },
+    "operator": {
+      "ids": [
+        "op.base_label_history",
+        "op.base_latest",
+        "op.base_mean6h",
+        "op.base_sensor_age"
+      ],
+      "versions": {
+        "op.base_label_history": "1.0.0",
+        "op.base_latest": "1.0.0",
+        "op.base_mean6h": "1.0.0",
+        "op.base_sensor_age": "1.0.0"
+      }
+    },
+    "process_knowledge": {
+      "failure_boundaries": [
+        "no external process mapping",
+        "no industrial causal validation",
+        "unknown R unit remains unknown"
+      ],
+      "industrial_causality_validated": false,
+      "relations": [
+        {
+          "expression": "dP - dPu - dPl",
+          "finite_rows": 14097,
+          "id": "pressure_balance",
+          "median_abs_residual": 0.0,
+          "tolerance": 0.05,
+          "unit": "kgf_per_cm2",
+          "violation_rate": 0.0
+        },
+        {
+          "expression": "Tt1:Tt4 and Tp1:Tp10 spread/mean",
+          "id": "temperature_groups",
+          "validated": false
+        },
+        {
+          "expression": "Fo/(60*Fb)",
+          "id": "oxygen_blast_ratio",
+          "validated": false
+        }
+      ],
+      "source": "Mendeley data dictionary; process relations are hypotheses",
+      "version": "2.0.0"
+    },
+    "strategy": {
+      "budget": {
+        "max_feature_candidates": 48,
+        "max_feature_count": 96,
+        "max_model_trials": 14,
+        "max_seconds": 900,
+        "target_label_budget": null
+      },
+      "deployment_allowed": false,
+      "fallback": "fixed_rf",
+      "gate": {
+        "decision": "keep_baseline",
+        "deployment_allowed": false,
+        "reasons": [
+          "validation_margin_not_met"
+        ]
+      },
+      "historical_reference": "fixed_pls",
+      "transfer_order": [
+        "direct_transfer",
+        "input_adaptation",
+        "feature_reconstruction",
+        "model_adaptation",
+        "model_reconstruction",
+        "reject_fallback"
+      ]
+    },
+    "version": "2.0.0-research"
+  }
+]

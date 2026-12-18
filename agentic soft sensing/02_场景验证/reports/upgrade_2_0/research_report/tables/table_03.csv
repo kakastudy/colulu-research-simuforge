@@ -1,0 +1,6 @@
+﻿模块/角色,实现内容,证据边界
+Orchestrator / Data,预算、调度；数据契约、时间与标签可用性,默认本地状态图；不发送工业行/标签
+Predictability / Feature,质量、残差时序、关联；白名单时滞/滚窗/差分/工艺假设,关联不是因果；训练排序、验证选择
+Model / Process Knowledge,固定、人工、外部 FLAML、Agent；算子与约束版本化,工艺关系来自数据字典或假设；工业因果未验证
+Adaptation / Runtime,分层迁移；延迟标签、漂移、影子、因果回退,合成或同设备受控；不是现场运行证据
+Independent Validator,最后执行，冻结选择、失败保持、准入与审计,研发最多 shadow_only；未授权生产部署

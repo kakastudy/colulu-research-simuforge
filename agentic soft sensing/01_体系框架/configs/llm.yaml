@@ -1,0 +1,18 @@
+llm:
+  provider: openai_compatible
+  base_url: https://discovery-api.intern-ai.org.cn/v1
+  model: deepseek-v4.1-flash-1017
+  timeout_seconds: 90
+  max_tokens: 4096
+  temperature: 0
+  max_retries: 2
+  retry_backoff_seconds: 2
+  max_retry_wait_seconds: 60
+  api_key_env: LLM_API_KEY
+  credential_file: ~/.cache/agentic_soft_sensing/llm.env
+  enabled_by_default: false
+  note: >-
+    Network calls are opt-in. The API key is never stored in project configuration,
+    reports or traces. Set LLM_API_KEY in the environment or use the local credential
+    file with owner-only permissions. Benchmark prompts contain generic synthetic
+    operator tasks and generic operator contracts, not industrial data rows.

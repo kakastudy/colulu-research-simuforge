@@ -1,0 +1,377 @@
+{
+  "mendeley": {
+    "checks": {
+      "hourly_process": true,
+      "label_release_time_available": false,
+      "labels_strictly_chronological": true,
+      "timezone_known": false
+    },
+    "dataset_id": "mendeley_blast_furnace",
+    "files": {
+      "attributes": {
+        "bytes": 949,
+        "expected_sha256": "7de66a8a86fc7bbe99749a258ee6bbd00808a3ae3d371731564e1faddb5cd830",
+        "matches_expected": true,
+        "path": "/home/user/data/blast_furnace_mendeley/raw/3_attribute_information.txt",
+        "sha256": "7de66a8a86fc7bbe99749a258ee6bbd00808a3ae3d371731564e1faddb5cd830"
+      },
+      "first": {
+        "bytes": 6837249,
+        "expected_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "matches_expected": true,
+        "path": "/home/user/data/blast_furnace_mendeley/raw/1_blast_furnace_data_first_dataset.xlsx",
+        "sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142"
+      },
+      "second": {
+        "bytes": 58338,
+        "expected_sha256": "8b006b89504b2ca7abc50a7cf782753a0f7d1b7fae8605eab34940c6ade2b805",
+        "matches_expected": true,
+        "path": "/home/user/data/blast_furnace_mendeley/raw/2_blast_furnace_data_second_dataset.xlsx",
+        "sha256": "8b006b89504b2ca7abc50a7cf782753a0f7d1b7fae8605eab34940c6ade2b805"
+      }
+    },
+    "labels": {
+      "chronological": true,
+      "columns": [
+        "dt",
+        "Si"
+      ],
+      "duplicate_timestamps": 0,
+      "end": "2016-05-11 08:50:00",
+      "interval_max": "12 days 14:25:00",
+      "interval_min": "0 days 00:30:00",
+      "missing": {},
+      "rows": 16589,
+      "start": "2013-01-01 00:55:00",
+      "target_summary": {
+        "max": 4.32,
+        "mean": 0.49024697088432095,
+        "min": 0.0,
+        "std": 0.16517975775747135,
+        "zero_count": 16
+      },
+      "unique_timestamps": 16589
+    },
+    "metadata": {
+      "asset_id": "evraz_zsmk_blast_furnace",
+      "attribute_file": "3_attribute_information.txt",
+      "contributor": "Vladimir Trofimov",
+      "data_root_relative": "blast_furnace_mendeley/raw",
+      "doi": "10.17632/6d7jbc7tb5.1",
+      "expected_sha256": {
+        "attributes": "7de66a8a86fc7bbe99749a258ee6bbd00808a3ae3d371731564e1faddb5cd830",
+        "first": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "second": "8b006b89504b2ca7abc50a7cf782753a0f7d1b7fae8605eab34940c6ade2b805"
+      },
+      "label_release_time_available": false,
+      "label_sheet": "Si",
+      "license": "CC BY 4.0",
+      "location": "Novokuznetsk, Russian Federation",
+      "notes": [
+        "Second workbook is a fully overlapping annotated subset, not an independent furnace.",
+        "The paper describes nine states but the downloaded subset contains eight distinct state labels.",
+        "No separate lab result-release timestamp is provided."
+      ],
+      "process_file": "1_blast_furnace_data_first_dataset.xlsx",
+      "process_sheet": "data",
+      "role": "primary_single_asset_benchmark",
+      "sensor_timestamp_semantics": "assumed_available_at_dt",
+      "source_url": "https://data.mendeley.com/datasets/6d7jbc7tb5/1",
+      "subset_file": "2_blast_furnace_data_second_dataset.xlsx",
+      "symbol_sheet": "symbols",
+      "target_column": "Si",
+      "target_unit": "percent",
+      "timestamp_column": "dt",
+      "timezone": "unknown",
+      "title": "Process data collected by blast-furnace sensors",
+      "use_for_phase1_baseline": true
+    },
+    "process": {
+      "chronological": true,
+      "columns": [
+        "dt",
+        "Fb",
+        "Ph",
+        "Pc",
+        "Tc",
+        "Fo",
+        "dP",
+        "dPu",
+        "dPl",
+        "Pt",
+        "Th",
+        "CO2",
+        "H2",
+        "Tt1",
+        "Tt2",
+        "Tt3",
+        "Tt4",
+        "Tp1",
+        "Tp2",
+        "Tp3",
+        "Tp4",
+        "Tp5",
+        "Tp6",
+        "Tp7",
+        "Tp8",
+        "Tp9",
+        "Tp10",
+        "R"
+      ],
+      "duplicate_timestamps": 0,
+      "end": "2016-05-18 09:00:00",
+      "interval_max": "0 days 01:00:00",
+      "interval_min": "0 days 01:00:00",
+      "missing": {},
+      "rows": 29602,
+      "start": "2013-01-01 00:00:00",
+      "unique_timestamps": 29602
+    },
+    "states": {
+      "bottom burden hanging": 25,
+      "central run": 25,
+      "channeling": 25,
+      "cold run": 25,
+      "hot run": 25,
+      "normal run": 25,
+      "peripheral run": 25,
+      "top burden hanging": 25
+    },
+    "subset_labels": {
+      "chronological": true,
+      "columns": [
+        "dt",
+        "Si",
+        "State of blast furnace"
+      ],
+      "duplicate_timestamps": 0,
+      "end": "2016-03-24 17:35:00",
+      "interval_max": "628 days 03:15:00",
+      "interval_min": "0 days 01:00:00",
+      "missing": {},
+      "rows": 127,
+      "start": "2013-05-11 00:15:00",
+      "target_summary": {
+        "max": 0.71,
+        "mean": 0.4722047244094489,
+        "min": 0.23,
+        "std": 0.085745224179346,
+        "zero_count": 0
+      },
+      "unique_timestamps": 127
+    },
+    "subset_overlap": {
+      "equal_label_values": 127,
+      "equal_process_values": {
+        "CO2": 200,
+        "Fb": 200,
+        "Fo": 200,
+        "H2": 200,
+        "Pc": 200,
+        "Ph": 200,
+        "Pt": 200,
+        "R": 200,
+        "Tc": 200,
+        "Th": 200,
+        "Tp1": 200,
+        "Tp10": 200,
+        "Tp2": 200,
+        "Tp3": 200,
+        "Tp4": 200,
+        "Tp5": 200,
+        "Tp6": 200,
+        "Tp7": 200,
+        "Tp8": 200,
+        "Tp9": 200,
+        "Tt1": 200,
+        "Tt2": 200,
+        "Tt3": 200,
+        "Tt4": 200,
+        "dP": 200,
+        "dPl": 200,
+        "dPu": 200
+      },
+      "label_rows": 127,
+      "process_rows": 200,
+      "subset_is_exact_overlap": true
+    },
+    "subset_process": {
+      "chronological": true,
+      "columns": [
+        "dt",
+        "Fb",
+        "Ph",
+        "Pc",
+        "Tc",
+        "Fo",
+        "dP",
+        "dPu",
+        "dPl",
+        "Pt",
+        "Th",
+        "CO2",
+        "H2",
+        "Tt1",
+        "Tt2",
+        "Tt3",
+        "Tt4",
+        "Tp1",
+        "Tp2",
+        "Tp3",
+        "Tp4",
+        "Tp5",
+        "Tp6",
+        "Tp7",
+        "Tp8",
+        "Tp9",
+        "Tp10",
+        "R",
+        "State of blast furnace"
+      ],
+      "duplicate_timestamps": 0,
+      "end": "2016-03-24 16:00:00",
+      "interval_max": "628 days 02:00:00",
+      "interval_min": "0 days 01:00:00",
+      "missing": {},
+      "rows": 200,
+      "start": "2013-05-11 00:00:00",
+      "unique_timestamps": 200
+    }
+  },
+  "zju": {
+    "checks": {
+      "label_release_time_available": false,
+      "time_chronological": true,
+      "time_unique": true,
+      "timezone_known": false,
+      "units_known": false
+    },
+    "csv": {
+      "columns": [
+        "透气性指数",
+        "理论燃烧温度",
+        "富氧压力",
+        "全压差",
+        "实际风速",
+        "冷风温度",
+        "热风温度",
+        "顶温东北",
+        "鼓风湿度",
+        "设定喷煤量",
+        "last",
+        "SI"
+      ],
+      "missing": {},
+      "rows": 4388
+    },
+    "csv_matches_workbook": {
+      "SI": 4388,
+      "last": 4388,
+      "全压差": 4388,
+      "冷风温度": 4388,
+      "实际风速": 4388,
+      "富氧压力": 4388,
+      "热风温度": 4388,
+      "理论燃烧温度": 4388,
+      "设定喷煤量": 4388,
+      "透气性指数": 4388,
+      "顶温东北": 4388,
+      "鼓风湿度": 4388
+    },
+    "dataset_id": "zju_ironmaking",
+    "files": {
+      "csv": {
+        "bytes": 594686,
+        "expected_sha256": "838f6294e920fd3994c488aa7ddb0b7508d966c504ab39180d8171eeb3f40947",
+        "matches_expected": true,
+        "path": "/home/user/data/ironmaking_zju/raw/dataset_svr_copy.csv",
+        "sha256": "838f6294e920fd3994c488aa7ddb0b7508d966c504ab39180d8171eeb3f40947"
+      },
+      "workbook": {
+        "bytes": 1119581,
+        "expected_sha256": "36ce56dd62537e219104a153b3b1a3425bfad55a979d72d8d0e047318ca3fee4",
+        "matches_expected": true,
+        "path": "/home/user/data/ironmaking_zju/raw/dataset_with_timestamp.xlsx",
+        "sha256": "36ce56dd62537e219104a153b3b1a3425bfad55a979d72d8d0e047318ca3fee4"
+      }
+    },
+    "former_si": {
+      "availability_known": false,
+      "construction_known": false,
+      "exact_current_target_count": 0,
+      "exact_previous_target_count": 0
+    },
+    "metadata": {
+      "asset_id": "south_china_steel_plant_blast_furnace",
+      "commit": "16b976a7239b66a7bd4e4166a0a969026cf1c0cb",
+      "contributor": "Feng Yan, Liyuan Kong, Yanrui Li",
+      "csv_file": "dataset_svr_copy.csv",
+      "data_root_relative": "ironmaking_zju/raw",
+      "doi": "10.1021/acsomega.4c01254",
+      "expected_sha256": {
+        "csv": "838f6294e920fd3994c488aa7ddb0b7508d966c504ab39180d8171eeb3f40947",
+        "workbook": "36ce56dd62537e219104a153b3b1a3425bfad55a979d72d8d0e047318ca3fee4"
+      },
+      "label_release_time_available": false,
+      "license": "repository_research_only_no_commercial",
+      "location": "South China",
+      "notes": [
+        "The workbook is under original data but its sheet name includes filtter_isolation_rem; preprocessing cannot be excluded.",
+        "Fomer SI equals CSV last but is not equal to previous SI; construction and availability are unknown.",
+        "Do not merge with Mendeley data without feature and label semantic alignment."
+      ],
+      "process_file": "dataset_with_timestamp.xlsx",
+      "role": "external_source_for_later_validation",
+      "sensor_timestamp_semantics": "unknown",
+      "source_url": "https://github.com/ylkyc/ironmaking-zju",
+      "target_column": "SI",
+      "target_unit": "unknown",
+      "timestamp_column": "化验时间",
+      "timezone": "unknown",
+      "title": "The data and code of blast furnace ironmaking",
+      "use_for_phase1_baseline": false
+    },
+    "workbook": {
+      "chronological": true,
+      "columns": [
+        "化验时间",
+        "Oxygen enrichment rate",
+        "Blast furnace permeability index",
+        "Enriching oxygen flow",
+        "Cold blast flow",
+        "Blast momentum",
+        "Blast furnace bosh gas volume",
+        "Blast furnace bosh gas index",
+        "Theoretical combustion temperature",
+        "Top gas pressure",
+        "Enriching oxygen pressure",
+        "Cold blast pressure",
+        "Total pressure drop",
+        "Hot blast pressure",
+        "Actual blast velocity",
+        "Cold blast temperature",
+        "Hot blast temperature",
+        "Top temperature",
+        "Blast humidity",
+        "Coal injection set value",
+        "Fomer SI",
+        "SI"
+      ],
+      "duplicate_timestamps": 0,
+      "end": "2021-08-06 21:52:01",
+      "interval_max": "1 days 08:36:33",
+      "interval_min": "0 days 00:00:01",
+      "missing": {},
+      "rows": 4388,
+      "start": "2021-05-12 17:56:25",
+      "target_summary": {
+        "max": 0.957,
+        "mean": 0.4647561531449408,
+        "min": 0.174,
+        "std": 0.10957339108426499,
+        "zero_count": 0
+      },
+      "unique_timestamps": 4388
+    }
+  }
+}

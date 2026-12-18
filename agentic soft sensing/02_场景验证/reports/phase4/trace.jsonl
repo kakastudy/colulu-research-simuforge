@@ -1,0 +1,6 @@
+{"stage": "e4_intelligence", "status": "started", "timestamp": "2026-12-14T05:32:11.676359+00:00"}
+{"release_lag_minutes": 0, "stage": "e4_lag", "status": "started", "timestamp": "2026-12-14T05:32:18.419075+00:00"}
+{"feature_stability": 0.3353683353683354, "release_lag_minutes": 0, "residual_threshold": 0.11101337640691444, "stage": "e4_lag", "status": "completed", "timestamp": "2026-12-14T05:32:27.616190+00:00"}
+{"release_lag_minutes": 120, "stage": "e4_lag", "status": "started", "timestamp": "2026-12-14T05:32:27.618470+00:00"}
+{"feature_stability": 0.3403540903540903, "release_lag_minutes": 120, "residual_threshold": 0.15020234372413194, "stage": "e4_lag", "status": "completed", "timestamp": "2026-12-14T05:32:36.753422+00:00"}
+{"stage": "e4_intelligence", "status": "completed", "timestamp": "2026-12-14T05:32:37.305629+00:00"}

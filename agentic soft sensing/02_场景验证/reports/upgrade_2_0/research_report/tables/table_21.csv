@@ -1,0 +1,7 @@
+﻿来源/产物,用途,位置（相对本报告目录）
+原始升级方案,目标、方法与验收标准,../../../../uploads/Agentic_Soft_Sensing_2.0_升级计划方案.md
+历史正式报告与结果,外层冻结测试、合成扩展、审计,../UPGRADE_2_0_REPORT.md；../results.json；../validation_audit.json
+完整矩阵报告与结果,嵌套对照、合成 E1–E8、架构、覆盖,../full_matrix/FULL_MATRIX_REPORT.md；../full_matrix/matrix_results.json
+指标与可追溯产物,外层/嵌套指标、候选、轨迹、资产,../test_metrics.csv；../full_matrix/real_e8.csv；../full_matrix/real_e6.csv；../full_matrix/real_e7.csv
+冻结逐行预测,"图 9–15；39,808 行；两延迟各 2,488 个共同目标",../test_predictions.csv.gz；tables/prediction_metrics.csv；tables/prediction_monthly_rmse.csv；tables/prediction_windows.csv
+方法与状态,协议、模块、历史边界,../../../docs/AGENTIC_2_0.md；../full_matrix/coverage.json

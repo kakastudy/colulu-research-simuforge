@@ -1,0 +1,13 @@
+cohort,scenario,n,nonfallback,fallback,selected_ids
+reference,clean,3,0,3,fixed_pls
+reference,lag_hidden,3,3,0,F1_residual_pls;F1_residual_ridge
+reference,missing_sensor,3,3,0,F1_residual_pls
+reference,sensor_noise,3,3,0,F1_residual_ridge
+reference,label_noise,3,0,3,fixed_pls
+reference,regime_change,3,0,3,fixed_pls
+confirmation,clean,5,1,4,F2_hybrid_w100;fixed_pls
+confirmation,lag_hidden,5,5,0,F1_residual_ridge
+confirmation,missing_sensor,5,5,0,F1_residual_pls;F1_residual_ridge
+confirmation,sensor_noise,5,5,0,F1_residual_ridge
+confirmation,label_noise,5,0,5,fixed_pls
+confirmation,regime_change,5,0,5,fixed_pls

@@ -1,0 +1,1858 @@
+{
+  "features": {
+    "diff1h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "percent"
+    },
+    "diff1h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "m3_per_min"
+    },
+    "diff1h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "m3_per_hour"
+    },
+    "diff1h__H2": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "percent"
+    },
+    "diff1h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff1h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff1h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff1h__R": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": null
+    },
+    "diff1h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Th": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff1h__dP": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff1h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff1h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff6h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "percent"
+    },
+    "diff6h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "m3_per_min"
+    },
+    "diff6h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "m3_per_hour"
+    },
+    "diff6h__H2": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "percent"
+    },
+    "diff6h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff6h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff6h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff6h__R": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": null
+    },
+    "diff6h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Th": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "degC"
+    },
+    "diff6h__dP": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff6h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "diff6h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_diff",
+      "unit": "kgf_per_cm2"
+    },
+    "gas_h2_co2_ratio": {
+      "causal": true,
+      "operator": "op.gas_ratio",
+      "unit": "dimensionless"
+    },
+    "lag12h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "percent"
+    },
+    "lag12h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "m3_per_min"
+    },
+    "lag12h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "m3_per_hour"
+    },
+    "lag12h__H2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "percent"
+    },
+    "lag12h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag12h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag12h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag12h__R": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": null
+    },
+    "lag12h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Th": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag12h__dP": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag12h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag12h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag1h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "percent"
+    },
+    "lag1h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "m3_per_min"
+    },
+    "lag1h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "m3_per_hour"
+    },
+    "lag1h__H2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "percent"
+    },
+    "lag1h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag1h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag1h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag1h__R": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": null
+    },
+    "lag1h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Th": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag1h__dP": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag1h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag1h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag3h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "percent"
+    },
+    "lag3h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "m3_per_min"
+    },
+    "lag3h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "m3_per_hour"
+    },
+    "lag3h__H2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "percent"
+    },
+    "lag3h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag3h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag3h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag3h__R": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": null
+    },
+    "lag3h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Th": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag3h__dP": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag3h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag3h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag6h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "percent"
+    },
+    "lag6h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "m3_per_min"
+    },
+    "lag6h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "m3_per_hour"
+    },
+    "lag6h__H2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "percent"
+    },
+    "lag6h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag6h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag6h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag6h__R": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": null
+    },
+    "lag6h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Th": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "degC"
+    },
+    "lag6h__dP": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag6h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "lag6h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_lag",
+      "unit": "kgf_per_cm2"
+    },
+    "last_si": {
+      "causal": true,
+      "operator": "op.base_label_history",
+      "unit": "percent"
+    },
+    "latest__CO2": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "percent"
+    },
+    "latest__Fb": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "m3_per_min"
+    },
+    "latest__Fo": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "m3_per_hour"
+    },
+    "latest__H2": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "percent"
+    },
+    "latest__Pc": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "kgf_per_cm2"
+    },
+    "latest__Ph": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "kgf_per_cm2"
+    },
+    "latest__Pt": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "kgf_per_cm2"
+    },
+    "latest__R": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": null
+    },
+    "latest__Tc": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Th": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp1": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp10": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp2": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp3": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp4": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp5": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp6": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp7": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp8": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tp9": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tt1": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tt2": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tt3": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__Tt4": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "degC"
+    },
+    "latest__dP": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "kgf_per_cm2"
+    },
+    "latest__dPl": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "kgf_per_cm2"
+    },
+    "latest__dPu": {
+      "causal": true,
+      "operator": "op.base_latest",
+      "unit": "kgf_per_cm2"
+    },
+    "mean12h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "percent"
+    },
+    "mean12h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "m3_per_min"
+    },
+    "mean12h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "m3_per_hour"
+    },
+    "mean12h__H2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "percent"
+    },
+    "mean12h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean12h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean12h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean12h__R": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": null
+    },
+    "mean12h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Th": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean12h__dP": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean12h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean12h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean3h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "percent"
+    },
+    "mean3h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "m3_per_min"
+    },
+    "mean3h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "m3_per_hour"
+    },
+    "mean3h__H2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "percent"
+    },
+    "mean3h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean3h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean3h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean3h__R": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": null
+    },
+    "mean3h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Th": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "mean3h__dP": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean3h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean3h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "mean6h__CO2": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "percent"
+    },
+    "mean6h__Fb": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "m3_per_min"
+    },
+    "mean6h__Fo": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "m3_per_hour"
+    },
+    "mean6h__H2": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "percent"
+    },
+    "mean6h__Pc": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "kgf_per_cm2"
+    },
+    "mean6h__Ph": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "kgf_per_cm2"
+    },
+    "mean6h__Pt": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "kgf_per_cm2"
+    },
+    "mean6h__R": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": null
+    },
+    "mean6h__Tc": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Th": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp1": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp10": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp2": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp3": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp4": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp5": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp6": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp7": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp8": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tp9": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tt1": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tt2": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tt3": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__Tt4": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "degC"
+    },
+    "mean6h__dP": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "kgf_per_cm2"
+    },
+    "mean6h__dPl": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "kgf_per_cm2"
+    },
+    "mean6h__dPu": {
+      "causal": true,
+      "operator": "op.base_mean6h",
+      "unit": "kgf_per_cm2"
+    },
+    "oxygen_to_blast_ratio": {
+      "causal": true,
+      "operator": "op.oxygen_ratio",
+      "unit": "dimensionless"
+    },
+    "peripheral_temperature_mean": {
+      "causal": true,
+      "operator": "op.temperature_spread",
+      "unit": "degC"
+    },
+    "peripheral_temperature_spread": {
+      "causal": true,
+      "operator": "op.temperature_spread",
+      "unit": "degC"
+    },
+    "pressure_balance_residual": {
+      "causal": true,
+      "operator": "op.pressure_balance",
+      "unit": "kgf_per_cm2"
+    },
+    "released_label_count_24h": {
+      "causal": true,
+      "operator": "op.base_label_history",
+      "unit": "count"
+    },
+    "sensor_age_minutes": {
+      "causal": true,
+      "operator": "op.base_sensor_age",
+      "unit": "minutes"
+    },
+    "si_age_minutes": {
+      "causal": true,
+      "operator": "op.base_label_history",
+      "unit": "minutes"
+    },
+    "si_lag2": {
+      "causal": true,
+      "operator": "op.label_history",
+      "unit": "percent"
+    },
+    "si_lag3": {
+      "causal": true,
+      "operator": "op.label_history",
+      "unit": "percent"
+    },
+    "si_mean_3": {
+      "causal": true,
+      "operator": "op.base_label_history",
+      "unit": "percent"
+    },
+    "si_mean_6": {
+      "causal": true,
+      "operator": "op.label_history",
+      "unit": "percent"
+    },
+    "si_std_3": {
+      "causal": true,
+      "operator": "op.label_history",
+      "unit": "percent"
+    },
+    "si_std_6": {
+      "causal": true,
+      "operator": "op.label_history",
+      "unit": "percent"
+    },
+    "si_trend_3": {
+      "causal": true,
+      "operator": "op.label_history",
+      "unit": "percent_per_hour"
+    },
+    "std12h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "percent"
+    },
+    "std12h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "m3_per_min"
+    },
+    "std12h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "m3_per_hour"
+    },
+    "std12h__H2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "percent"
+    },
+    "std12h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std12h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std12h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std12h__R": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": null
+    },
+    "std12h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Th": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std12h__dP": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std12h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std12h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std3h__CO2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "percent"
+    },
+    "std3h__Fb": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "m3_per_min"
+    },
+    "std3h__Fo": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "m3_per_hour"
+    },
+    "std3h__H2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "percent"
+    },
+    "std3h__Pc": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std3h__Ph": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std3h__Pt": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std3h__R": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": null
+    },
+    "std3h__Tc": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Th": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp1": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp10": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp3": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp4": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp5": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp6": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp7": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp8": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tp9": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tt1": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tt2": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tt3": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__Tt4": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "degC"
+    },
+    "std3h__dP": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std3h__dPl": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "std3h__dPu": {
+      "causal": true,
+      "operator": "op.sensor_window",
+      "unit": "kgf_per_cm2"
+    },
+    "top_temperature_spread": {
+      "causal": true,
+      "operator": "op.temperature_spread",
+      "unit": "degC"
+    }
+  },
+  "operators": {
+    "op.base_label_history": {
+      "causal": true,
+      "dependencies": [
+        "label.dt",
+        "label.Si",
+        "label_release_lag"
+      ],
+      "description": "Released-label history from the v1 causal builder",
+      "id": "op.base_label_history",
+      "knowledge_source": "derived_from_declared_schema",
+      "unit": "percent",
+      "version": "1.0.0"
+    },
+    "op.base_latest": {
+      "causal": true,
+      "dependencies": [
+        "process.dt",
+        "process.sensor"
+      ],
+      "description": "Latest process value at or before forecast origin",
+      "id": "op.base_latest",
+      "knowledge_source": "derived_from_declared_schema",
+      "unit": null,
+      "version": "1.0.0"
+    },
+    "op.base_mean6h": {
+      "causal": true,
+      "dependencies": [
+        "process.dt",
+        "process.sensor"
+      ],
+      "description": "Six-hour causal process mean",
+      "id": "op.base_mean6h",
+      "knowledge_source": "derived_from_declared_schema",
+      "unit": null,
+      "version": "1.0.0"
+    },
+    "op.base_sensor_age": {
+      "causal": true,
+      "dependencies": [
+        "process.dt"
+      ],
+      "description": "Age of latest process observation at forecast origin",
+      "id": "op.base_sensor_age",
+      "knowledge_source": "derived_from_declared_schema",
+      "unit": "minutes",
+      "version": "1.0.0"
+    },
+    "op.gas_ratio": {
+      "causal": true,
+      "dependencies": [
+        "H2",
+        "CO2"
+      ],
+      "description": "H2/CO2 concentration ratio",
+      "id": "op.gas_ratio",
+      "knowledge_source": "derived ratio; predictive value unvalidated",
+      "unit": "dimensionless",
+      "version": "2.0.0"
+    },
+    "op.label_history": {
+      "causal": true,
+      "dependencies": [
+        "label.dt",
+        "label.Si",
+        "label_release_lag"
+      ],
+      "description": "Released-label history only; target release must be <= forecast origin",
+      "id": "op.label_history",
+      "knowledge_source": "derived_from_declared_schema",
+      "unit": "percent",
+      "version": "2.0.0"
+    },
+    "op.oxygen_ratio": {
+      "causal": true,
+      "dependencies": [
+        "Fo",
+        "Fb"
+      ],
+      "description": "Fo/(60*Fb), converting m3/h to m3/min",
+      "id": "op.oxygen_ratio",
+      "knowledge_source": "declared units; predictive value unvalidated",
+      "unit": "dimensionless",
+      "version": "2.0.0"
+    },
+    "op.pressure_balance": {
+      "causal": true,
+      "dependencies": [
+        "dP",
+        "dPu",
+        "dPl"
+      ],
+      "description": "dP minus dPu and dPl; constraint hypothesis from declared sensor semantics",
+      "id": "op.pressure_balance",
+      "knowledge_source": "Mendeley data dictionary; physical relation unvalidated",
+      "unit": "kgf_per_cm2",
+      "version": "2.0.0"
+    },
+    "op.sensor_diff": {
+      "causal": true,
+      "dependencies": [
+        "process.dt",
+        "process.sensor"
+      ],
+      "description": "Current minus lagged process value",
+      "id": "op.sensor_diff",
+      "knowledge_source": "derived_from_declared_schema",
+      "unit": null,
+      "version": "2.0.0"
+    },
+    "op.sensor_lag": {
+      "causal": true,
+      "dependencies": [
+        "process.dt",
+        "process.sensor"
+      ],
+      "description": "Last observation at or before origin minus lag; stale values rejected",
+      "id": "op.sensor_lag",
+      "knowledge_source": "derived_from_declared_schema",
+      "unit": null,
+      "version": "2.0.0"
+    },
+    "op.sensor_window": {
+      "causal": true,
+      "dependencies": [
+        "process.dt",
+        "process.sensor"
+      ],
+      "description": "Causal trailing mean/std; minimum coverage enforced",
+      "id": "op.sensor_window",
+      "knowledge_source": "derived_from_declared_schema",
+      "unit": null,
+      "version": "2.0.0"
+    },
+    "op.temperature_spread": {
+      "causal": true,
+      "dependencies": [
+        "Tt1:Tt4",
+        "Tp1:Tp10"
+      ],
+      "description": "Across-sensor temperature range and mean",
+      "id": "op.temperature_spread",
+      "knowledge_source": "sensor grouping hypothesis",
+      "unit": "degC",
+      "version": "2.0.0"
+    }
+  },
+  "version": "2.0.0"
+}

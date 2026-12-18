@@ -1,0 +1,3019 @@
+{
+  "static": {
+    "models": {
+      "persistence": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Latest released Si label as a point forecast.",
+        "feature_set": "any",
+        "input_schema": {
+          "feature_set": "any",
+          "required_features": [
+            "last_si"
+          ]
+        },
+        "missing_tolerance": "requires_last_released_label",
+        "model_id": "persistence",
+        "model_type": "causal_persistence",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {},
+        "required_features": [
+          "last_si"
+        ],
+        "runtime": [
+          "python",
+          "numpy"
+        ],
+        "runtime_requirements": [
+          "python",
+          "numpy"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "pls": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "PLS regression after train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "pls",
+        "model_type": "partial_least_squares",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "n_components": 8,
+          "scale": false
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "random_forest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Random forest with train-only median imputation.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "random_forest",
+        "model_type": "ensemble_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "max_depth": 12,
+          "max_features": 0.8,
+          "min_samples_leaf": 5,
+          "n_estimators": 100,
+          "n_jobs": 2
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "ridge": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Ridge regression with train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "ridge",
+        "model_type": "linear_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "alpha": 1.0
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "svr": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "RBF SVR with train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "svr",
+        "model_type": "support_vector_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "C": 1.0,
+          "cache_size": 512,
+          "epsilon": 0.05,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      }
+    },
+    "operators": {
+      "op.causal_asof_join": {
+        "category": "temporal_alignment",
+        "constraints": [
+          "no_future_data",
+          "timestamp_sort_required"
+        ],
+        "dependencies": [],
+        "failure_policy": "reject_invalid_timestamps_or_insufficient_history",
+        "input_schema": [
+          "process_data",
+          "label_data",
+          "forecast_origin",
+          "sensor_delay_minutes",
+          "label_release_lag_minutes"
+        ],
+        "inputs": [
+          "process_data",
+          "label_data",
+          "forecast_origin",
+          "sensor_delay_minutes",
+          "label_release_lag_minutes"
+        ],
+        "operator_id": "op.causal_asof_join",
+        "output_schema": [
+          "latest_sensor_row",
+          "released_label_history"
+        ],
+        "outputs": [
+          "latest_sensor_row",
+          "released_label_history"
+        ],
+        "version": "1.0.0"
+      },
+      "op.label_history": {
+        "category": "feature_engineering",
+        "constraints": [
+          "released_labels_only"
+        ],
+        "dependencies": [
+          "op.causal_asof_join"
+        ],
+        "failure_policy": "skip_if_released_label_history_insufficient",
+        "input_schema": [
+          "released_label_history",
+          "forecast_origin"
+        ],
+        "inputs": [
+          "released_label_history",
+          "forecast_origin"
+        ],
+        "operator_id": "op.label_history",
+        "output_schema": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h"
+        ],
+        "outputs": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h"
+        ],
+        "version": "1.0.0"
+      },
+      "op.median_imputation": {
+        "category": "preprocessing",
+        "constraints": [
+          "train_only_fit"
+        ],
+        "dependencies": [],
+        "failure_policy": "fit_on_training_only; reject_all_missing_feature",
+        "input_schema": [
+          "numeric_feature_matrix"
+        ],
+        "inputs": [
+          "numeric_feature_matrix"
+        ],
+        "operator_id": "op.median_imputation",
+        "output_schema": [
+          "numeric_feature_matrix"
+        ],
+        "outputs": [
+          "numeric_feature_matrix"
+        ],
+        "version": "1.0.0"
+      },
+      "op.output_validation": {
+        "category": "verification",
+        "constraints": [
+          "deterministic",
+          "no_llm_approval"
+        ],
+        "dependencies": [],
+        "failure_policy": "reject_nonfinite_or_wrong_shape",
+        "input_schema": [
+          "prediction_vector",
+          "target_schema"
+        ],
+        "inputs": [
+          "prediction_vector",
+          "target_schema"
+        ],
+        "operator_id": "op.output_validation",
+        "output_schema": [
+          "validity_report"
+        ],
+        "outputs": [
+          "validity_report"
+        ],
+        "version": "1.0.0"
+      },
+      "op.rolling_features": {
+        "category": "feature_engineering",
+        "constraints": [
+          "past_only",
+          "no_test_fitting"
+        ],
+        "dependencies": [
+          "op.causal_asof_join"
+        ],
+        "failure_policy": "skip_insufficient_sensor_history",
+        "input_schema": [
+          "process_data",
+          "forecast_origin",
+          "history_window_hours"
+        ],
+        "inputs": [
+          "process_data",
+          "forecast_origin",
+          "history_window_hours"
+        ],
+        "operator_id": "op.rolling_features",
+        "output_schema": [
+          "latest_sensor_features",
+          "mean6h_sensor_features",
+          "sensor_age_minutes"
+        ],
+        "outputs": [
+          "latest_sensor_features",
+          "mean6h_sensor_features",
+          "sensor_age_minutes"
+        ],
+        "version": "1.0.0"
+      },
+      "op.standard_scaling": {
+        "category": "preprocessing",
+        "constraints": [
+          "train_only_fit"
+        ],
+        "dependencies": [
+          "op.median_imputation"
+        ],
+        "failure_policy": "fit_on_training_only",
+        "input_schema": [
+          "numeric_feature_matrix"
+        ],
+        "inputs": [
+          "numeric_feature_matrix"
+        ],
+        "operator_id": "op.standard_scaling",
+        "output_schema": [
+          "numeric_feature_matrix"
+        ],
+        "outputs": [
+          "numeric_feature_matrix"
+        ],
+        "version": "1.0.0"
+      }
+    }
+  },
+  "trained_model_cards": [
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 0,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_0/persistence.joblib",
+        "sha256": "117872d82b4998e03717862af7731d55f238ee2f658fc7bcd3b7609343fe2736"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 6.687899985990953e-05,
+          "model_id": "persistence",
+          "monthly_test": [
+            {
+              "bias": 0.0005904059040590415,
+              "mae": 0.09306273062730627,
+              "month": "2015-10",
+              "n": 271,
+              "r2": -0.4907488316475357,
+              "rmse": 0.12135763378029735
+            },
+            {
+              "bias": -0.0003217158176943692,
+              "mae": 0.10064343163538873,
+              "month": "2015-11",
+              "n": 373,
+              "r2": -0.5161933739755795,
+              "rmse": 0.1510321947817412
+            },
+            {
+              "bias": -5.102040816326606e-05,
+              "mae": 0.09505102040816328,
+              "month": "2015-12",
+              "n": 392,
+              "r2": -0.1737232260552719,
+              "rmse": 0.12878949760705471
+            },
+            {
+              "bias": 0.006394052044609666,
+              "mae": 0.20698884758364314,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.2176404474628052,
+              "rmse": 0.408840049253502
+            },
+            {
+              "bias": 0.000419161676646706,
+              "mae": 0.11023952095808386,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.8225751042119791,
+              "rmse": 0.16433498721803613
+            },
+            {
+              "bias": 0.0005617977528089889,
+              "mae": 0.09449438202247191,
+              "month": "2016-03",
+              "n": 356,
+              "r2": -0.46810161897397284,
+              "rmse": 0.1285769126706273
+            },
+            {
+              "bias": 0.0003783783783783783,
+              "mae": 0.07962162162162162,
+              "month": "2016-04",
+              "n": 370,
+              "r2": -0.23179740617212818,
+              "rmse": 0.10541808655526326
+            },
+            {
+              "bias": -0.0016260162601625995,
+              "mae": 0.07089430894308944,
+              "month": "2016-05",
+              "n": 123,
+              "r2": -0.39356102827609285,
+              "rmse": 0.10515184529577068
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 8.330099990416784e-05,
+          "release_lag_minutes": 0,
+          "test": {
+            "bias": 0.0008118971061093246,
+            "mae": 0.10624598070739551,
+            "n": 2488,
+            "r2": 0.4065460843298816,
+            "rmse": 0.184118434901939
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.24619371196456813,
+            "ci_low": 0.12925128598089466,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": 0.00014469453376205797,
+            "mae": 0.0859887459807074,
+            "n": 2488,
+            "r2": -0.3010402183883858,
+            "rmse": 0.12038590147235638
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Latest released Si label as a point forecast.",
+        "feature_set": "any",
+        "input_schema": {
+          "feature_set": "any",
+          "required_features": [
+            "last_si"
+          ]
+        },
+        "missing_tolerance": "requires_last_released_label",
+        "model_id": "persistence",
+        "model_type": "causal_persistence",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {},
+        "required_features": [
+          "last_si"
+        ],
+        "runtime": [
+          "python",
+          "numpy"
+        ],
+        "runtime_requirements": [
+          "python",
+          "numpy"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "persistence",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 0,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_0/ridge.joblib",
+        "sha256": "482a883a6e70ce0174a06761ce520089f02b1d4230c0d1f42bb227f12f3b1e20"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 0.046071880999988934,
+          "model_id": "ridge",
+          "monthly_test": [
+            {
+              "bias": -0.012042624225728115,
+              "mae": 0.0741187899081664,
+              "month": "2015-10",
+              "n": 271,
+              "r2": 0.03740262749513523,
+              "rmse": 0.09751854146857175
+            },
+            {
+              "bias": -0.010980781046163957,
+              "mae": 0.09279855284796146,
+              "month": "2015-11",
+              "n": 373,
+              "r2": -0.2558623397249882,
+              "rmse": 0.13745585861058637
+            },
+            {
+              "bias": -0.0025350055717092996,
+              "mae": 0.08794128175871166,
+              "month": "2015-12",
+              "n": 392,
+              "r2": 0.008176031331369793,
+              "rmse": 0.1183899669779778
+            },
+            {
+              "bias": -0.013820644292882463,
+              "mae": 0.16987743398360566,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.48930153234327534,
+              "rmse": 0.33031820853946026
+            },
+            {
+              "bias": -0.0226651264743121,
+              "mae": 0.09450994183881652,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.8448664430018706,
+              "rmse": 0.1536652373665999
+            },
+            {
+              "bias": -0.024801808418206818,
+              "mae": 0.08487896189426483,
+              "month": "2016-03",
+              "n": 356,
+              "r2": -0.14583611555087517,
+              "rmse": 0.11359159244923223
+            },
+            {
+              "bias": 0.01654357937749044,
+              "mae": 0.0689005688501996,
+              "month": "2016-04",
+              "n": 370,
+              "r2": 0.150429019695988,
+              "rmse": 0.0875478169321832
+            },
+            {
+              "bias": 0.018571344647137167,
+              "mae": 0.060912843652236155,
+              "month": "2016-05",
+              "n": 123,
+              "r2": 0.06974936131491394,
+              "rmse": 0.08591201211812576
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 0.004528977000063605,
+          "release_lag_minutes": 0,
+          "test": {
+            "bias": -0.00806473242456569,
+            "mae": 0.09229854731540575,
+            "n": 2488,
+            "r2": 0.5729436428359975,
+            "rmse": 0.1561875348040696
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.20636300143091804,
+            "ci_low": 0.1170919808871823,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": -0.0017928326040357462,
+            "mae": 0.07082671264913629,
+            "n": 2488,
+            "r2": 0.13919516852232583,
+            "rmse": 0.09792252785642971
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Ridge regression with train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "ridge",
+        "model_type": "linear_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "alpha": 1.0
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "ridge",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 0,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_0/pls.joblib",
+        "sha256": "1eba0a89b08ddf3ae3325b8d1a02554297af3ab5833fc741a10b27ef96d9f899"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 0.05506650200004515,
+          "model_id": "pls",
+          "monthly_test": [
+            {
+              "bias": -0.016776292181242606,
+              "mae": 0.07448482933987728,
+              "month": "2015-10",
+              "n": 271,
+              "r2": 0.013057172293317376,
+              "rmse": 0.09874403248337513
+            },
+            {
+              "bias": -0.005281809661309561,
+              "mae": 0.08512837450024473,
+              "month": "2015-11",
+              "n": 373,
+              "r2": -0.02403766921822581,
+              "rmse": 0.12412241091636536
+            },
+            {
+              "bias": -0.0009793053948065412,
+              "mae": 0.08120751150562916,
+              "month": "2015-12",
+              "n": 392,
+              "r2": 0.17608405316672604,
+              "rmse": 0.10790437512638656
+            },
+            {
+              "bias": -0.013673644655382802,
+              "mae": 0.1700420146599739,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.484389653479801,
+              "rmse": 0.33190290139923867
+            },
+            {
+              "bias": -0.01828722447445618,
+              "mae": 0.09220505772043887,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.8509292921857086,
+              "rmse": 0.1506325793387718
+            },
+            {
+              "bias": 0.0012259794558400281,
+              "mae": 0.07675658572817254,
+              "month": "2016-03",
+              "n": 356,
+              "r2": 0.029788058700446207,
+              "rmse": 0.1045245345901939
+            },
+            {
+              "bias": 0.009590012423936313,
+              "mae": 0.0676127319348165,
+              "month": "2016-04",
+              "n": 370,
+              "r2": 0.17182774066253137,
+              "rmse": 0.08643822219741018
+            },
+            {
+              "bias": 0.005922116206121153,
+              "mae": 0.0577498647043404,
+              "month": "2016-05",
+              "n": 123,
+              "r2": 0.11228639162985221,
+              "rmse": 0.0839248050240729
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 0.004428216000178509,
+          "release_lag_minutes": 0,
+          "test": {
+            "bias": -0.004812438790123524,
+            "mae": 0.08832584279172412,
+            "n": 2488,
+            "r2": 0.5941145076830036,
+            "rmse": 0.1522669115266161
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.20328489541415434,
+            "ci_low": 0.10835649832750466,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": -0.0037023048612229727,
+            "mae": 0.07086772719140876,
+            "n": 2488,
+            "r2": 0.13277592221310597,
+            "rmse": 0.0982869666142815
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "PLS regression after train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "pls",
+        "model_type": "partial_least_squares",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "n_components": 8,
+          "scale": false
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "pls",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 0,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_0/svr.joblib",
+        "sha256": "96137fdca37382aa0b5a244753c119a92aceacc4aea4cb783d26e40d75afdd61"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 4.489848054000049,
+          "model_id": "svr",
+          "monthly_test": [
+            {
+              "bias": -0.0259822057906074,
+              "mae": 0.07527410825866408,
+              "month": "2015-10",
+              "n": 271,
+              "r2": -0.023371493330984094,
+              "rmse": 0.10054987124890304
+            },
+            {
+              "bias": 0.024386878494687136,
+              "mae": 0.08937062072298958,
+              "month": "2015-11",
+              "n": 373,
+              "r2": 0.01943985802163206,
+              "rmse": 0.12145890301189786
+            },
+            {
+              "bias": -0.023259392035595204,
+              "mae": 0.08455248430061395,
+              "month": "2015-12",
+              "n": 392,
+              "r2": 0.0646319951658082,
+              "rmse": 0.11497114457663513
+            },
+            {
+              "bias": -0.15067564487156454,
+              "mae": 0.24294288719221852,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.07542704032172642,
+              "rmse": 0.44444787185832113
+            },
+            {
+              "bias": -0.06400064546813504,
+              "mae": 0.17586117808536728,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.1952707857168483,
+              "rmse": 0.3499835563537796
+            },
+            {
+              "bias": 0.10498142799763088,
+              "mae": 0.1440005814185675,
+              "month": "2016-03",
+              "n": 356,
+              "r2": -1.8583368593138565,
+              "rmse": 0.17940793172834849
+            },
+            {
+              "bias": -0.013250799767752989,
+              "mae": 0.0640816181557032,
+              "month": "2016-04",
+              "n": 370,
+              "r2": 0.2271195037442264,
+              "rmse": 0.08350291959582792
+            },
+            {
+              "bias": -0.0014076771866036355,
+              "mae": 0.06043609827950913,
+              "month": "2016-05",
+              "n": 123,
+              "r2": 0.08308141091969612,
+              "rmse": 0.08529415890327408
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 1.7244636289997288,
+          "release_lag_minutes": 0,
+          "test": {
+            "bias": -0.014739979769438041,
+            "mae": 0.1179165653697078,
+            "n": 2488,
+            "r2": 0.1387244412374824,
+            "rmse": 0.22180678970828965
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.318246349341223,
+            "ci_low": 0.12932762319844618,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": 0.0170227689252645,
+            "mae": 0.07839079514451522,
+            "n": 2488,
+            "r2": 0.06884105812037888,
+            "rmse": 0.10184557801260234
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "RBF SVR with train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "svr",
+        "model_type": "support_vector_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "C": 1.0,
+          "cache_size": 512,
+          "epsilon": 0.05,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "svr",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 0,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_0/random_forest.joblib",
+        "sha256": "c47c393a9c16688375c74bb7de19385cb3546f3335eb6563a0d7c423be9ec710"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 15.177590300000247,
+          "model_id": "random_forest",
+          "monthly_test": [
+            {
+              "bias": -0.014194818695080299,
+              "mae": 0.0704469813942693,
+              "month": "2015-10",
+              "n": 271,
+              "r2": 0.0998118415584427,
+              "rmse": 0.09430430288978951
+            },
+            {
+              "bias": -0.0060090932246406655,
+              "mae": 0.08051976449424741,
+              "month": "2015-11",
+              "n": 373,
+              "r2": 0.06285524767068296,
+              "rmse": 0.11873959825371407
+            },
+            {
+              "bias": 0.0017242261714845097,
+              "mae": 0.07747303263329237,
+              "month": "2015-12",
+              "n": 392,
+              "r2": 0.2320557375693073,
+              "rmse": 0.10417474588272528
+            },
+            {
+              "bias": -0.0050536045568902255,
+              "mae": 0.181129801693874,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.40020026787223895,
+              "rmse": 0.3579755548128358
+            },
+            {
+              "bias": -0.018736360061025636,
+              "mae": 0.09689542328751369,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.8255599803196156,
+              "rmse": 0.16294679376517296
+            },
+            {
+              "bias": 0.007695260135576318,
+              "mae": 0.0754119575053222,
+              "month": "2016-03",
+              "n": 356,
+              "r2": 0.08432130404893179,
+              "rmse": 0.10154451969193302
+            },
+            {
+              "bias": 0.010872816586433657,
+              "mae": 0.0661606385401126,
+              "month": "2016-04",
+              "n": 370,
+              "r2": 0.1774838588792983,
+              "rmse": 0.08614254553027788
+            },
+            {
+              "bias": 0.0007367429125655437,
+              "mae": 0.05607830953103508,
+              "month": "2016-05",
+              "n": 123,
+              "r2": 0.18211109706508544,
+              "rmse": 0.08055658740940613
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 0.049239420000048995,
+          "release_lag_minutes": 0,
+          "test": {
+            "bias": -0.002482548529996241,
+            "mae": 0.08794419057242252,
+            "n": 2488,
+            "r2": 0.5603922221186508,
+            "rmse": 0.1584661324205886
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.21815436278512093,
+            "ci_low": 0.10470450751628624,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": -0.0005102900350009268,
+            "mae": 0.06897791516119386,
+            "n": 2488,
+            "r2": 0.18054395848138194,
+            "rmse": 0.09554172957426801
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Random forest with train-only median imputation.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "random_forest",
+        "model_type": "ensemble_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "max_depth": 12,
+          "max_features": 0.8,
+          "min_samples_leaf": 5,
+          "n_estimators": 100,
+          "n_jobs": 2
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "random_forest",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 120,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_120/persistence.joblib",
+        "sha256": "948fbbfb4aa7548e50d6c4ec8a295fe6e143e563a5faf9ae24e0cfaf795ca544"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 6.333300007099751e-05,
+          "model_id": "persistence",
+          "monthly_test": [
+            {
+              "bias": 0.002509225092250924,
+              "mae": 0.09756457564575646,
+              "month": "2015-10",
+              "n": 271,
+              "r2": -0.6249879402099039,
+              "rmse": 0.12670388525513093
+            },
+            {
+              "bias": 0.0005898123324396788,
+              "mae": 0.11297587131367293,
+              "month": "2015-11",
+              "n": 373,
+              "r2": -0.6712270154779476,
+              "rmse": 0.15856595958424996
+            },
+            {
+              "bias": -0.0035204081632653037,
+              "mae": 0.10464285714285715,
+              "month": "2015-12",
+              "n": 392,
+              "r2": -0.48172177547014483,
+              "rmse": 0.14470413164207066
+            },
+            {
+              "bias": 0.005873605947955399,
+              "mae": 0.2307806691449814,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.1279786608936363,
+              "rmse": 0.43163215786431186
+            },
+            {
+              "bias": 0.005149700598802395,
+              "mae": 0.11730538922155691,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.8010795469927829,
+              "rmse": 0.17400529966462874
+            },
+            {
+              "bias": 0.0021067415730337074,
+              "mae": 0.10008426966292133,
+              "month": "2016-03",
+              "n": 356,
+              "r2": -0.6235327058640199,
+              "rmse": 0.1352120681403347
+            },
+            {
+              "bias": 0.0013783783783783779,
+              "mae": 0.09240540540540541,
+              "month": "2016-04",
+              "n": 370,
+              "r2": -0.5787965149734253,
+              "rmse": 0.11934619186850291
+            },
+            {
+              "bias": -0.0040650406504065045,
+              "mae": 0.07853658536585366,
+              "month": "2016-05",
+              "n": 123,
+              "r2": -0.6034149242988456,
+              "rmse": 0.11279162743533847
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 8.093099995676312e-05,
+          "release_lag_minutes": 120,
+          "test": {
+            "bias": 0.0014389067524115766,
+            "mae": 0.1166961414790997,
+            "n": 2488,
+            "r2": 0.32796791173493367,
+            "rmse": 0.195929026128705
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.2597690110628913,
+            "ci_low": 0.13817263647424072,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": 0.0006310289389067518,
+            "mae": 0.10006028938906752,
+            "n": 2488,
+            "r2": -0.6442185316923346,
+            "rmse": 0.1353349720596248
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Latest released Si label as a point forecast.",
+        "feature_set": "any",
+        "input_schema": {
+          "feature_set": "any",
+          "required_features": [
+            "last_si"
+          ]
+        },
+        "missing_tolerance": "requires_last_released_label",
+        "model_id": "persistence",
+        "model_type": "causal_persistence",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {},
+        "required_features": [
+          "last_si"
+        ],
+        "runtime": [
+          "python",
+          "numpy"
+        ],
+        "runtime_requirements": [
+          "python",
+          "numpy"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "persistence",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 120,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_120/ridge.joblib",
+        "sha256": "62465c6f43198cd644c99aebd00b20425782191f9c6c49c7752409f4135f3060"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 0.040012016000218864,
+          "model_id": "ridge",
+          "monthly_test": [
+            {
+              "bias": -0.024667498876058402,
+              "mae": 0.07410090856005917,
+              "month": "2015-10",
+              "n": 271,
+              "r2": 0.014311771938493867,
+              "rmse": 0.09868125092195934
+            },
+            {
+              "bias": -0.019807771083434428,
+              "mae": 0.09941722293052746,
+              "month": "2015-11",
+              "n": 373,
+              "r2": -0.47893839116754866,
+              "rmse": 0.14916511859927442
+            },
+            {
+              "bias": -0.009960042736192632,
+              "mae": 0.09332756582798438,
+              "month": "2015-12",
+              "n": 392,
+              "r2": -0.26697591478825955,
+              "rmse": 0.13380790751325086
+            },
+            {
+              "bias": -0.03379330760649088,
+              "mae": 0.17855367261219804,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.475112905379679,
+              "rmse": 0.3348753531263429
+            },
+            {
+              "bias": -0.04543054519689499,
+              "mae": 0.10812530083254582,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.7886633624910229,
+              "rmse": 0.17935362242233505
+            },
+            {
+              "bias": -0.04994032923189897,
+              "mae": 0.1015911708392899,
+              "month": "2016-03",
+              "n": 356,
+              "r2": -0.4987363477483926,
+              "rmse": 0.12991148725771262
+            },
+            {
+              "bias": 0.017178813011775824,
+              "mae": 0.07225130578742965,
+              "month": "2016-04",
+              "n": 370,
+              "r2": 0.03257568482976747,
+              "rmse": 0.09342303797981538
+            },
+            {
+              "bias": 0.020611366418876127,
+              "mae": 0.06376485397066702,
+              "month": "2016-05",
+              "n": 123,
+              "r2": 0.01948490953068549,
+              "rmse": 0.08820253011923954
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 0.004151928000283078,
+          "release_lag_minutes": 120,
+          "test": {
+            "bias": -0.020550292494656976,
+            "mae": 0.09993395562166899,
+            "n": 2488,
+            "r2": 0.5140656584620739,
+            "rmse": 0.1666067416006111
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.21624777253196426,
+            "ci_low": 0.12614543394893818,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": -0.004264613269323309,
+            "mae": 0.07522108918186632,
+            "n": 2488,
+            "r2": 0.07821682867028312,
+            "rmse": 0.10133154299575509
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Ridge regression with train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "ridge",
+        "model_type": "linear_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "alpha": 1.0
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "ridge",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 120,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_120/pls.joblib",
+        "sha256": "4039e6848b7a79e3cd228fc56c1fc730c079806076cde9e8acafa54d8ae72360"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 0.05594686199992793,
+          "model_id": "pls",
+          "monthly_test": [
+            {
+              "bias": -0.0292099924644792,
+              "mae": 0.07529392411134149,
+              "month": "2015-10",
+              "n": 271,
+              "r2": -0.014345681836836155,
+              "rmse": 0.10010548026979676
+            },
+            {
+              "bias": -0.008199356381320704,
+              "mae": 0.08964192496046987,
+              "month": "2015-11",
+              "n": 373,
+              "r2": -0.03917341684979436,
+              "rmse": 0.125036339387003
+            },
+            {
+              "bias": -0.007013568912955532,
+              "mae": 0.08334562221315582,
+              "month": "2015-12",
+              "n": 392,
+              "r2": 0.0637392449085924,
+              "rmse": 0.11502599787451069
+            },
+            {
+              "bias": -0.031724466766697844,
+              "mae": 0.17590550574914,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.47858409552057657,
+              "rmse": 0.3337662153294457
+            },
+            {
+              "bias": -0.036712054650470206,
+              "mae": 0.10035112341565035,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.8060681392814133,
+              "rmse": 0.17180956496203748
+            },
+            {
+              "bias": -0.011516834018557376,
+              "mae": 0.07688227489655121,
+              "month": "2016-03",
+              "n": 356,
+              "r2": 0.03417055624425347,
+              "rmse": 0.10428819603399696
+            },
+            {
+              "bias": 0.008763131478166968,
+              "mae": 0.07038433595026011,
+              "month": "2016-04",
+              "n": 370,
+              "r2": 0.07733387239001122,
+              "rmse": 0.09123632322223704
+            },
+            {
+              "bias": 0.004925028057429975,
+              "mae": 0.05911641385861291,
+              "month": "2016-05",
+              "n": 123,
+              "r2": 0.10026433858675587,
+              "rmse": 0.08449117880130272
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 0.004175574999862874,
+          "release_lag_minutes": 120,
+          "test": {
+            "bias": -0.013975542816762292,
+            "mae": 0.09165275108067107,
+            "n": 2488,
+            "r2": 0.5680482103802322,
+            "rmse": 0.1570801884054057
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.20692199702914288,
+            "ci_low": 0.10874508802117776,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": -0.004972464528514089,
+            "mae": 0.07529976606836349,
+            "n": 2488,
+            "r2": 0.07864883572866899,
+            "rmse": 0.1013077949639875
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "PLS regression after train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "pls",
+        "model_type": "partial_least_squares",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "n_components": 8,
+          "scale": false
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "pls",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 120,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_120/svr.joblib",
+        "sha256": "54869743c8f40fb3653b8661f8ddc1385ad40aea1c0ec5d5a83f24313420c05a"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 4.55952338599991,
+          "model_id": "svr",
+          "monthly_test": [
+            {
+              "bias": -0.029656137431167406,
+              "mae": 0.07850151915075262,
+              "month": "2015-10",
+              "n": 271,
+              "r2": -0.10754891412099865,
+              "rmse": 0.10460352478193534
+            },
+            {
+              "bias": 0.028389287974128683,
+              "mae": 0.09345270925314664,
+              "month": "2015-11",
+              "n": 373,
+              "r2": -0.06867538049862043,
+              "rmse": 0.12679879857936066
+            },
+            {
+              "bias": -0.0067912124735534625,
+              "mae": 0.09140000373664706,
+              "month": "2015-12",
+              "n": 392,
+              "r2": -0.033946118176816364,
+              "rmse": 0.12087780170216794
+            },
+            {
+              "bias": -0.14615169138993425,
+              "mae": 0.24257136581908773,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.07564536089914775,
+              "rmse": 0.4443953947423957
+            },
+            {
+              "bias": -0.048170525657626126,
+              "mae": 0.18124999595849586,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.17450451709072057,
+              "rmse": 0.35447050708655625
+            },
+            {
+              "bias": 0.11647086030282654,
+              "mae": 0.15211696163291422,
+              "month": "2016-03",
+              "n": 356,
+              "r2": -2.1347559784071675,
+              "rmse": 0.18788270505058421
+            },
+            {
+              "bias": -0.005754964535144675,
+              "mae": 0.06869373045341272,
+              "month": "2016-04",
+              "n": 370,
+              "r2": 0.10801887977787661,
+              "rmse": 0.08970637709793328
+            },
+            {
+              "bias": 0.033342772731127276,
+              "mae": 0.07362386313779963,
+              "month": "2016-05",
+              "n": 123,
+              "r2": -0.16005620743120907,
+              "rmse": 0.09593860921001975
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 1.7998802520000936,
+          "release_lag_minutes": 120,
+          "test": {
+            "bias": -0.0048545314457143895,
+            "mae": 0.1231414081738525,
+            "n": 2488,
+            "r2": 0.1102129621830168,
+            "rmse": 0.2254482206832493
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.32201887493719183,
+            "ci_low": 0.13423544851154684,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": 0.030608262695846544,
+            "mae": 0.08762620085425335,
+            "n": 2488,
+            "r2": -0.1320918203645518,
+            "rmse": 0.11229776026224657
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "RBF SVR with train-only median imputation and standard scaling.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "svr",
+        "model_type": "support_vector_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "C": 1.0,
+          "cache_size": 512,
+          "epsilon": 0.05,
+          "gamma": "scale",
+          "kernel": "rbf"
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "svr",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "applicability_domain": {
+        "cross_device_validated": false,
+        "dataset_id": "mendeley_blast_furnace",
+        "horizon_minutes": 60,
+        "missing_factor_validated": false,
+        "online_deployment_allowed": false,
+        "release_lag_is_assumption": true,
+        "release_lag_minutes": 120,
+        "target": "hot_metal_si",
+        "target_unit": "percent"
+      },
+      "artifact": {
+        "path": "/home/user/agentic_soft_sensing/artifacts/phase1/lag_120/random_forest.joblib",
+        "sha256": "f7c6bc6540e82997aa612ec7d74fb9b8d734e96295b11bdc104670667ad596c8"
+      },
+      "evaluation_history": [
+        {
+          "fit_seconds": 15.027674558000399,
+          "model_id": "random_forest",
+          "monthly_test": [
+            {
+              "bias": -0.021950104479989196,
+              "mae": 0.0706856755237515,
+              "month": "2015-10",
+              "n": 271,
+              "r2": 0.11139158606585886,
+              "rmse": 0.09369578879978831
+            },
+            {
+              "bias": -0.006531662711349991,
+              "mae": 0.08425371846107128,
+              "month": "2015-11",
+              "n": 373,
+              "r2": 0.08388080620081095,
+              "rmse": 0.11740003529765201
+            },
+            {
+              "bias": 0.006202459910494073,
+              "mae": 0.0839674345995082,
+              "month": "2015-12",
+              "n": 392,
+              "r2": 0.10054556250568247,
+              "rmse": 0.11274237624881914
+            },
+            {
+              "bias": 0.000254358199320402,
+              "mae": 0.2294105139339322,
+              "month": "2016-01",
+              "n": 269,
+              "r2": 0.0012923392948948065,
+              "rmse": 0.4619228304702283
+            },
+            {
+              "bias": -0.027342438945995206,
+              "mae": 0.10811237028942257,
+              "month": "2016-02",
+              "n": 334,
+              "r2": 0.763489931731853,
+              "rmse": 0.18973505288466264
+            },
+            {
+              "bias": 0.002692020978444766,
+              "mae": 0.07317936540856167,
+              "month": "2016-03",
+              "n": 356,
+              "r2": 0.10569091157676735,
+              "rmse": 0.10035262954777299
+            },
+            {
+              "bias": 0.008947651564674142,
+              "mae": 0.06873945313757315,
+              "month": "2016-04",
+              "n": 370,
+              "r2": 0.12641025357231306,
+              "rmse": 0.08877675171449606
+            },
+            {
+              "bias": -0.005224905489546393,
+              "mae": 0.05599582246115848,
+              "month": "2016-05",
+              "n": 123,
+              "r2": 0.1798488677364274,
+              "rmse": 0.08066791770965964
+            }
+          ],
+          "output_gate": {
+            "test": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            },
+            "validation": {
+              "accepted": true,
+              "action": "accept_output",
+              "reasons": []
+            }
+          },
+          "predict_seconds": 0.048854514000140625,
+          "release_lag_minutes": 120,
+          "test": {
+            "bias": -0.0045783960212221015,
+            "mae": 0.09633906239947382,
+            "n": 2488,
+            "r2": 0.37218664189843864,
+            "rmse": 0.18937343232647386
+          },
+          "test_rmse_block_bootstrap": {
+            "blocks": 31,
+            "ci_high": 0.2752767097917836,
+            "ci_low": 0.10550728116603365,
+            "resamples": 200
+          },
+          "validation": {
+            "bias": -0.0010989916532317477,
+            "mae": 0.07045570607931531,
+            "n": 2488,
+            "r2": 0.18551699998095195,
+            "rmse": 0.09525138084363317
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "evidence": {
+        "config_sha256": "5039f7f2b1380e2debb0a4028592d30f4d6a1ec20a8a1ee8cc0acc526a82c5ff",
+        "data_sha256": "c526e76f621a91131b102a6cabedc8a74950607fb93eeadddbf4c2a81a8d0142",
+        "seed": 42
+      },
+      "manifest": {
+        "constraints": [
+          "no_future_labels",
+          "temporal_split",
+          "no_online_deployment"
+        ],
+        "description": "Random forest with train-only median imputation.",
+        "feature_set": "mendeley_v1",
+        "input_schema": {
+          "feature_set": "mendeley_v1",
+          "required_features": [
+            "last_si",
+            "si_mean_3",
+            "si_age_minutes",
+            "released_label_count_24h",
+            "sensor_age_minutes",
+            "latest__Fb",
+            "latest__Ph",
+            "latest__Pc",
+            "latest__Tc",
+            "latest__Fo",
+            "latest__dP",
+            "latest__dPu",
+            "latest__dPl",
+            "latest__Pt",
+            "latest__Th",
+            "latest__CO2",
+            "latest__H2",
+            "latest__Tt1",
+            "latest__Tt2",
+            "latest__Tt3",
+            "latest__Tt4",
+            "latest__Tp1",
+            "latest__Tp2",
+            "latest__Tp3",
+            "latest__Tp4",
+            "latest__Tp5",
+            "latest__Tp6",
+            "latest__Tp7",
+            "latest__Tp8",
+            "latest__Tp9",
+            "latest__Tp10",
+            "latest__R",
+            "mean6h__Fb",
+            "mean6h__Ph",
+            "mean6h__Pc",
+            "mean6h__Tc",
+            "mean6h__Fo",
+            "mean6h__dP",
+            "mean6h__dPu",
+            "mean6h__dPl",
+            "mean6h__Pt",
+            "mean6h__Th",
+            "mean6h__CO2",
+            "mean6h__H2",
+            "mean6h__Tt1",
+            "mean6h__Tt2",
+            "mean6h__Tt3",
+            "mean6h__Tt4",
+            "mean6h__Tp1",
+            "mean6h__Tp2",
+            "mean6h__Tp3",
+            "mean6h__Tp4",
+            "mean6h__Tp5",
+            "mean6h__Tp6",
+            "mean6h__Tp7",
+            "mean6h__Tp8",
+            "mean6h__Tp9",
+            "mean6h__Tp10",
+            "mean6h__R"
+          ]
+        },
+        "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+        "model_id": "random_forest",
+        "model_type": "ensemble_regression",
+        "output_schema": {
+          "name": "hot_metal_si",
+          "type": "float",
+          "unit": "percent"
+        },
+        "parameters": {
+          "max_depth": 12,
+          "max_features": 0.8,
+          "min_samples_leaf": 5,
+          "n_estimators": 100,
+          "n_jobs": 2
+        },
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes"
+        ],
+        "runtime": [
+          "python",
+          "scikit-learn"
+        ],
+        "runtime_requirements": [
+          "python",
+          "scikit-learn"
+        ],
+        "supported_horizons_minutes": [
+          60
+        ],
+        "target": "hot_metal_si",
+        "target_unit": "percent",
+        "transfer_capability": "not_evaluated",
+        "uncertainty_capability": "point_only",
+        "version": "1.0.0"
+      },
+      "model_id": "random_forest",
+      "training_domain": {
+        "asset_id": "evraz_zsmk_blast_furnace",
+        "dataset_id": "mendeley_blast_furnace",
+        "end": "2015-04-03 22:20:00",
+        "feature_hash": "9a9f3fb138613076ab9bc3c7177d6db94a299cd19dd097f002be292447e7a056",
+        "feature_set": "mendeley_v1",
+        "rows": 11609,
+        "start": "2013-01-01 07:50:00"
+      },
+      "version": "1.0.0"
+    }
+  ]
+}

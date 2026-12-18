@@ -1,0 +1,980 @@
+{
+  "events": [
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-05-25 20:25:00",
+      "candidate": "F1_residual_ridge",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.07339802097319292
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "lag6h__Tt2",
+        "mean12h__Tt3",
+        "mean12h__Tt4",
+        "lag6h__Tt1",
+        "lag6h__Tt3",
+        "lag6h__Tt4",
+        "lag3h__Tt2",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold1:F1_residual_ridge",
+      "reasons": [
+        "validation_margin_not_met"
+      ],
+      "updated_at": "2026-12-16T05:46:51.633349+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-05-25 20:25:00",
+      "candidate": "F1_residual_pls",
+      "decision": "accepted",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.07305630393630357
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "lag6h__Tt2",
+        "mean12h__Tt3",
+        "mean12h__Tt4",
+        "lag6h__Tt1",
+        "lag6h__Tt3",
+        "lag6h__Tt4",
+        "lag3h__Tt2",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold1:F1_residual_pls",
+      "reasons": [
+        "margin_and_block_wins_met"
+      ],
+      "updated_at": "2026-12-16T05:46:51.633584+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-05-25 20:25:00",
+      "candidate": "F0_raw_rank_ridge",
+      "decision": "accepted",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.07287566392168371
+      },
+      "features": [
+        "si_mean_6",
+        "si_lag2",
+        "si_lag3",
+        "mean3h__Fb",
+        "mean3h__Tt1",
+        "mean3h__Tt4",
+        "lag1h__Fb",
+        "si_trend_3",
+        "lag1h__Tt1",
+        "mean3h__Tt2",
+        "lag1h__Tt4",
+        "mean12h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold1:F0_raw_rank_ridge",
+      "reasons": [
+        "margin_and_block_wins_met"
+      ],
+      "updated_at": "2026-12-16T05:46:51.633706+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-05-25 20:25:00",
+      "candidate": "F2_hybrid_w25",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.07404628255532741
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "lag6h__Tt2",
+        "mean12h__Tt3",
+        "mean12h__Tt4",
+        "lag6h__Tt1",
+        "lag6h__Tt3",
+        "lag6h__Tt4",
+        "lag3h__Tt2",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold1:F2_hybrid_w25",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:46:51.633816+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-05-25 20:25:00",
+      "candidate": "F2_hybrid_w50",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.07482596975107547
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "lag6h__Tt2",
+        "mean12h__Tt3",
+        "mean12h__Tt4",
+        "lag6h__Tt1",
+        "lag6h__Tt3",
+        "lag6h__Tt4",
+        "lag3h__Tt2",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold1:F2_hybrid_w50",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:46:51.633910+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-05-25 20:25:00",
+      "candidate": "F2_hybrid_w75",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.07586095705449314
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "lag6h__Tt2",
+        "mean12h__Tt3",
+        "mean12h__Tt4",
+        "lag6h__Tt1",
+        "lag6h__Tt3",
+        "lag6h__Tt4",
+        "lag3h__Tt2",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold1:F2_hybrid_w75",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:46:51.634010+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-05-25 20:25:00",
+      "candidate": "F2_hybrid_w100",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.0771409691951544
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "lag6h__Tt2",
+        "mean12h__Tt3",
+        "mean12h__Tt4",
+        "lag6h__Tt1",
+        "lag6h__Tt3",
+        "lag6h__Tt4",
+        "lag3h__Tt2",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold1:F2_hybrid_w100",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:46:51.634098+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-10-20 11:20:00",
+      "candidate": "F1_residual_ridge",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.17148105818484669
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag3h__Tp5",
+        "lag6h__Tp3",
+        "mean12h__Tp3",
+        "mean3h__Tp5",
+        "lag6h__Tp2",
+        "mean12h__Tp2",
+        "lag12h__Tp5",
+        "lag6h__Tp4",
+        "lag1h__Tp5"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold2:F1_residual_ridge",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:47:44.853070+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-10-20 11:20:00",
+      "candidate": "F1_residual_pls",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.17487866817544834
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag3h__Tp5",
+        "lag6h__Tp3",
+        "mean12h__Tp3",
+        "mean3h__Tp5",
+        "lag6h__Tp2",
+        "mean12h__Tp2",
+        "lag12h__Tp5",
+        "lag6h__Tp4",
+        "lag1h__Tp5"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold2:F1_residual_pls",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:47:44.853203+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-10-20 11:20:00",
+      "candidate": "F0_raw_rank_ridge",
+      "decision": "accepted",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.16420999401214542
+      },
+      "features": [
+        "si_mean_6",
+        "si_lag2",
+        "si_lag3",
+        "mean3h__Fb",
+        "lag1h__Fb",
+        "si_trend_3",
+        "mean3h__Tt1",
+        "lag1h__Tt1",
+        "mean3h__Tt4",
+        "lag3h__Tt1",
+        "mean12h__Tt1",
+        "lag1h__Tt4"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold2:F0_raw_rank_ridge",
+      "reasons": [
+        "margin_and_block_wins_met"
+      ],
+      "updated_at": "2026-12-16T05:47:44.853300+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-10-20 11:20:00",
+      "candidate": "F2_hybrid_w25",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.17291777879116943
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag3h__Tp5",
+        "lag6h__Tp3",
+        "mean12h__Tp3",
+        "mean3h__Tp5",
+        "lag6h__Tp2",
+        "mean12h__Tp2",
+        "lag12h__Tp5",
+        "lag6h__Tp4",
+        "lag1h__Tp5"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold2:F2_hybrid_w25",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:47:44.853393+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-10-20 11:20:00",
+      "candidate": "F2_hybrid_w50",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.17368802804801384
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag3h__Tp5",
+        "lag6h__Tp3",
+        "mean12h__Tp3",
+        "mean3h__Tp5",
+        "lag6h__Tp2",
+        "mean12h__Tp2",
+        "lag12h__Tp5",
+        "lag6h__Tp4",
+        "lag1h__Tp5"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold2:F2_hybrid_w50",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:47:44.853559+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-10-20 11:20:00",
+      "candidate": "F2_hybrid_w75",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.1745842468187019
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag3h__Tp5",
+        "lag6h__Tp3",
+        "mean12h__Tp3",
+        "mean3h__Tp5",
+        "lag6h__Tp2",
+        "mean12h__Tp2",
+        "lag12h__Tp5",
+        "lag6h__Tp4",
+        "lag1h__Tp5"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold2:F2_hybrid_w75",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:47:44.853699+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-10-20 11:20:00",
+      "candidate": "F2_hybrid_w100",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.17560450641202005
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag3h__Tp5",
+        "lag6h__Tp3",
+        "mean12h__Tp3",
+        "mean3h__Tp5",
+        "lag6h__Tp2",
+        "mean12h__Tp2",
+        "lag12h__Tp5",
+        "lag6h__Tp4",
+        "lag1h__Tp5"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold2:F2_hybrid_w100",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:47:44.853808+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_0",
+      "available_at": "2014-10-20 11:20:00",
+      "candidate": "F3_expanded_ridge",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.1713327790300844
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag3h__Tp5",
+        "lag6h__Tp3",
+        "mean12h__Tp3",
+        "mean3h__Tp5",
+        "lag6h__Tp2",
+        "mean12h__Tp2",
+        "lag12h__Tp5",
+        "lag6h__Tp4",
+        "lag1h__Tp5",
+        "lag3h__Fo",
+        "mean12h__Tp4",
+        "lag3h__Tp3",
+        "lag12h__Tp2",
+        "lag3h__Tp2",
+        "lag3h__Tp4",
+        "mean12h__Tt2",
+        "lag6h__Tt2",
+        "mean12h__Tt3",
+        "lag6h__Tt3",
+        "lag3h__Tt2",
+        "lag6h__Tt1"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_0:fold2:F3_expanded_ridge",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:47:44.853906+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-05-25 22:25:00",
+      "candidate": "F1_residual_ridge",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.08734680890857094
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean12h__Tt3",
+        "lag6h__Tt2",
+        "lag6h__Tt1",
+        "lag3h__Tt2",
+        "lag6h__Tt4",
+        "lag6h__Tt3",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold1:F1_residual_ridge",
+      "reasons": [
+        "validation_margin_not_met"
+      ],
+      "updated_at": "2026-12-16T05:48:32.600400+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-05-25 22:25:00",
+      "candidate": "F1_residual_pls",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.08685110561094843
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean12h__Tt3",
+        "lag6h__Tt2",
+        "lag6h__Tt1",
+        "lag3h__Tt2",
+        "lag6h__Tt4",
+        "lag6h__Tt3",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold1:F1_residual_pls",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:48:32.600533+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-05-25 22:25:00",
+      "candidate": "F0_raw_rank_ridge",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.08684100846517163
+      },
+      "features": [
+        "si_mean_6",
+        "si_lag2",
+        "si_lag3",
+        "mean3h__Fb",
+        "mean3h__Tt1",
+        "mean3h__Tt4",
+        "lag1h__Fb",
+        "lag1h__Tt1",
+        "mean3h__Tt2",
+        "lag1h__Tt4",
+        "mean12h__Tt1",
+        "mean12h__Tt4"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold1:F0_raw_rank_ridge",
+      "reasons": [
+        "validation_margin_not_met"
+      ],
+      "updated_at": "2026-12-16T05:48:32.600650+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-05-25 22:25:00",
+      "candidate": "F2_hybrid_w25",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.08784148324285744
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean12h__Tt3",
+        "lag6h__Tt2",
+        "lag6h__Tt1",
+        "lag3h__Tt2",
+        "lag6h__Tt4",
+        "lag6h__Tt3",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold1:F2_hybrid_w25",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:48:32.600750+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-05-25 22:25:00",
+      "candidate": "F2_hybrid_w50",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.08948295208284278
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean12h__Tt3",
+        "lag6h__Tt2",
+        "lag6h__Tt1",
+        "lag3h__Tt2",
+        "lag6h__Tt4",
+        "lag6h__Tt3",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold1:F2_hybrid_w50",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:48:32.600841+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-05-25 22:25:00",
+      "candidate": "F2_hybrid_w75",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.09162594406681025
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean12h__Tt3",
+        "lag6h__Tt2",
+        "lag6h__Tt1",
+        "lag3h__Tt2",
+        "lag6h__Tt4",
+        "lag6h__Tt3",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold1:F2_hybrid_w75",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:48:32.600929+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-05-25 22:25:00",
+      "candidate": "F2_hybrid_w100",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.09423625054259595
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean12h__Tt3",
+        "lag6h__Tt2",
+        "lag6h__Tt1",
+        "lag3h__Tt2",
+        "lag6h__Tt4",
+        "lag6h__Tt3",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold1:F2_hybrid_w100",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:48:32.601017+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-05-25 22:25:00",
+      "candidate": "F3_expanded_ridge",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_pls",
+        "validation_rmse": 0.08723802095212191
+      },
+      "features": [
+        "mean12h__Tt2",
+        "mean12h__Tt1",
+        "mean12h__Tt4",
+        "mean12h__Tt3",
+        "lag6h__Tt2",
+        "lag6h__Tt1",
+        "lag3h__Tt2",
+        "lag6h__Tt4",
+        "lag6h__Tt3",
+        "lag12h__Tt2",
+        "lag3h__Tt4",
+        "lag3h__Tt1",
+        "mean3h__dPu",
+        "lag12h__Tt1",
+        "lag1h__dPu",
+        "lag3h__Fo",
+        "lag3h__Tt3",
+        "lag3h__dPu",
+        "mean3h__Tt2",
+        "lag12h__Tt3",
+        "lag6h__Tp4",
+        "std12h__Tp1",
+        "lag12h__Tt4",
+        "mean12h__dPu"
+      ],
+      "fold": "fold1",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold1:F3_expanded_ridge",
+      "reasons": [
+        "validation_margin_not_met"
+      ],
+      "updated_at": "2026-12-16T05:48:32.601113+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-10-20 13:20:00",
+      "candidate": "F1_residual_ridge",
+      "decision": "accepted",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.2144042448010684
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag6h__Tp3",
+        "lag3h__Tp5",
+        "mean12h__Tp3",
+        "lag6h__Tp2",
+        "lag6h__Tp4",
+        "mean12h__Tp2",
+        "mean3h__Tp5",
+        "lag12h__Tp5",
+        "mean3h__H2"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold2:F1_residual_ridge",
+      "reasons": [
+        "margin_and_block_wins_met"
+      ],
+      "updated_at": "2026-12-16T05:49:26.586037+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-10-20 13:20:00",
+      "candidate": "F1_residual_pls",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.2203769777487769
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag6h__Tp3",
+        "lag3h__Tp5",
+        "mean12h__Tp3",
+        "lag6h__Tp2",
+        "lag6h__Tp4",
+        "mean12h__Tp2",
+        "mean3h__Tp5",
+        "lag12h__Tp5",
+        "mean3h__H2"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold2:F1_residual_pls",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:49:26.586182+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-10-20 13:20:00",
+      "candidate": "F0_raw_rank_ridge",
+      "decision": "accepted",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.21296884370219382
+      },
+      "features": [
+        "si_mean_6",
+        "si_lag2",
+        "si_lag3",
+        "mean3h__Fb",
+        "lag1h__Fb",
+        "mean3h__Tt1",
+        "lag1h__Tt1",
+        "mean3h__Tt4",
+        "lag3h__Tt1",
+        "mean12h__Tt1",
+        "lag1h__Tt4",
+        "mean12h__Tt4"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold2:F0_raw_rank_ridge",
+      "reasons": [
+        "margin_and_block_wins_met"
+      ],
+      "updated_at": "2026-12-16T05:49:26.586285+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-10-20 13:20:00",
+      "candidate": "F2_hybrid_w25",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.2219399696853249
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag6h__Tp3",
+        "lag3h__Tp5",
+        "mean12h__Tp3",
+        "lag6h__Tp2",
+        "lag6h__Tp4",
+        "mean12h__Tp2",
+        "mean3h__Tp5",
+        "lag12h__Tp5",
+        "mean3h__H2"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold2:F2_hybrid_w25",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:49:26.586382+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-10-20 13:20:00",
+      "candidate": "F2_hybrid_w50",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.22439060064145852
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag6h__Tp3",
+        "lag3h__Tp5",
+        "mean12h__Tp3",
+        "lag6h__Tp2",
+        "lag6h__Tp4",
+        "mean12h__Tp2",
+        "mean3h__Tp5",
+        "lag12h__Tp5",
+        "mean3h__H2"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold2:F2_hybrid_w50",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:49:26.586476+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-10-20 13:20:00",
+      "candidate": "F2_hybrid_w75",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.22711616577195612
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag6h__Tp3",
+        "lag3h__Tp5",
+        "mean12h__Tp3",
+        "lag6h__Tp2",
+        "lag6h__Tp4",
+        "mean12h__Tp2",
+        "mean3h__Tp5",
+        "lag12h__Tp5",
+        "mean3h__H2"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold2:F2_hybrid_w75",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:49:26.586598+00:00"
+    },
+    {
+      "asset_key": "mendeley_blast_furnace_lag_120",
+      "available_at": "2014-10-20 13:20:00",
+      "candidate": "F2_hybrid_w100",
+      "decision": "rejected",
+      "evidence": {
+        "fallback_id": "fixed_ridge",
+        "validation_rmse": 0.23010689568129705
+      },
+      "features": [
+        "peripheral_temperature_spread",
+        "lag6h__Tp5",
+        "mean12h__Tp5",
+        "lag6h__Tp3",
+        "lag3h__Tp5",
+        "mean12h__Tp3",
+        "lag6h__Tp2",
+        "lag6h__Tp4",
+        "mean12h__Tp2",
+        "mean3h__Tp5",
+        "lag12h__Tp5",
+        "mean3h__H2"
+      ],
+      "fold": "fold2",
+      "holdout_used": false,
+      "key": "mendeley_blast_furnace_lag_120:fold2:F2_hybrid_w100",
+      "reasons": [
+        "validation_margin_not_met",
+        "chronological_block_wins_not_met"
+      ],
+      "updated_at": "2026-12-16T05:49:26.586726+00:00"
+    }
+  ],
+  "version": "2.1.0-feedback"
+}

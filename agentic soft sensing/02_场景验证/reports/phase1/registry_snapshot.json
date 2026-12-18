@@ -1,0 +1,1405 @@
+{
+  "models": {
+    "persistence": {
+      "constraints": [
+        "no_future_labels",
+        "temporal_split",
+        "no_online_deployment"
+      ],
+      "description": "Latest released Si label as a point forecast.",
+      "feature_set": "any",
+      "input_schema": {
+        "feature_set": "any",
+        "required_features": [
+          "last_si"
+        ]
+      },
+      "missing_tolerance": "requires_last_released_label",
+      "model_id": "persistence",
+      "model_type": "causal_persistence",
+      "output_schema": {
+        "name": "hot_metal_si",
+        "type": "float",
+        "unit": "percent"
+      },
+      "parameters": {},
+      "required_features": [
+        "last_si"
+      ],
+      "runtime": [
+        "python",
+        "numpy"
+      ],
+      "runtime_requirements": [
+        "python",
+        "numpy"
+      ],
+      "supported_horizons_minutes": [
+        60
+      ],
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "transfer_capability": "not_evaluated",
+      "uncertainty_capability": "point_only",
+      "version": "1.0.0"
+    },
+    "pls": {
+      "constraints": [
+        "no_future_labels",
+        "temporal_split",
+        "no_online_deployment"
+      ],
+      "description": "PLS regression after train-only median imputation and standard scaling.",
+      "feature_set": "mendeley_v1",
+      "input_schema": {
+        "feature_set": "mendeley_v1",
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes",
+          "latest__Fb",
+          "latest__Ph",
+          "latest__Pc",
+          "latest__Tc",
+          "latest__Fo",
+          "latest__dP",
+          "latest__dPu",
+          "latest__dPl",
+          "latest__Pt",
+          "latest__Th",
+          "latest__CO2",
+          "latest__H2",
+          "latest__Tt1",
+          "latest__Tt2",
+          "latest__Tt3",
+          "latest__Tt4",
+          "latest__Tp1",
+          "latest__Tp2",
+          "latest__Tp3",
+          "latest__Tp4",
+          "latest__Tp5",
+          "latest__Tp6",
+          "latest__Tp7",
+          "latest__Tp8",
+          "latest__Tp9",
+          "latest__Tp10",
+          "latest__R",
+          "mean6h__Fb",
+          "mean6h__Ph",
+          "mean6h__Pc",
+          "mean6h__Tc",
+          "mean6h__Fo",
+          "mean6h__dP",
+          "mean6h__dPu",
+          "mean6h__dPl",
+          "mean6h__Pt",
+          "mean6h__Th",
+          "mean6h__CO2",
+          "mean6h__H2",
+          "mean6h__Tt1",
+          "mean6h__Tt2",
+          "mean6h__Tt3",
+          "mean6h__Tt4",
+          "mean6h__Tp1",
+          "mean6h__Tp2",
+          "mean6h__Tp3",
+          "mean6h__Tp4",
+          "mean6h__Tp5",
+          "mean6h__Tp6",
+          "mean6h__Tp7",
+          "mean6h__Tp8",
+          "mean6h__Tp9",
+          "mean6h__Tp10",
+          "mean6h__R"
+        ]
+      },
+      "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+      "model_id": "pls",
+      "model_type": "partial_least_squares",
+      "output_schema": {
+        "name": "hot_metal_si",
+        "type": "float",
+        "unit": "percent"
+      },
+      "parameters": {
+        "n_components": 8,
+        "scale": false
+      },
+      "required_features": [
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes"
+      ],
+      "runtime": [
+        "python",
+        "scikit-learn"
+      ],
+      "runtime_requirements": [
+        "python",
+        "scikit-learn"
+      ],
+      "supported_horizons_minutes": [
+        60
+      ],
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "transfer_capability": "not_evaluated",
+      "uncertainty_capability": "point_only",
+      "version": "1.0.0"
+    },
+    "random_forest": {
+      "constraints": [
+        "no_future_labels",
+        "temporal_split",
+        "no_online_deployment"
+      ],
+      "description": "Random forest with train-only median imputation.",
+      "feature_set": "mendeley_v1",
+      "input_schema": {
+        "feature_set": "mendeley_v1",
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes",
+          "latest__Fb",
+          "latest__Ph",
+          "latest__Pc",
+          "latest__Tc",
+          "latest__Fo",
+          "latest__dP",
+          "latest__dPu",
+          "latest__dPl",
+          "latest__Pt",
+          "latest__Th",
+          "latest__CO2",
+          "latest__H2",
+          "latest__Tt1",
+          "latest__Tt2",
+          "latest__Tt3",
+          "latest__Tt4",
+          "latest__Tp1",
+          "latest__Tp2",
+          "latest__Tp3",
+          "latest__Tp4",
+          "latest__Tp5",
+          "latest__Tp6",
+          "latest__Tp7",
+          "latest__Tp8",
+          "latest__Tp9",
+          "latest__Tp10",
+          "latest__R",
+          "mean6h__Fb",
+          "mean6h__Ph",
+          "mean6h__Pc",
+          "mean6h__Tc",
+          "mean6h__Fo",
+          "mean6h__dP",
+          "mean6h__dPu",
+          "mean6h__dPl",
+          "mean6h__Pt",
+          "mean6h__Th",
+          "mean6h__CO2",
+          "mean6h__H2",
+          "mean6h__Tt1",
+          "mean6h__Tt2",
+          "mean6h__Tt3",
+          "mean6h__Tt4",
+          "mean6h__Tp1",
+          "mean6h__Tp2",
+          "mean6h__Tp3",
+          "mean6h__Tp4",
+          "mean6h__Tp5",
+          "mean6h__Tp6",
+          "mean6h__Tp7",
+          "mean6h__Tp8",
+          "mean6h__Tp9",
+          "mean6h__Tp10",
+          "mean6h__R"
+        ]
+      },
+      "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+      "model_id": "random_forest",
+      "model_type": "ensemble_regression",
+      "output_schema": {
+        "name": "hot_metal_si",
+        "type": "float",
+        "unit": "percent"
+      },
+      "parameters": {
+        "max_depth": 12,
+        "max_features": 0.8,
+        "min_samples_leaf": 5,
+        "n_estimators": 100,
+        "n_jobs": 2
+      },
+      "required_features": [
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes"
+      ],
+      "runtime": [
+        "python",
+        "scikit-learn"
+      ],
+      "runtime_requirements": [
+        "python",
+        "scikit-learn"
+      ],
+      "supported_horizons_minutes": [
+        60
+      ],
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "transfer_capability": "not_evaluated",
+      "uncertainty_capability": "point_only",
+      "version": "1.0.0"
+    },
+    "ridge": {
+      "constraints": [
+        "no_future_labels",
+        "temporal_split",
+        "no_online_deployment"
+      ],
+      "description": "Ridge regression with train-only median imputation and standard scaling.",
+      "feature_set": "mendeley_v1",
+      "input_schema": {
+        "feature_set": "mendeley_v1",
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes",
+          "latest__Fb",
+          "latest__Ph",
+          "latest__Pc",
+          "latest__Tc",
+          "latest__Fo",
+          "latest__dP",
+          "latest__dPu",
+          "latest__dPl",
+          "latest__Pt",
+          "latest__Th",
+          "latest__CO2",
+          "latest__H2",
+          "latest__Tt1",
+          "latest__Tt2",
+          "latest__Tt3",
+          "latest__Tt4",
+          "latest__Tp1",
+          "latest__Tp2",
+          "latest__Tp3",
+          "latest__Tp4",
+          "latest__Tp5",
+          "latest__Tp6",
+          "latest__Tp7",
+          "latest__Tp8",
+          "latest__Tp9",
+          "latest__Tp10",
+          "latest__R",
+          "mean6h__Fb",
+          "mean6h__Ph",
+          "mean6h__Pc",
+          "mean6h__Tc",
+          "mean6h__Fo",
+          "mean6h__dP",
+          "mean6h__dPu",
+          "mean6h__dPl",
+          "mean6h__Pt",
+          "mean6h__Th",
+          "mean6h__CO2",
+          "mean6h__H2",
+          "mean6h__Tt1",
+          "mean6h__Tt2",
+          "mean6h__Tt3",
+          "mean6h__Tt4",
+          "mean6h__Tp1",
+          "mean6h__Tp2",
+          "mean6h__Tp3",
+          "mean6h__Tp4",
+          "mean6h__Tp5",
+          "mean6h__Tp6",
+          "mean6h__Tp7",
+          "mean6h__Tp8",
+          "mean6h__Tp9",
+          "mean6h__Tp10",
+          "mean6h__R"
+        ]
+      },
+      "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+      "model_id": "ridge",
+      "model_type": "linear_regression",
+      "output_schema": {
+        "name": "hot_metal_si",
+        "type": "float",
+        "unit": "percent"
+      },
+      "parameters": {
+        "alpha": 1.0
+      },
+      "required_features": [
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes"
+      ],
+      "runtime": [
+        "python",
+        "scikit-learn"
+      ],
+      "runtime_requirements": [
+        "python",
+        "scikit-learn"
+      ],
+      "supported_horizons_minutes": [
+        60
+      ],
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "transfer_capability": "not_evaluated",
+      "uncertainty_capability": "point_only",
+      "version": "1.0.0"
+    },
+    "svr": {
+      "constraints": [
+        "no_future_labels",
+        "temporal_split",
+        "no_online_deployment"
+      ],
+      "description": "RBF SVR with train-only median imputation and standard scaling.",
+      "feature_set": "mendeley_v1",
+      "input_schema": {
+        "feature_set": "mendeley_v1",
+        "required_features": [
+          "last_si",
+          "si_mean_3",
+          "si_age_minutes",
+          "released_label_count_24h",
+          "sensor_age_minutes",
+          "latest__Fb",
+          "latest__Ph",
+          "latest__Pc",
+          "latest__Tc",
+          "latest__Fo",
+          "latest__dP",
+          "latest__dPu",
+          "latest__dPl",
+          "latest__Pt",
+          "latest__Th",
+          "latest__CO2",
+          "latest__H2",
+          "latest__Tt1",
+          "latest__Tt2",
+          "latest__Tt3",
+          "latest__Tt4",
+          "latest__Tp1",
+          "latest__Tp2",
+          "latest__Tp3",
+          "latest__Tp4",
+          "latest__Tp5",
+          "latest__Tp6",
+          "latest__Tp7",
+          "latest__Tp8",
+          "latest__Tp9",
+          "latest__Tp10",
+          "latest__R",
+          "mean6h__Fb",
+          "mean6h__Ph",
+          "mean6h__Pc",
+          "mean6h__Tc",
+          "mean6h__Fo",
+          "mean6h__dP",
+          "mean6h__dPu",
+          "mean6h__dPl",
+          "mean6h__Pt",
+          "mean6h__Th",
+          "mean6h__CO2",
+          "mean6h__H2",
+          "mean6h__Tt1",
+          "mean6h__Tt2",
+          "mean6h__Tt3",
+          "mean6h__Tt4",
+          "mean6h__Tp1",
+          "mean6h__Tp2",
+          "mean6h__Tp3",
+          "mean6h__Tp4",
+          "mean6h__Tp5",
+          "mean6h__Tp6",
+          "mean6h__Tp7",
+          "mean6h__Tp8",
+          "mean6h__Tp9",
+          "mean6h__Tp10",
+          "mean6h__R"
+        ]
+      },
+      "missing_tolerance": "train_only_median_for_individual_values; structural_missing_not_evaluated",
+      "model_id": "svr",
+      "model_type": "support_vector_regression",
+      "output_schema": {
+        "name": "hot_metal_si",
+        "type": "float",
+        "unit": "percent"
+      },
+      "parameters": {
+        "C": 1.0,
+        "cache_size": 512,
+        "epsilon": 0.05,
+        "gamma": "scale",
+        "kernel": "rbf"
+      },
+      "required_features": [
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h",
+        "sensor_age_minutes"
+      ],
+      "runtime": [
+        "python",
+        "scikit-learn"
+      ],
+      "runtime_requirements": [
+        "python",
+        "scikit-learn"
+      ],
+      "supported_horizons_minutes": [
+        60
+      ],
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "transfer_capability": "not_evaluated",
+      "uncertainty_capability": "point_only",
+      "version": "1.0.0"
+    }
+  },
+  "operators": {
+    "op.candidate_admission": {
+      "category": "verification",
+      "constraints": [
+        "independent_gate",
+        "deterministic",
+        "no_llm_approval",
+        "physical_range"
+      ],
+      "dependencies": [
+        "op.shadow_evaluation",
+        "op.output_validation"
+      ],
+      "failure_policy": "reject_and_keep_current",
+      "input_schema": [
+        "shadow_metrics",
+        "candidate_predictions",
+        "input_quality",
+        "admission_policy"
+      ],
+      "inputs": [
+        "shadow_metrics",
+        "candidate_predictions",
+        "input_quality",
+        "admission_policy"
+      ],
+      "operator_id": "op.candidate_admission",
+      "output_schema": [
+        "accept_reject",
+        "reasons"
+      ],
+      "outputs": [
+        "accept_reject",
+        "reasons"
+      ],
+      "version": "1.0.0"
+    },
+    "op.capability_agent_transfer_selection": {
+      "category": "planning",
+      "constraints": [
+        "deterministic",
+        "internal_chronological_holdout",
+        "no_test_labels"
+      ],
+      "dependencies": [
+        "op.rule_transfer_selection"
+      ],
+      "failure_policy": "reject_incompatible_capability",
+      "input_schema": [
+        "model_capability",
+        "target_budget",
+        "shift_metrics",
+        "adaptation_labels"
+      ],
+      "inputs": [
+        "model_capability",
+        "target_budget",
+        "shift_metrics",
+        "adaptation_labels"
+      ],
+      "operator_id": "op.capability_agent_transfer_selection",
+      "output_schema": [
+        "strategy_id",
+        "plan"
+      ],
+      "outputs": [
+        "strategy_id",
+        "plan"
+      ],
+      "version": "1.0.0"
+    },
+    "op.causal_asof_join": {
+      "category": "temporal_alignment",
+      "constraints": [
+        "no_future_data",
+        "timestamp_sort_required"
+      ],
+      "dependencies": [],
+      "failure_policy": "reject_invalid_timestamps_or_insufficient_history",
+      "input_schema": [
+        "process_data",
+        "label_data",
+        "forecast_origin",
+        "sensor_delay_minutes",
+        "label_release_lag_minutes"
+      ],
+      "inputs": [
+        "process_data",
+        "label_data",
+        "forecast_origin",
+        "sensor_delay_minutes",
+        "label_release_lag_minutes"
+      ],
+      "operator_id": "op.causal_asof_join",
+      "output_schema": [
+        "latest_sensor_row",
+        "released_label_history"
+      ],
+      "outputs": [
+        "latest_sensor_row",
+        "released_label_history"
+      ],
+      "version": "1.0.0"
+    },
+    "op.coral_covariance_alignment": {
+      "category": "transfer",
+      "constraints": [
+        "regularized",
+        "source_space"
+      ],
+      "dependencies": [
+        "op.standard_scaling"
+      ],
+      "failure_policy": "reject_nonfinite_covariance",
+      "input_schema": [
+        "source_features",
+        "target_features"
+      ],
+      "inputs": [
+        "source_features",
+        "target_features"
+      ],
+      "operator_id": "op.coral_covariance_alignment",
+      "output_schema": [
+        "covariance_alignment_matrix"
+      ],
+      "outputs": [
+        "covariance_alignment_matrix"
+      ],
+      "version": "1.0.0"
+    },
+    "op.drift_detection": {
+      "category": "diagnosis",
+      "constraints": [
+        "causal",
+        "validation_calibrated"
+      ],
+      "dependencies": [
+        "op.zscore_anomaly",
+        "op.residual_monitor"
+      ],
+      "failure_policy": "insufficient_evidence_keep_current",
+      "input_schema": [
+        "numeric_feature_matrix",
+        "training_reference",
+        "released_residuals"
+      ],
+      "inputs": [
+        "numeric_feature_matrix",
+        "training_reference",
+        "released_residuals"
+      ],
+      "operator_id": "op.drift_detection",
+      "output_schema": [
+        "covariate_drift",
+        "concept_drift"
+      ],
+      "outputs": [
+        "covariate_drift",
+        "concept_drift"
+      ],
+      "version": "1.0.0"
+    },
+    "op.dynamic_feature_subset": {
+      "category": "model_selection",
+      "constraints": [
+        "no_missing_required_group",
+        "validation_ranked",
+        "no_test_labels"
+      ],
+      "dependencies": [],
+      "failure_policy": "label_history_fallback",
+      "input_schema": [
+        "available_groups",
+        "subset_model_bank",
+        "training_importance"
+      ],
+      "inputs": [
+        "available_groups",
+        "subset_model_bank",
+        "training_importance"
+      ],
+      "operator_id": "op.dynamic_feature_subset",
+      "output_schema": [
+        "model_id",
+        "prediction"
+      ],
+      "outputs": [
+        "model_id",
+        "prediction"
+      ],
+      "version": "1.0.0"
+    },
+    "op.expanding_ensemble_uncertainty": {
+      "category": "uncertainty",
+      "constraints": [
+        "training_only",
+        "validation_calibrated"
+      ],
+      "dependencies": [],
+      "failure_policy": "reject_insufficient_windows",
+      "input_schema": [
+        "chronological_training_windows",
+        "model"
+      ],
+      "inputs": [
+        "chronological_training_windows",
+        "model"
+      ],
+      "operator_id": "op.expanding_ensemble_uncertainty",
+      "output_schema": [
+        "ensemble_mean",
+        "ensemble_std"
+      ],
+      "outputs": [
+        "ensemble_mean",
+        "ensemble_std"
+      ],
+      "version": "1.0.0"
+    },
+    "op.feature_stability": {
+      "category": "feature_intelligence",
+      "constraints": [
+        "training_only",
+        "chronological_blocks"
+      ],
+      "dependencies": [],
+      "failure_policy": "reject_insufficient_training_blocks",
+      "input_schema": [
+        "training_blocks",
+        "feature_groups",
+        "model"
+      ],
+      "inputs": [
+        "training_blocks",
+        "feature_groups",
+        "model"
+      ],
+      "operator_id": "op.feature_stability",
+      "output_schema": [
+        "importance_ranks",
+        "stability",
+        "redundancy"
+      ],
+      "outputs": [
+        "importance_ranks",
+        "stability",
+        "redundancy"
+      ],
+      "version": "1.0.0"
+    },
+    "op.feature_standardization_alignment": {
+      "category": "transfer",
+      "constraints": [
+        "unlabeled_target_features_only",
+        "source_space"
+      ],
+      "dependencies": [
+        "op.standard_scaling"
+      ],
+      "failure_policy": "reject_empty_domain",
+      "input_schema": [
+        "source_features",
+        "target_features"
+      ],
+      "inputs": [
+        "source_features",
+        "target_features"
+      ],
+      "operator_id": "op.feature_standardization_alignment",
+      "output_schema": [
+        "aligned_target_features"
+      ],
+      "outputs": [
+        "aligned_target_features"
+      ],
+      "version": "1.0.0"
+    },
+    "op.knn_imputation": {
+      "category": "preprocessing",
+      "constraints": [
+        "train_only_reference",
+        "deterministic",
+        "fixed_neighbors"
+      ],
+      "dependencies": [
+        "op.standard_scaling"
+      ],
+      "failure_policy": "reject_no_reference",
+      "input_schema": [
+        "numeric_feature_matrix",
+        "training_reference"
+      ],
+      "inputs": [
+        "numeric_feature_matrix",
+        "training_reference"
+      ],
+      "operator_id": "op.knn_imputation",
+      "output_schema": [
+        "imputed_feature_matrix"
+      ],
+      "outputs": [
+        "imputed_feature_matrix"
+      ],
+      "version": "1.0.0"
+    },
+    "op.label_history": {
+      "category": "feature_engineering",
+      "constraints": [
+        "released_labels_only"
+      ],
+      "dependencies": [
+        "op.causal_asof_join"
+      ],
+      "failure_policy": "skip_if_released_label_history_insufficient",
+      "input_schema": [
+        "released_label_history",
+        "forecast_origin"
+      ],
+      "inputs": [
+        "released_label_history",
+        "forecast_origin"
+      ],
+      "operator_id": "op.label_history",
+      "output_schema": [
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h"
+      ],
+      "outputs": [
+        "last_si",
+        "si_mean_3",
+        "si_age_minutes",
+        "released_label_count_24h"
+      ],
+      "version": "1.0.0"
+    },
+    "op.lifecycle_planning": {
+      "category": "planning",
+      "constraints": [
+        "deterministic",
+        "independent_verification",
+        "auditable"
+      ],
+      "dependencies": [
+        "op.drift_detection",
+        "op.shadow_evaluation",
+        "op.candidate_admission",
+        "op.rollback_monitor",
+        "op.version_management"
+      ],
+      "failure_policy": "keep_current_on_insufficient_evidence",
+      "input_schema": [
+        "drift_evidence",
+        "shadow_metrics",
+        "admission_policy",
+        "version_state"
+      ],
+      "inputs": [
+        "drift_evidence",
+        "shadow_metrics",
+        "admission_policy",
+        "version_state"
+      ],
+      "operator_id": "op.lifecycle_planning",
+      "output_schema": [
+        "propose",
+        "deploy",
+        "reject",
+        "rollback",
+        "keep"
+      ],
+      "outputs": [
+        "propose",
+        "deploy",
+        "reject",
+        "rollback",
+        "keep"
+      ],
+      "version": "1.0.0"
+    },
+    "op.median_imputation": {
+      "category": "preprocessing",
+      "constraints": [
+        "train_only_fit"
+      ],
+      "dependencies": [],
+      "failure_policy": "fit_on_training_only; reject_all_missing_feature",
+      "input_schema": [
+        "numeric_feature_matrix"
+      ],
+      "inputs": [
+        "numeric_feature_matrix"
+      ],
+      "operator_id": "op.median_imputation",
+      "output_schema": [
+        "numeric_feature_matrix"
+      ],
+      "outputs": [
+        "numeric_feature_matrix"
+      ],
+      "version": "1.0.0"
+    },
+    "op.mice_imputation": {
+      "category": "preprocessing",
+      "constraints": [
+        "train_only_fit",
+        "artificial_training_mask",
+        "single_posterior_chain"
+      ],
+      "dependencies": [
+        "op.standard_scaling"
+      ],
+      "failure_policy": "reject_unfitted_chain",
+      "input_schema": [
+        "numeric_feature_matrix",
+        "training_reference"
+      ],
+      "inputs": [
+        "numeric_feature_matrix",
+        "training_reference"
+      ],
+      "operator_id": "op.mice_imputation",
+      "output_schema": [
+        "imputed_feature_matrix"
+      ],
+      "outputs": [
+        "imputed_feature_matrix"
+      ],
+      "version": "1.0.0"
+    },
+    "op.missingness_simulation": {
+      "category": "evaluation",
+      "constraints": [
+        "controlled_simulation",
+        "grouped_latest_and_rolling",
+        "no_real_failure_claim"
+      ],
+      "dependencies": [],
+      "failure_policy": "reject_invalid_mechanism_or_ratio",
+      "input_schema": [
+        "timestamps",
+        "sensor_groups",
+        "mechanism",
+        "ratio",
+        "seed"
+      ],
+      "inputs": [
+        "timestamps",
+        "sensor_groups",
+        "mechanism",
+        "ratio",
+        "seed"
+      ],
+      "operator_id": "op.missingness_simulation",
+      "output_schema": [
+        "group_missing_mask"
+      ],
+      "outputs": [
+        "group_missing_mask"
+      ],
+      "version": "1.0.0"
+    },
+    "op.online_residual_adaptation": {
+      "category": "lifecycle",
+      "constraints": [
+        "released_labels_only",
+        "sequential_updates",
+        "train_only_preprocessing"
+      ],
+      "dependencies": [
+        "op.median_imputation",
+        "op.standard_scaling"
+      ],
+      "failure_policy": "fallback_to_base_on_invalid_output",
+      "input_schema": [
+        "base_model",
+        "released_labels",
+        "features",
+        "learning_rate"
+      ],
+      "inputs": [
+        "base_model",
+        "released_labels",
+        "features",
+        "learning_rate"
+      ],
+      "operator_id": "op.online_residual_adaptation",
+      "output_schema": [
+        "online_prediction",
+        "update_count"
+      ],
+      "outputs": [
+        "online_prediction",
+        "update_count"
+      ],
+      "version": "1.0.0"
+    },
+    "op.output_validation": {
+      "category": "verification",
+      "constraints": [
+        "deterministic",
+        "no_llm_approval"
+      ],
+      "dependencies": [],
+      "failure_policy": "reject_nonfinite_or_wrong_shape",
+      "input_schema": [
+        "prediction_vector",
+        "target_schema"
+      ],
+      "inputs": [
+        "prediction_vector",
+        "target_schema"
+      ],
+      "operator_id": "op.output_validation",
+      "output_schema": [
+        "validity_report"
+      ],
+      "outputs": [
+        "validity_report"
+      ],
+      "version": "1.0.0"
+    },
+    "op.parameter_residual_ridge": {
+      "category": "transfer",
+      "constraints": [
+        "target_labels_only",
+        "no_test_fitting"
+      ],
+      "dependencies": [
+        "op.median_imputation",
+        "op.standard_scaling"
+      ],
+      "failure_policy": "reject_without_target_labels",
+      "input_schema": [
+        "source_model",
+        "target_features",
+        "target_labels"
+      ],
+      "inputs": [
+        "source_model",
+        "target_features",
+        "target_labels"
+      ],
+      "operator_id": "op.parameter_residual_ridge",
+      "output_schema": [
+        "adapted_model"
+      ],
+      "outputs": [
+        "adapted_model"
+      ],
+      "version": "1.0.0"
+    },
+    "op.residual_monitor": {
+      "category": "diagnosis",
+      "constraints": [
+        "released_labels_only",
+        "causal",
+        "no_future_labels"
+      ],
+      "dependencies": [],
+      "failure_policy": "reject_unreleased_labels",
+      "input_schema": [
+        "released_labels",
+        "historical_predictions",
+        "forecast_origin"
+      ],
+      "inputs": [
+        "released_labels",
+        "historical_predictions",
+        "forecast_origin"
+      ],
+      "operator_id": "op.residual_monitor",
+      "output_schema": [
+        "residual_ewma",
+        "target_shift_flag"
+      ],
+      "outputs": [
+        "residual_ewma",
+        "target_shift_flag"
+      ],
+      "version": "1.0.0"
+    },
+    "op.risk_rejection": {
+      "category": "verification",
+      "constraints": [
+        "deterministic",
+        "no_test_labels",
+        "explicit_rejection_penalty"
+      ],
+      "dependencies": [
+        "op.dynamic_feature_subset"
+      ],
+      "failure_policy": "reject_above_validation_threshold",
+      "input_schema": [
+        "missing_mask",
+        "training_importance",
+        "candidate_predictions",
+        "validation_threshold"
+      ],
+      "inputs": [
+        "missing_mask",
+        "training_importance",
+        "candidate_predictions",
+        "validation_threshold"
+      ],
+      "operator_id": "op.risk_rejection",
+      "output_schema": [
+        "risk_score",
+        "accept_reject"
+      ],
+      "outputs": [
+        "risk_score",
+        "accept_reject"
+      ],
+      "version": "1.0.0"
+    },
+    "op.rollback_monitor": {
+      "category": "lifecycle",
+      "constraints": [
+        "released_labels_only",
+        "persistent_degradation",
+        "stable_fallback"
+      ],
+      "dependencies": [
+        "op.residual_monitor",
+        "op.version_management"
+      ],
+      "failure_policy": "keep_current_if_insufficient_monitoring_evidence",
+      "input_schema": [
+        "active_predictions",
+        "stable_predictions",
+        "released_labels",
+        "rollback_policy"
+      ],
+      "inputs": [
+        "active_predictions",
+        "stable_predictions",
+        "released_labels",
+        "rollback_policy"
+      ],
+      "operator_id": "op.rollback_monitor",
+      "output_schema": [
+        "degradation",
+        "rollback_decision"
+      ],
+      "outputs": [
+        "degradation",
+        "rollback_decision"
+      ],
+      "version": "1.0.0"
+    },
+    "op.rolling_features": {
+      "category": "feature_engineering",
+      "constraints": [
+        "past_only",
+        "no_test_fitting"
+      ],
+      "dependencies": [
+        "op.causal_asof_join"
+      ],
+      "failure_policy": "skip_insufficient_sensor_history",
+      "input_schema": [
+        "process_data",
+        "forecast_origin",
+        "history_window_hours"
+      ],
+      "inputs": [
+        "process_data",
+        "forecast_origin",
+        "history_window_hours"
+      ],
+      "operator_id": "op.rolling_features",
+      "output_schema": [
+        "latest_sensor_features",
+        "mean6h_sensor_features",
+        "sensor_age_minutes"
+      ],
+      "outputs": [
+        "latest_sensor_features",
+        "mean6h_sensor_features",
+        "sensor_age_minutes"
+      ],
+      "version": "1.0.0"
+    },
+    "op.rule_transfer_selection": {
+      "category": "planning",
+      "constraints": [
+        "deterministic",
+        "no_test_labels"
+      ],
+      "dependencies": [],
+      "failure_policy": "direct_transfer_if_no_evidence",
+      "input_schema": [
+        "target_budget",
+        "shift_metrics"
+      ],
+      "inputs": [
+        "target_budget",
+        "shift_metrics"
+      ],
+      "operator_id": "op.rule_transfer_selection",
+      "output_schema": [
+        "strategy_id"
+      ],
+      "outputs": [
+        "strategy_id"
+      ],
+      "version": "1.0.0"
+    },
+    "op.sandbox_execution": {
+      "category": "execution",
+      "constraints": [
+        "process_isolation",
+        "timeout",
+        "address_space_limit",
+        "not_security_boundary"
+      ],
+      "dependencies": [],
+      "failure_policy": "isolate_failure_and_keep_current",
+      "input_schema": [
+        "callable",
+        "arguments",
+        "timeout_seconds",
+        "memory_limit_mb"
+      ],
+      "inputs": [
+        "callable",
+        "arguments",
+        "timeout_seconds",
+        "memory_limit_mb"
+      ],
+      "operator_id": "op.sandbox_execution",
+      "output_schema": [
+        "result",
+        "error",
+        "elapsed_seconds",
+        "peak_memory_mb"
+      ],
+      "outputs": [
+        "result",
+        "error",
+        "elapsed_seconds",
+        "peak_memory_mb"
+      ],
+      "version": "1.0.0"
+    },
+    "op.shadow_evaluation": {
+      "category": "lifecycle",
+      "constraints": [
+        "chronological_holdout",
+        "released_labels_only"
+      ],
+      "dependencies": [
+        "op.output_validation"
+      ],
+      "failure_policy": "keep_current_if_insufficient_shadow",
+      "input_schema": [
+        "candidate_model",
+        "current_model",
+        "released_shadow_features",
+        "released_shadow_labels"
+      ],
+      "inputs": [
+        "candidate_model",
+        "current_model",
+        "released_shadow_features",
+        "released_shadow_labels"
+      ],
+      "operator_id": "op.shadow_evaluation",
+      "output_schema": [
+        "shadow_rmse",
+        "shadow_risk",
+        "interval_coverage"
+      ],
+      "outputs": [
+        "shadow_rmse",
+        "shadow_risk",
+        "interval_coverage"
+      ],
+      "version": "1.0.0"
+    },
+    "op.standard_scaling": {
+      "category": "preprocessing",
+      "constraints": [
+        "train_only_fit",
+        "nan_passthrough"
+      ],
+      "dependencies": [],
+      "failure_policy": "fit_on_training_only",
+      "input_schema": [
+        "numeric_feature_matrix"
+      ],
+      "inputs": [
+        "numeric_feature_matrix"
+      ],
+      "operator_id": "op.standard_scaling",
+      "output_schema": [
+        "numeric_feature_matrix"
+      ],
+      "outputs": [
+        "numeric_feature_matrix"
+      ],
+      "version": "1.0.0"
+    },
+    "op.stuck_sensor_detection": {
+      "category": "diagnosis",
+      "constraints": [
+        "causal_window",
+        "deterministic"
+      ],
+      "dependencies": [],
+      "failure_policy": "insufficient_history",
+      "input_schema": [
+        "sensor_history",
+        "training_variance"
+      ],
+      "inputs": [
+        "sensor_history",
+        "training_variance"
+      ],
+      "operator_id": "op.stuck_sensor_detection",
+      "output_schema": [
+        "stuck_flag",
+        "variance_ratio"
+      ],
+      "outputs": [
+        "stuck_flag",
+        "variance_ratio"
+      ],
+      "version": "1.0.0"
+    },
+    "op.validation_residual_interval": {
+      "category": "uncertainty",
+      "constraints": [
+        "validation_only",
+        "not_formal_conformal_under_drift"
+      ],
+      "dependencies": [],
+      "failure_policy": "global_fallback_if_state_insufficient",
+      "input_schema": [
+        "validation_residuals",
+        "confidence"
+      ],
+      "inputs": [
+        "validation_residuals",
+        "confidence"
+      ],
+      "operator_id": "op.validation_residual_interval",
+      "output_schema": [
+        "residual_quantile",
+        "prediction_interval"
+      ],
+      "outputs": [
+        "residual_quantile",
+        "prediction_interval"
+      ],
+      "version": "1.0.0"
+    },
+    "op.version_management": {
+      "category": "lifecycle",
+      "constraints": [
+        "immutable_stable_base",
+        "auditable"
+      ],
+      "dependencies": [],
+      "failure_policy": "retain_stable_version",
+      "input_schema": [
+        "model",
+        "version",
+        "evidence",
+        "stable_version"
+      ],
+      "inputs": [
+        "model",
+        "version",
+        "evidence",
+        "stable_version"
+      ],
+      "operator_id": "op.version_management",
+      "output_schema": [
+        "model_card",
+        "version_history",
+        "fingerprint"
+      ],
+      "outputs": [
+        "model_card",
+        "version_history",
+        "fingerprint"
+      ],
+      "version": "1.0.0"
+    },
+    "op.zscore_anomaly": {
+      "category": "diagnosis",
+      "constraints": [
+        "train_only_reference",
+        "deterministic"
+      ],
+      "dependencies": [],
+      "failure_policy": "reject_missing_training_statistics",
+      "input_schema": [
+        "numeric_feature_matrix",
+        "training_statistics"
+      ],
+      "inputs": [
+        "numeric_feature_matrix",
+        "training_statistics"
+      ],
+      "operator_id": "op.zscore_anomaly",
+      "output_schema": [
+        "zscore",
+        "anomaly_flag"
+      ],
+      "outputs": [
+        "zscore",
+        "anomaly_flag"
+      ],
+      "version": "1.0.0"
+    }
+  }
+}

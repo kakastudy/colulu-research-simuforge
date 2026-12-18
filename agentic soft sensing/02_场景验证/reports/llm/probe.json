@@ -1,0 +1,24 @@
+{
+  "base_url": "https://discovery-api.intern-ai.org.cn/v1",
+  "credential_source": "credential_file",
+  "elapsed_seconds": 1.2209679509996931,
+  "last_attempts": 1,
+  "last_response_model": "deepseek-v4.1-flash-1017",
+  "last_retry_wait_seconds": [],
+  "last_usage": {
+    "completion_tokens": 3,
+    "prompt_tokens": 53,
+    "total_tokens": 56
+  },
+  "max_retries": 2,
+  "max_retry_wait_seconds": 60.0,
+  "max_tokens": 4096,
+  "model": "deepseek-v4.1-flash-1017",
+  "probe_expected_response": true,
+  "provider": "openai_compatible",
+  "response": "OK",
+  "retry_backoff_seconds": 2.0,
+  "status": "connected",
+  "temperature": 0.0,
+  "timeout_seconds": 90.0
+}

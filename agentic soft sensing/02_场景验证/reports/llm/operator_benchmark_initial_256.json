@@ -1,0 +1,882 @@
+{
+  "config": {
+    "base_url": "https://discovery-api.intern-ai.org.cn/v1",
+    "credential_source": "credential_file",
+    "max_tokens": 256,
+    "model": "deepseek-v4.1-flash-1017",
+    "provider": "openai_compatible",
+    "temperature": 0.0,
+    "timeout_seconds": 30.0
+  },
+  "deterministic": [
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 2,
+      "execution_success": true,
+      "expected": [
+        "op.standard_scaling",
+        "op.knn_imputation"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0022565970011783065,
+      "plan": [
+        "op.standard_scaling",
+        "op.knn_imputation"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 2,
+      "planning_seconds": 1.3864999345969409e-05,
+      "task_id": "random_missing",
+      "variant": "A0_full"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 2,
+      "execution_success": true,
+      "expected": [
+        "op.standard_scaling",
+        "op.knn_imputation"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.001814350000131526,
+      "plan": [
+        "op.standard_scaling",
+        "op.knn_imputation"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 2,
+      "planning_seconds": 4.253000042808708e-06,
+      "task_id": "random_missing",
+      "variant": "A8_rules"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": false,
+      "executed_tool_calls": 0,
+      "execution_success": false,
+      "expected": [
+        "op.standard_scaling",
+        "op.knn_imputation"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0,
+      "plan": [
+        "op.standard_scaling",
+        "op.knn_imputation"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 2,
+      "planning_seconds": 5.7489996834192425e-06,
+      "task_id": "random_missing",
+      "variant": "A9_planning_only"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.dynamic_feature_subset"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0010433720008222735,
+      "plan": [
+        "op.dynamic_feature_subset"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 3.748000381165184e-06,
+      "task_id": "structural_missing",
+      "variant": "A0_full"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.dynamic_feature_subset"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0007482070004698471,
+      "plan": [
+        "op.dynamic_feature_subset"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 3.8689995562890545e-06,
+      "task_id": "structural_missing",
+      "variant": "A8_rules"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": false,
+      "executed_tool_calls": 0,
+      "execution_success": false,
+      "expected": [
+        "op.dynamic_feature_subset"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0,
+      "plan": [
+        "op.dynamic_feature_subset"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 3.121000190731138e-06,
+      "task_id": "structural_missing",
+      "variant": "A9_planning_only"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.validation_residual_interval"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 9.686900011729449e-05,
+      "plan": [
+        "op.validation_residual_interval"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 4.09700078307651e-06,
+      "task_id": "uncertainty",
+      "variant": "A0_full"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.validation_residual_interval"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 5.4803000239189714e-05,
+      "plan": [
+        "op.validation_residual_interval"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 2.3149996195570566e-06,
+      "task_id": "uncertainty",
+      "variant": "A8_rules"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": false,
+      "executed_tool_calls": 0,
+      "execution_success": false,
+      "expected": [
+        "op.validation_residual_interval"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0,
+      "plan": [
+        "op.validation_residual_interval"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 3.08499966195086e-06,
+      "task_id": "uncertainty",
+      "variant": "A9_planning_only"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 3,
+      "execution_success": true,
+      "expected": [
+        "op.zscore_anomaly",
+        "op.residual_monitor",
+        "op.drift_detection"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 8.050999986153329e-05,
+      "plan": [
+        "op.zscore_anomaly",
+        "op.residual_monitor",
+        "op.drift_detection"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 3,
+      "planning_seconds": 6.037000275682658e-06,
+      "task_id": "drift",
+      "variant": "A0_full"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 3,
+      "execution_success": true,
+      "expected": [
+        "op.zscore_anomaly",
+        "op.residual_monitor",
+        "op.drift_detection"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 5.225000040809391e-05,
+      "plan": [
+        "op.zscore_anomaly",
+        "op.residual_monitor",
+        "op.drift_detection"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 3,
+      "planning_seconds": 2.972999936901033e-06,
+      "task_id": "drift",
+      "variant": "A8_rules"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": false,
+      "executed_tool_calls": 0,
+      "execution_success": false,
+      "expected": [
+        "op.zscore_anomaly",
+        "op.residual_monitor",
+        "op.drift_detection"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0,
+      "plan": [
+        "op.zscore_anomaly",
+        "op.residual_monitor",
+        "op.drift_detection"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 3,
+      "planning_seconds": 3.600000127335079e-06,
+      "task_id": "drift",
+      "variant": "A9_planning_only"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.zscore_anomaly"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 5.8228999478160404e-05,
+      "plan": [
+        "op.zscore_anomaly"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 3.5230004868935794e-06,
+      "task_id": "sensor_bias",
+      "variant": "A0_full"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.zscore_anomaly"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 3.115399977104971e-05,
+      "plan": [
+        "op.zscore_anomaly"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 2.905000656028278e-06,
+      "task_id": "sensor_bias",
+      "variant": "A8_rules"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": false,
+      "executed_tool_calls": 0,
+      "execution_success": false,
+      "expected": [
+        "op.zscore_anomaly"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0,
+      "plan": [
+        "op.zscore_anomaly"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 3.223000021534972e-06,
+      "task_id": "sensor_bias",
+      "variant": "A9_planning_only"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.stuck_sensor_detection"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 3.367600038473029e-05,
+      "plan": [
+        "op.stuck_sensor_detection"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 4.204599918011809e-05,
+      "task_id": "sensor_stuck",
+      "variant": "A0_full"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.stuck_sensor_detection"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 2.7072000193584245e-05,
+      "plan": [
+        "op.stuck_sensor_detection"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 2.02999945031479e-06,
+      "task_id": "sensor_stuck",
+      "variant": "A8_rules"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": false,
+      "executed_tool_calls": 0,
+      "execution_success": false,
+      "expected": [
+        "op.stuck_sensor_detection"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0,
+      "plan": [
+        "op.stuck_sensor_detection"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 3.156999810016714e-06,
+      "task_id": "sensor_stuck",
+      "variant": "A9_planning_only"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.residual_monitor"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 1.3576000128523447e-05,
+      "plan": [
+        "op.residual_monitor"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 3.2449997888761573e-06,
+      "task_id": "target_shift",
+      "variant": "A0_full"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 1,
+      "execution_success": true,
+      "expected": [
+        "op.residual_monitor"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 1.2702999811153859e-05,
+      "plan": [
+        "op.residual_monitor"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 2.034000317507889e-06,
+      "task_id": "target_shift",
+      "variant": "A8_rules"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": false,
+      "executed_tool_calls": 0,
+      "execution_success": false,
+      "expected": [
+        "op.residual_monitor"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0,
+      "plan": [
+        "op.residual_monitor"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 1,
+      "planning_seconds": 2.8570002541528083e-06,
+      "task_id": "target_shift",
+      "variant": "A9_planning_only"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 3,
+      "execution_success": true,
+      "expected": [
+        "op.standard_scaling",
+        "op.knn_imputation",
+        "op.output_validation"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0016072929993242724,
+      "plan": [
+        "op.standard_scaling",
+        "op.knn_imputation",
+        "op.output_validation"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 3,
+      "planning_seconds": 3.7749996408820152e-06,
+      "task_id": "composed_missing_pipeline",
+      "variant": "A0_full"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": true,
+      "executed_tool_calls": 3,
+      "execution_success": true,
+      "expected": [
+        "op.standard_scaling",
+        "op.knn_imputation",
+        "op.output_validation"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0016392600000472157,
+      "plan": [
+        "op.standard_scaling",
+        "op.knn_imputation",
+        "op.output_validation"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 3,
+      "planning_seconds": 3.0279998100013472e-06,
+      "task_id": "composed_missing_pipeline",
+      "variant": "A8_rules"
+    },
+    {
+      "dependency_complete": true,
+      "downstream_available": false,
+      "executed_tool_calls": 0,
+      "execution_success": false,
+      "expected": [
+        "op.standard_scaling",
+        "op.knn_imputation",
+        "op.output_validation"
+      ],
+      "failures": [],
+      "operator_execution_seconds": 0.0,
+      "plan": [
+        "op.standard_scaling",
+        "op.knn_imputation",
+        "op.output_validation"
+      ],
+      "plan_correct": true,
+      "planned_tool_calls": 3,
+      "planning_seconds": 4.174999958195258e-06,
+      "task_id": "composed_missing_pipeline",
+      "variant": "A9_planning_only"
+    }
+  ],
+  "llm": {
+    "literal_comparison": [
+      {
+        "dependency_complete": true,
+        "downstream_available": false,
+        "error": null,
+        "error_code": null,
+        "executed_tool_calls": 1,
+        "execution_success": false,
+        "expected": [
+          "op.standard_scaling",
+          "op.knn_imputation"
+        ],
+        "failures": [
+          "op.mice_imputation: ValueError: Unsupported E6 operator: op.mice_imputation"
+        ],
+        "format_exact": true,
+        "invalid_tool_calls": 0,
+        "operator_execution_seconds": 0.0002555780001785024,
+        "plan": [
+          "op.standard_scaling",
+          "op.mice_imputation"
+        ],
+        "plan_correct": false,
+        "planned_tool_calls": 2,
+        "planning_seconds": 2.5780724119995284,
+        "raw_response": "op.mice_imputation",
+        "response_model": "deepseek-v4.1-flash-1017",
+        "selected": "op.mice_imputation",
+        "status": "completed",
+        "task_id": "random_missing",
+        "usage": {
+          "completion_tokens": 132,
+          "prompt_tokens": 2231,
+          "total_tokens": 2363
+        },
+        "variant": "A8_literal_llm"
+      },
+      {
+        "dependency_complete": true,
+        "downstream_available": true,
+        "error": null,
+        "error_code": null,
+        "executed_tool_calls": 1,
+        "execution_success": true,
+        "expected": [
+          "op.dynamic_feature_subset"
+        ],
+        "failures": [],
+        "format_exact": true,
+        "invalid_tool_calls": 0,
+        "operator_execution_seconds": 0.000904142000763386,
+        "plan": [
+          "op.dynamic_feature_subset"
+        ],
+        "plan_correct": true,
+        "planned_tool_calls": 1,
+        "planning_seconds": 1.6000379059996703,
+        "raw_response": "op.dynamic_feature_subset",
+        "response_model": "deepseek-v4.1-flash-1017",
+        "selected": "op.dynamic_feature_subset",
+        "status": "completed",
+        "task_id": "structural_missing",
+        "usage": {
+          "completion_tokens": 46,
+          "prompt_tokens": 2229,
+          "total_tokens": 2275
+        },
+        "variant": "A8_literal_llm"
+      },
+      {
+        "dependency_complete": true,
+        "downstream_available": true,
+        "error": null,
+        "error_code": null,
+        "executed_tool_calls": 1,
+        "execution_success": true,
+        "expected": [
+          "op.validation_residual_interval"
+        ],
+        "failures": [],
+        "format_exact": true,
+        "invalid_tool_calls": 0,
+        "operator_execution_seconds": 0.00014481800008070422,
+        "plan": [
+          "op.validation_residual_interval"
+        ],
+        "plan_correct": true,
+        "planned_tool_calls": 1,
+        "planning_seconds": 1.6004295279999496,
+        "raw_response": "op.validation_residual_interval",
+        "response_model": "deepseek-v4.1-flash-1017",
+        "selected": "op.validation_residual_interval",
+        "status": "completed",
+        "task_id": "uncertainty",
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 2214,
+          "total_tokens": 2262
+        },
+        "variant": "A8_literal_llm"
+      },
+      {
+        "dependency_complete": true,
+        "downstream_available": true,
+        "error": null,
+        "error_code": null,
+        "executed_tool_calls": 3,
+        "execution_success": true,
+        "expected": [
+          "op.zscore_anomaly",
+          "op.residual_monitor",
+          "op.drift_detection"
+        ],
+        "failures": [],
+        "format_exact": true,
+        "invalid_tool_calls": 0,
+        "operator_execution_seconds": 0.00010475599901837995,
+        "plan": [
+          "op.zscore_anomaly",
+          "op.residual_monitor",
+          "op.drift_detection"
+        ],
+        "plan_correct": true,
+        "planned_tool_calls": 3,
+        "planning_seconds": 3.7132068060000165,
+        "raw_response": "op.drift_detection",
+        "response_model": "deepseek-v4.1-flash-1017",
+        "selected": "op.drift_detection",
+        "status": "completed",
+        "task_id": "drift",
+        "usage": {
+          "completion_tokens": 121,
+          "prompt_tokens": 2214,
+          "total_tokens": 2335
+        },
+        "variant": "A8_literal_llm"
+      },
+      {
+        "dependency_complete": false,
+        "downstream_available": false,
+        "error": "LLM endpoint returned an empty assistant response",
+        "error_code": "empty_response",
+        "executed_tool_calls": 0,
+        "execution_success": false,
+        "expected": [
+          "op.zscore_anomaly"
+        ],
+        "failures": [],
+        "format_exact": null,
+        "invalid_tool_calls": 0,
+        "operator_execution_seconds": 0.0,
+        "plan": [],
+        "plan_correct": false,
+        "planned_tool_calls": 0,
+        "planning_seconds": 2.3559313360001397,
+        "raw_response": null,
+        "response_model": null,
+        "selected": null,
+        "status": "error",
+        "task_id": "sensor_bias",
+        "usage": null,
+        "variant": "A8_literal_llm"
+      },
+      {
+        "dependency_complete": true,
+        "downstream_available": true,
+        "error": null,
+        "error_code": null,
+        "executed_tool_calls": 1,
+        "execution_success": true,
+        "expected": [
+          "op.stuck_sensor_detection"
+        ],
+        "failures": [],
+        "format_exact": true,
+        "invalid_tool_calls": 0,
+        "operator_execution_seconds": 7.074399945850018e-05,
+        "plan": [
+          "op.stuck_sensor_detection"
+        ],
+        "plan_correct": true,
+        "planned_tool_calls": 1,
+        "planning_seconds": 1.2426593910004158,
+        "raw_response": "op.stuck_sensor_detection",
+        "response_model": "deepseek-v4.1-flash-1017",
+        "selected": "op.stuck_sensor_detection",
+        "status": "completed",
+        "task_id": "sensor_stuck",
+        "usage": {
+          "completion_tokens": 39,
+          "prompt_tokens": 2218,
+          "total_tokens": 2257
+        },
+        "variant": "A8_literal_llm"
+      },
+      {
+        "dependency_complete": true,
+        "downstream_available": true,
+        "error": null,
+        "error_code": null,
+        "executed_tool_calls": 1,
+        "execution_success": true,
+        "expected": [
+          "op.residual_monitor"
+        ],
+        "failures": [],
+        "format_exact": true,
+        "invalid_tool_calls": 0,
+        "operator_execution_seconds": 2.328200025658589e-05,
+        "plan": [
+          "op.residual_monitor"
+        ],
+        "plan_correct": true,
+        "planned_tool_calls": 1,
+        "planning_seconds": 1.4169656809999651,
+        "raw_response": "op.residual_monitor",
+        "response_model": "deepseek-v4.1-flash-1017",
+        "selected": "op.residual_monitor",
+        "status": "completed",
+        "task_id": "target_shift",
+        "usage": {
+          "completion_tokens": 84,
+          "prompt_tokens": 2217,
+          "total_tokens": 2301
+        },
+        "variant": "A8_literal_llm"
+      },
+      {
+        "dependency_complete": false,
+        "downstream_available": false,
+        "error": "LLM endpoint returned an empty assistant response",
+        "error_code": "empty_response",
+        "executed_tool_calls": 0,
+        "execution_success": false,
+        "expected": [
+          "op.standard_scaling",
+          "op.knn_imputation",
+          "op.output_validation"
+        ],
+        "failures": [],
+        "format_exact": null,
+        "invalid_tool_calls": 0,
+        "operator_execution_seconds": 0.0,
+        "plan": [],
+        "plan_correct": false,
+        "planned_tool_calls": 0,
+        "planning_seconds": 2.8855518990003475,
+        "raw_response": null,
+        "response_model": null,
+        "selected": null,
+        "status": "error",
+        "task_id": "composed_missing_pipeline",
+        "usage": null,
+        "variant": "A8_literal_llm"
+      }
+    ],
+    "proxy": "A8_rules is deterministic-to-rule, not literal LLM-to-rule",
+    "status": {
+      "available": true,
+      "base_url": "https://discovery-api.intern-ai.org.cn/v1",
+      "credential_source": "credential_file",
+      "last_response_model": null,
+      "last_usage": null,
+      "max_tokens": 256,
+      "model": "deepseek-v4.1-flash-1017",
+      "note": "LLM client injected; status alone does not establish connectivity or scientific gain.",
+      "provider": "openai_compatible",
+      "status": "configured",
+      "temperature": 0.0,
+      "timeout_seconds": 30.0
+    },
+    "summary": {
+      "completed": 6,
+      "completed_rate": 0.75,
+      "errors": 2,
+      "execution_success_rate": 0.625,
+      "invalid_selections": 0,
+      "mean_planning_seconds": 2.174106869875004,
+      "plan_correct": 5,
+      "plan_correct_rate": 0.625,
+      "tasks": 8,
+      "total_tokens": 13793,
+      "valid_plans": 6
+    }
+  },
+  "probe": null,
+  "run_id": "2026-12-15T02:48:02.451573+00:00",
+  "scope": "synthetic_operator_selection_only; no industrial data rows sent",
+  "source_hashes": {
+    "configs/datasets.yaml": "4d1c1318779cc37beb92084461dcf280c51dbaec4a59017da32d13c07d7f9d1f",
+    "configs/e1_tasks.yaml": "70e523773a8801bdc8b6b5c58ce0076195645c3b40b288687e0b380d1831d05d",
+    "configs/feature_sets.yaml": "c2b86e2056ae3a7436af311712392785bcd7d1de501ae8580f04262dcbe79d16",
+    "configs/llm.yaml": "65a98efacee2ff0352431996cd76bf9a277c5c3c209db219ab135c4c5ee0ffa1",
+    "configs/models.yaml": "ce3d351d4fe1f840e1499095aa5027bd5bd0b7fc704c2728886b60d7d3eae82c",
+    "configs/operators.yaml": "90f3ce23bc09eaf4d5e052318d25554d39ae2af982c8aa987d524252e05a1714",
+    "configs/p3.yaml": "f3fe3ec363a45a821a26b41c5a83690c011ebf9936a9d33675ecd3fcd5669178",
+    "configs/p3_external.yaml": "7c9b8d781b63696ea99675e8b6d5903489aeac30a5d5e5f27692005d57577101",
+    "configs/p3_real.yaml": "2490afc7c4cf28b69c465d74079db0719a7afa8624fc9cc5d91dc68fce8f79be",
+    "configs/phase2.yaml": "d2f1a7f65179fc2e053a9986949995b6a95e19a95f36b9e0dc2d1d5795f26c49",
+    "configs/phase3.yaml": "7f35db88c8e91c0dc06912de88fea442f71b372cc0c31e84187c2f6483bca58c",
+    "configs/phase4.yaml": "7242688d995e2803a468b13d7dd1cdb8975dff140ce92714e752b1213ad3ef03",
+    "configs/phase4_operators.yaml": "ece482ed8ae90841910decd8357afc4546814aa53600729bf133a602fa2c7860",
+    "configs/phase5.yaml": "7c14d463b9f10b1d73e4ea41fd74a2f34e5838cbda0254fd28e39a070a069e2b",
+    "configs/phase6.yaml": "29c4a99bb9be40f872558886b7f7975f4bbedd52f5fb1bde2ff1e990e22bfe8e",
+    "configs/project.yaml": "d7a84a18d05a117fc2414609a8024bb3f21639f36a91518d51e5a3b75dd867c8",
+    "src/agentic_soft_sensing/__init__.py": "20a5d55c5d3746bac6ca15634826112fc61e64075b84442fadfd3a9adda81490",
+    "src/agentic_soft_sensing/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "src/agentic_soft_sensing/ablation/__init__.py": "e0d007766658845fefac7611401caf76910dc08a7e43112a7063d7d4f7808538",
+    "src/agentic_soft_sensing/ablation/efficiency.py": "f89bd590bf02ce7147451454804fdc468ed741938ae2acb7f321f395928668c7",
+    "src/agentic_soft_sensing/ablation/experiment.py": "4a571079e043e75eb09ae072af2bb942a1625e1099aca49d5a693e966ba6c4de",
+    "src/agentic_soft_sensing/ablation/lifecycle.py": "84172065dd496b7848c2980b1063ab72c30e19d3d2d397fc206bc5797ac5e4ad",
+    "src/agentic_soft_sensing/ablation/missing.py": "86012b7bb9ae1b8c7b0a2a9c10ed53da35b5fdffc53443eca135efb3409819f3",
+    "src/agentic_soft_sensing/ablation/models.py": "7eff00d7185e5b956aaf9dfafea8f9fcdaa495d2447891bce338706a08ed4106",
+    "src/agentic_soft_sensing/ablation/operators.py": "a0be7f63a40d723165f977f043485d38d7f03c43251cd65b4e56c0ab043d49b2",
+    "src/agentic_soft_sensing/ablation/statistics.py": "8ec4eb4f7f03d43bbaa14688b1f3e00167b57b29b5014a2a995ec0a681ad74ed",
+    "src/agentic_soft_sensing/ablation/transfer.py": "0787d99c8c83d194f58a1781aec8b4324d9a59d62b8c137c226b878d3d8adb87",
+    "src/agentic_soft_sensing/ablation/variants.py": "5f2ba716c81fb78a28b0d0b0a26ce6ac7a8f74242d520869dbb1c2741973c3e8",
+    "src/agentic_soft_sensing/adaptation/__init__.py": "ad302936103f95c5374c37600d79c883900b18b6ca3aea04b8df200bb2293689",
+    "src/agentic_soft_sensing/adaptation/experiment.py": "86eb0d9b6d0e4f5d8435a68e988995bd251f23e6465a5e5028739787739d160f",
+    "src/agentic_soft_sensing/adaptation/missingness.py": "2b52e533e3be45b5d4305a784aad606f0a482b9281339aaecfe15841559d1cea",
+    "src/agentic_soft_sensing/adaptation/planner.py": "01ae2fdb6925184a01ab4b60b1955995aab5ad3058c5381ae837568b9e028049",
+    "src/agentic_soft_sensing/adaptation/strategies.py": "764d61ea394bb7f7f842f9d4b754a03d36e7e338c1e0023522f79aaac8576e0a",
+    "src/agentic_soft_sensing/cli.py": "570c3768d761714e48c479b4fa6a032b969790c772e7acb435877d4c7c8acd32",
+    "src/agentic_soft_sensing/config.py": "a9e299c23dd60d0c7bd9a26302b0a23c4feb817007ffae7f8135092d51474206",
+    "src/agentic_soft_sensing/contracts.py": "a27c7d2aff8becbf5e755d3c4f02a5c1eca1dc1db1e94a7eec64c658f2d1f66b",
+    "src/agentic_soft_sensing/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/data/audit.py": "0d0d1ef661ea152aa8c2bdb5de5adbd43f0a64289463fec826e76422a95628c5",
+    "src/agentic_soft_sensing/data/features.py": "d448b9084cef41001bcf8f42e6575b23e192434d79bffed782b4a89aca8de50f",
+    "src/agentic_soft_sensing/data/loaders.py": "0ad1d5aae91b543f5c88e8f046a422c0c3fb498a75b458763e85f4fed551ad77",
+    "src/agentic_soft_sensing/data/splits.py": "a131a683c4fe3099766386778f4ea42719fbe747c98d07d74fa0d97acfcfb692",
+    "src/agentic_soft_sensing/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/evaluation/baseline.py": "8be545d0da673626f665d46dc5a8e7ac2d14a46f1ebc2c8ac36749a3b6033c03",
+    "src/agentic_soft_sensing/evaluation/metrics.py": "09e2a505846ffd6ddd2be8ce11a23919a3548115bf8dcc01b93d38cb7f35d3c7",
+    "src/agentic_soft_sensing/intelligence/__init__.py": "c418618dcd4fc5962afc9159de8c187f312533f7f4dd18eb0d726613febcf56f",
+    "src/agentic_soft_sensing/intelligence/diagnosis.py": "c597fb220b52f4c022b051b7b869d9a9e46cecff6a1f1af3000aeb70dd21e0c6",
+    "src/agentic_soft_sensing/intelligence/experiment.py": "1355ce33c75f75cab566243eddc37f3ee76576c970b1843b9bf9f6762d95b8e7",
+    "src/agentic_soft_sensing/intelligence/features.py": "f7ca548b0c34c7ad27ce3b453e4f507bc2049ec60032e2773f6d35a4105b196c",
+    "src/agentic_soft_sensing/intelligence/llm.py": "03d72f137ebea67980748b90630e6d6dcb77f1cc6c459e2603f57936e84b58f3",
+    "src/agentic_soft_sensing/intelligence/operators.py": "f52e23e9fc9cf81e85b0c2fd8f06f3dd34d74dfecba0a1ff1dc3b049fb45aad4",
+    "src/agentic_soft_sensing/intelligence/uncertainty.py": "96e5adf526687189c55aa2122e9ad5c867d20e0366e1aa57d177608d1885cc1e",
+    "src/agentic_soft_sensing/lifecycle/__init__.py": "b6b7d03b81d731a0039c6f18fe6e0bdfda2a1853216fc855f67ac5aa18c6dc6d",
+    "src/agentic_soft_sensing/lifecycle/admission.py": "a019283befab33917ef293683c7080fdf07a524f8298d3682ad5e79cefe8e2ba",
+    "src/agentic_soft_sensing/lifecycle/events.py": "be9aa91f518ad94ea2bad6fa93d4581e379b5b0af9e6cdb6eaa567220b920cf9",
+    "src/agentic_soft_sensing/lifecycle/experiment.py": "ad5444f64891e1b41f19cb6ac42e37bb459b62b83c3cffd7802f741e6d1c21c8",
+    "src/agentic_soft_sensing/lifecycle/gate.py": "cf33a49954836d35b8a10d43e9568c1a89d8e0bb8e15e27da251f727d3c87b87",
+    "src/agentic_soft_sensing/lifecycle/manager.py": "7cabb8b3349f31d4df34212c457ede52a599876986ecdabeeddc232b954ad7dc",
+    "src/agentic_soft_sensing/lifecycle/sandbox.py": "9f2415e602ad7881542b99aabe5e55593ff4507b1cab3158baa4911c47b67bb3",
+    "src/agentic_soft_sensing/lifecycle/strategies.py": "9b1f978179a00e84fa3ae9f8f37102307be9d612840c297461ced7276e039aac",
+    "src/agentic_soft_sensing/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/models/baselines.py": "0164891d3b0ab4d0782141f6938e0170b1aa312e6ab889b6091c1f6ad08f00d2",
+    "src/agentic_soft_sensing/operators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/orchestration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/orchestration/workflow.py": "f0ca006b02ad2c86b9a73dbf206eb86102cb087acebfbd373840b39ec4a104a4",
+    "src/agentic_soft_sensing/provenance.py": "c98cbd4d273375e53aac202cfba2b05d73f9b9ba092d62e229b6763aabfc0d3c",
+    "src/agentic_soft_sensing/registry.py": "b4990e4125a910393cba657470e844f5fa860be8d70eb75f413d97d6a44bf043",
+    "src/agentic_soft_sensing/reports/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/reports/llm_writer.py": "7ba63aa212a35569ac049d89065eb1ce84f92d7964366116d5d94cda73b0d6b2",
+    "src/agentic_soft_sensing/reports/p3_external_writer.py": "8912ab08618142addc4f796e92b5cbed387836dc03d4a7f234fb648491161962",
+    "src/agentic_soft_sensing/reports/p3_real_writer.py": "12854f8b3a3a67f568a29727ecececdabdac93a8175b951d33b6ca7e40e57a53",
+    "src/agentic_soft_sensing/reports/p3_writer.py": "163fd34fab5aa453e081bf973f22476420c3a6a2b6d3f98986ac7f0ca0016526",
+    "src/agentic_soft_sensing/reports/phase2_writer.py": "4097899ce47275ffe66ad782c15ef765a0440955e4cb7521ce83a0e45cd738c8",
+    "src/agentic_soft_sensing/reports/phase3_writer.py": "a33693c0c2022eb801f52cb58040fc341af39873b40b0b4ba14fc49d14db6fa1",
+    "src/agentic_soft_sensing/reports/phase4_writer.py": "fa03ae03cee699b61b757d35cd2c3d19e3dff649b165b9b608d5be91d61238a9",
+    "src/agentic_soft_sensing/reports/phase5_writer.py": "8266e2fc8854fea454774460c6b399bf7ca19eb8b5c84935f5edd1a45d32b461",
+    "src/agentic_soft_sensing/reports/phase6_writer.py": "5ea4f9927d8a2637200fcbfcdd1548e3b9cb8340afa5e941fa883a8fe243e926",
+    "src/agentic_soft_sensing/reports/writer.py": "bcb8f7cb5885a6061136df7a06c31b8b91111a1f2c0403545a86a1f0713be269",
+    "src/agentic_soft_sensing/system/__init__.py": "294d145258b3f8cd990d68f1fbb9ad8a000bb8af46a6884beaa36d5ca270052c",
+    "src/agentic_soft_sensing/system/contracts.py": "ebe8583f082ee8eeff433b032cec053e321a41ff2291b530745d5cd98c91cb7d",
+    "src/agentic_soft_sensing/system/experiment.py": "d2aa79d14106e9eef5d7bb7c26120630ccb82690c9333509f2ba8680f27db91b",
+    "src/agentic_soft_sensing/system/external.py": "6d9b52c245539781c5f84c04b04afbff39901343c5f64514ed6f381bb3238909",
+    "src/agentic_soft_sensing/system/readiness.py": "b334b100b92d9877e1fda954af33cea5d498ab338c9a184fbb9b0b05497610f1",
+    "src/agentic_soft_sensing/system/real_data.py": "314eca5ed657515885ad2a82cd6c8e434cfc4d0f48131fa217cbf35af0aeb2db",
+    "src/agentic_soft_sensing/system/real_experiment.py": "6db06b7c87d09ce8cceb9fd77350051f8ce1cae7b9a8e0c4eb83b580e6f4f550",
+    "src/agentic_soft_sensing/system/real_tools.py": "c0e16793ef28e1cd0fc05418bf708793f14fcd30d9c6e5d9f61b25b84eccdbe4",
+    "src/agentic_soft_sensing/system/roles.py": "28b5723ebd7a9df18858ccf30ccb6e2becba303b3aab8855236d99292e6ffa1a",
+    "src/agentic_soft_sensing/system/tools.py": "586a0d795c6c2abda3a5fafd7799a3a598986c57e57d12deaa894d382183e37e",
+    "src/agentic_soft_sensing/system/workflow.py": "231eef571d107a84b3502375d3935b45a3e6fe60e5ab942c6981c18fe828ff8d",
+    "src/agentic_soft_sensing/transfer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/transfer/experiment.py": "4d1ea8dee9de4b79b89bfee23037444a3b78ec2467eb963e5c1f36ede6d03f40",
+    "src/agentic_soft_sensing/transfer/retrieval.py": "3956b0df4298ce15febc9b4e84bc9e5651098e35aad7a00c9ed1a6a7091c118e",
+    "src/agentic_soft_sensing/transfer/strategies.py": "39d0198db63d28436a9e44654481f361a2037d570a8e6d999e00bfe22a377d41"
+  }
+}

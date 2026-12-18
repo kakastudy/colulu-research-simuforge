@@ -1,0 +1,7 @@
+84 tests passed; synthetic 120 runs; real 14 runs / 34832 predictions
+external: blocked; target kind verified; six remaining blockers; Fomer SI warning; no training/merge
+strict known units: 57/59; explicit unknown: latest__R, mean6h__R
+trace: 120 synthetic and 14 real scenario operator-call lists; KNN/MICE/subset/risk and T2 residual ridge verified
+real rollback: lag 0 chunk 5 / fallback 0 / counterfactual 20; lag 120 chunk 2 / fallback 0 / counterfactual 23
+real elapsed_seconds=134.875999689
+all assertions passed

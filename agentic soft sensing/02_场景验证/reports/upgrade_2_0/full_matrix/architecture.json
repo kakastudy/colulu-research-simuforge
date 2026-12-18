@@ -1,0 +1,444 @@
+{
+  "failure": {
+    "backend": "langgraph",
+    "budget": {
+      "max_feature_candidates": 12,
+      "max_feature_count": 12,
+      "max_model_trials": 4,
+      "max_seconds": 60,
+      "target_label_budget": null
+    },
+    "contract": {
+      "asset_id": "synthetic_A",
+      "horizon_minutes": 60,
+      "release_lag_rows": 3,
+      "scope": "synthetic controlled demo",
+      "splits": {
+        "test": 200,
+        "train": 600,
+        "validation": 200
+      },
+      "target": "synthetic_target",
+      "target_unit": "synthetic"
+    },
+    "diagnosis": {
+      "best_lag": 3,
+      "causes": [
+        "lag_information_gap"
+      ],
+      "declared_lag": 3,
+      "expected_lag_available": false,
+      "lag_correlations": {
+        "0": 0.35282012846007327,
+        "1": 0.5059145290133065,
+        "2": 0.7171662800777406,
+        "3": 0.9635296349432878,
+        "4": 0.8055250498043991,
+        "5": 0.6759150352548324,
+        "6": 0.5974955246365486,
+        "7": 0.40439069744287015,
+        "8": 0.26468030704153783
+      },
+      "missing_fraction": 0.0,
+      "primary_cause": "lag_information_gap",
+      "sensor_noise_ratio": 0.6863717526484077,
+      "target_noise_ratio": 0.6347777610791919
+    },
+    "error": {
+      "message": "controlled feature tool failure",
+      "node": "feature_discovery",
+      "type": "RuntimeError"
+    },
+    "gate": {
+      "decision": "keep_baseline",
+      "deployment_allowed": false,
+      "reasons": [
+        "tool_failure",
+        "feature_discovery"
+      ]
+    },
+    "knowledge": {
+      "constraints": {
+        "physical_max": 5,
+        "physical_min": -5
+      },
+      "relations": [
+        {
+          "causal": true,
+          "id": "declared_lag",
+          "lag_rows": 3
+        }
+      ],
+      "source": "declared synthetic lag contract; not industrial causality",
+      "version": "2.0.0"
+    },
+    "llm_calls": 0,
+    "planner_source": "deterministic_rules",
+    "role_order": [
+      "orchestrator",
+      "data_intelligence",
+      "predictability",
+      "process_knowledge",
+      "feature_discovery",
+      "model_architect",
+      "capability",
+      "adaptation",
+      "runtime",
+      "independent_validator"
+    ],
+    "roles": {
+      "adaptation": "直传、输入适配、重构、模型适配或拒绝",
+      "capability": "能力资产封装与版本化证据（工具步骤）",
+      "data_intelligence": "数据契约、时间切分、标签可用性",
+      "feature_discovery": "假设驱动的因果特征与版本化算子",
+      "independent_validator": "独立准入、冻结测试、失败保持与审计",
+      "model_architect": "模型候选、训练、验证与预算",
+      "orchestrator": "任务分解、预算、调度；不直接计算或发布",
+      "predictability": "低精度原因、信息缺口、可预测性诊断",
+      "process_knowledge": "工艺语义、约束、知识来源与适用边界",
+      "runtime": "漂移、延迟标签、影子、回退与运行状态"
+    },
+    "scope": "synthetic end-to-end architecture; no industrial deployment or LLM claim",
+    "trace": [
+      {
+        "elapsed_seconds": 1.1541999811015557e-05,
+        "node": "orchestrator",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 0.0016068969998741522,
+        "node": "data_intelligence",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 0.0026567860004433896,
+        "node": "predictability",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 2.877000042644795e-06,
+        "node": "process_knowledge",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 5.1830002121278085e-06,
+        "error": "controlled feature tool failure",
+        "node": "feature_discovery",
+        "status": "error"
+      },
+      {
+        "node": "model_architect",
+        "status": "skipped_after_failure"
+      },
+      {
+        "node": "capability",
+        "status": "skipped_after_failure"
+      },
+      {
+        "node": "adaptation",
+        "status": "skipped_after_failure"
+      },
+      {
+        "node": "runtime",
+        "status": "skipped_after_failure"
+      },
+      {
+        "elapsed_seconds": 3.950000063923653e-06,
+        "node": "independent_validator",
+        "status": "ok"
+      }
+    ]
+  },
+  "normal": {
+    "adaptation": {
+      "action": "reject_fallback",
+      "order": [
+        "direct_transfer",
+        "input_adaptation",
+        "feature_reconstruction",
+        "model_adaptation",
+        "model_reconstruction",
+        "reject_fallback"
+      ],
+      "reason": "target_unit_or_horizon_incompatible"
+    },
+    "asset": {
+      "capability_id": "synthetic_agentic_system_demo",
+      "evidence": {
+        "cross_device_validated": false,
+        "field_deployment": false,
+        "validation": {
+          "bias": -0.0013882442623346174,
+          "mae": 0.06616837868142736,
+          "n": 200,
+          "r2": 0.9904804432298133,
+          "rmse": 0.081704677177944
+        }
+      },
+      "feature": {
+        "names": [
+          "x_current",
+          "x_lag3",
+          "x_lag6"
+        ],
+        "registry_version": "2.0.0"
+      },
+      "model": {
+        "id": "ridge",
+        "params": {
+          "alpha": 1.0
+        },
+        "version": "2.0.0"
+      },
+      "observation": {
+        "asset_id": "synthetic_A",
+        "horizon_minutes": 60,
+        "release_lag_rows": 3,
+        "scope": "synthetic controlled demo",
+        "splits": {
+          "test": 200,
+          "train": 600,
+          "validation": 200
+        },
+        "target": "synthetic_target",
+        "target_unit": "synthetic"
+      },
+      "operator": {
+        "ids": [
+          "op.sensor_lag"
+        ],
+        "versions": {
+          "op.sensor_lag": "2.0.0"
+        }
+      },
+      "process_knowledge": {
+        "constraints": {
+          "physical_max": 5,
+          "physical_min": -5
+        },
+        "relations": [
+          {
+            "causal": true,
+            "id": "declared_lag",
+            "lag_rows": 3
+          }
+        ],
+        "source": "declared synthetic lag contract; not industrial causality",
+        "version": "2.0.0"
+      },
+      "strategy": {
+        "deployment_allowed": false,
+        "fallback": "base",
+        "transfer_order": [
+          "direct_transfer",
+          "input_adaptation",
+          "feature_reconstruction",
+          "model_adaptation",
+          "model_reconstruction",
+          "reject_fallback"
+        ]
+      },
+      "version": "2.0.0-matrix"
+    },
+    "backend": "langgraph",
+    "budget": {
+      "max_feature_candidates": 12,
+      "max_feature_count": 12,
+      "max_model_trials": 4,
+      "max_seconds": 60,
+      "target_label_budget": null
+    },
+    "candidates": [
+      {
+        "features": [
+          "x_current"
+        ],
+        "id": "base",
+        "validation": {
+          "bias": 0.07425366355389527,
+          "mae": 0.599265979616846,
+          "n": 200,
+          "r2": 0.15815127352463743,
+          "rmse": 0.7683437872314467
+        }
+      },
+      {
+        "features": [
+          "x_current",
+          "x_lag3",
+          "x_lag6"
+        ],
+        "id": "hypothesis_driven",
+        "validation": {
+          "bias": -0.0013882442623346174,
+          "mae": 0.06616837868142736,
+          "n": 200,
+          "r2": 0.9904804432298133,
+          "rmse": 0.081704677177944
+        }
+      }
+    ],
+    "contract": {
+      "asset_id": "synthetic_A",
+      "horizon_minutes": 60,
+      "release_lag_rows": 3,
+      "scope": "synthetic controlled demo",
+      "splits": {
+        "test": 200,
+        "train": 600,
+        "validation": 200
+      },
+      "target": "synthetic_target",
+      "target_unit": "synthetic"
+    },
+    "diagnosis": {
+      "best_lag": 3,
+      "causes": [
+        "lag_information_gap"
+      ],
+      "declared_lag": 3,
+      "expected_lag_available": false,
+      "lag_correlations": {
+        "0": 0.35282012846007327,
+        "1": 0.5059145290133065,
+        "2": 0.7171662800777406,
+        "3": 0.9635296349432878,
+        "4": 0.8055250498043991,
+        "5": 0.6759150352548324,
+        "6": 0.5974955246365486,
+        "7": 0.40439069744287015,
+        "8": 0.26468030704153783
+      },
+      "missing_fraction": 0.0,
+      "primary_cause": "lag_information_gap",
+      "sensor_noise_ratio": 0.6863717526484077,
+      "target_noise_ratio": 0.6347777610791919
+    },
+    "features": [
+      "x_current",
+      "x_lag3",
+      "x_lag6"
+    ],
+    "frozen_test": {
+      "bias": 0.0010481362373543765,
+      "mae": 0.06530311691896934,
+      "n": 200,
+      "r2": 0.9913942758172016,
+      "rmse": 0.0787880590072926
+    },
+    "gate": {
+      "decision": "shadow_only",
+      "deployment_allowed": false,
+      "reasons": [
+        "validation_margin_met",
+        "production_deployment_not_authorized"
+      ]
+    },
+    "hypothesis": "H_lag_information_gap",
+    "knowledge": {
+      "constraints": {
+        "physical_max": 5,
+        "physical_min": -5
+      },
+      "relations": [
+        {
+          "causal": true,
+          "id": "declared_lag",
+          "lag_rows": 3
+        }
+      ],
+      "source": "declared synthetic lag contract; not industrial causality",
+      "version": "2.0.0"
+    },
+    "llm_calls": 0,
+    "operator_versions": {
+      "op.sensor_lag": "2.0.0"
+    },
+    "planner_source": "deterministic_rules",
+    "role_order": [
+      "orchestrator",
+      "data_intelligence",
+      "predictability",
+      "process_knowledge",
+      "feature_discovery",
+      "model_architect",
+      "capability",
+      "adaptation",
+      "runtime",
+      "independent_validator"
+    ],
+    "roles": {
+      "adaptation": "直传、输入适配、重构、模型适配或拒绝",
+      "capability": "能力资产封装与版本化证据（工具步骤）",
+      "data_intelligence": "数据契约、时间切分、标签可用性",
+      "feature_discovery": "假设驱动的因果特征与版本化算子",
+      "independent_validator": "独立准入、冻结测试、失败保持与审计",
+      "model_architect": "模型候选、训练、验证与预算",
+      "orchestrator": "任务分解、预算、调度；不直接计算或发布",
+      "predictability": "低精度原因、信息缺口、可预测性诊断",
+      "process_knowledge": "工艺语义、约束、知识来源与适用边界",
+      "runtime": "漂移、延迟标签、影子、回退与运行状态"
+    },
+    "runtime": {
+      "detection_delay_rows": 6,
+      "label_delay_rows": 3,
+      "rollback_success": true,
+      "scope": "synthetic controlled event; not field drift or deployment safety"
+    },
+    "scope": "synthetic end-to-end architecture; no industrial deployment or LLM claim",
+    "selected": "hypothesis_driven",
+    "trace": [
+      {
+        "elapsed_seconds": 4.8271999730786774e-05,
+        "node": "orchestrator",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 0.0021162799994272063,
+        "node": "data_intelligence",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 0.0029499599995688186,
+        "node": "predictability",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 3.397999535081908e-06,
+        "node": "process_knowledge",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 3.805000233114697e-06,
+        "node": "feature_discovery",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 0.01644726199992874,
+        "node": "model_architect",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 4.7790999815333635e-05,
+        "node": "capability",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 1.476499983255053e-05,
+        "node": "adaptation",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 0.015946083000017097,
+        "node": "runtime",
+        "status": "ok"
+      },
+      {
+        "elapsed_seconds": 0.0035195729997212766,
+        "node": "independent_validator",
+        "status": "ok"
+      }
+    ]
+  },
+  "scope": "end-to-end 9-role Agentic architecture plus capability asset tool; failure safety demonstrated"
+}

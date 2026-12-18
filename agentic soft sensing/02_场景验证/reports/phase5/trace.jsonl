@@ -1,0 +1,18 @@
+{"stage": "e5_lifecycle", "status": "started", "timestamp": "2026-12-14T06:53:29.707192+00:00"}
+{"release_lag_minutes": 0, "stage": "e5_lag", "status": "started", "timestamp": "2026-12-14T06:53:36.281678+00:00"}
+{"drift_f1": 0.0, "release_lag_minutes": 0, "scenario": "clean", "seed": 42, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:53:52.934750+00:00"}
+{"drift_f1": 0.0, "release_lag_minutes": 0, "scenario": "clean", "seed": 43, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:54:09.984848+00:00"}
+{"drift_f1": 0.0, "release_lag_minutes": 0, "scenario": "clean", "seed": 44, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:54:27.040662+00:00"}
+{"drift_f1": 0.5052109181141439, "release_lag_minutes": 0, "scenario": "stress", "seed": 42, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:54:44.104553+00:00"}
+{"drift_f1": 0.5114200595829196, "release_lag_minutes": 0, "scenario": "stress", "seed": 43, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:55:01.148702+00:00"}
+{"drift_f1": 0.510214250124564, "release_lag_minutes": 0, "scenario": "stress", "seed": 44, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:55:19.183796+00:00"}
+{"release_lag_minutes": 0, "residual_threshold": 0.1110133764069147, "stage": "e5_lag", "status": "completed", "timestamp": "2026-12-14T06:55:19.194473+00:00"}
+{"release_lag_minutes": 120, "stage": "e5_lag", "status": "started", "timestamp": "2026-12-14T06:55:19.195861+00:00"}
+{"drift_f1": 0.0, "release_lag_minutes": 120, "scenario": "clean", "seed": 42, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:55:36.518332+00:00"}
+{"drift_f1": 0.0, "release_lag_minutes": 120, "scenario": "clean", "seed": 43, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:55:54.126821+00:00"}
+{"drift_f1": 0.0, "release_lag_minutes": 120, "scenario": "clean", "seed": 44, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:56:11.501307+00:00"}
+{"drift_f1": 0.5424710424710424, "release_lag_minutes": 120, "scenario": "stress", "seed": 42, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:56:29.828090+00:00"}
+{"drift_f1": 0.5485272815065186, "release_lag_minutes": 120, "scenario": "stress", "seed": 43, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:56:47.810411+00:00"}
+{"drift_f1": 0.541747572815534, "release_lag_minutes": 120, "scenario": "stress", "seed": 44, "stage": "e5_scenario", "status": "completed", "timestamp": "2026-12-14T06:57:05.469251+00:00"}
+{"release_lag_minutes": 120, "residual_threshold": 0.15020234372413135, "stage": "e5_lag", "status": "completed", "timestamp": "2026-12-14T06:57:05.481053+00:00"}
+{"stage": "e5_lifecycle", "status": "completed", "timestamp": "2026-12-14T06:57:09.455017+00:00"}

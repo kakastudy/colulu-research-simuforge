@@ -1,0 +1,74 @@
+agentic:
+  version: 2.0.0
+  development_seeds: [42, 43]
+  holdout_seeds: [44]
+  synthetic_domains: [blast_like, fermentation_like]
+  synthetic_scenarios: [clean, recoverable_drift, unsafe_candidate, critical_missing, noncritical_missing, tool_failure, post_deploy_degradation, unit_mismatch, insufficient_shadow, unavailable_shadow_labels]
+  variants: [A0_full, A1_no_capability, A2_no_feature_knowledge, A3_no_transfer_agent, A4_no_adaptation_agent, A5_no_gate, A6_no_uncertainty, A7_no_rollback, A8_rules, A9_planning_only]
+  optimized_variant: A0_optimized
+  transfer:
+    minimum_improvement: 0.10
+    chronological_blocks: 3
+    minimum_block_wins: 3
+    minimum_target_labels: 50
+    direct_fallback: true
+  missing:
+    fallback: knn
+    minimum_improvement: 0.10
+    minimum_state_rows: 100
+  feedback:
+    development_folds: [0, 1]
+    holdout_folds: [2]
+    transfer_grid:
+      - {minimum_improvement: 0.02, minimum_block_wins: 2, minimum_target_labels: 10}
+      - {minimum_improvement: 0.02, minimum_block_wins: 3, minimum_target_labels: 50}
+      - {minimum_improvement: 0.05, minimum_block_wins: 2, minimum_target_labels: 10}
+      - {minimum_improvement: 0.05, minimum_block_wins: 3, minimum_target_labels: 50}
+      - {minimum_improvement: 0.10, minimum_block_wins: 2, minimum_target_labels: 10}
+      - {minimum_improvement: 0.10, minimum_block_wins: 3, minimum_target_labels: 50}
+    missing_grid:
+      - {minimum_improvement: 0.02, minimum_state_rows: 50}
+      - {minimum_improvement: 0.02, minimum_state_rows: 100}
+      - {minimum_improvement: 0.05, minimum_state_rows: 50}
+      - {minimum_improvement: 0.05, minimum_state_rows: 100}
+      - {minimum_improvement: 0.10, minimum_state_rows: 50}
+      - {minimum_improvement: 0.10, minimum_state_rows: 100}
+  admission_runtime:
+    enabled: true
+    warmup_repeats: 1
+    measurement_repeats: 3
+    max_candidate_inference_ms_per_row: 5.0
+    max_candidate_cpu_ms_per_row: 5.0
+    max_process_rss_mb: 2048.0
+  privacy:
+    send_industrial_observations: false
+    send_synthetic_flags_only: true
+    send_expected_actions: false
+    send_hidden_failures: false
+  real_benchmark:
+    enabled_by_default: false
+    release_lags_minutes: [0, 120]
+    rolling_train_end_fractions: [0.55, 0.70, 0.85]
+    rolling_validation_fraction: 0.075
+    rolling_test_fraction: 0.075
+    target_label_budgets: [0.0, 0.01, 0.05, 0.10, 0.20]
+    seeds: [42, 43, 44]
+    missing_mechanisms: [mcar, continuous, structural, importance, joint]
+    missing_ratios: [0.10, 0.20, 0.30, 0.50]
+    importance_permutations: 2
+    include_mice_baseline: true
+    transfer_minimum_improvement: 0.02
+    transfer_chronological_blocks: 3
+    transfer_minimum_block_wins: 2
+    transfer_minimum_target_labels: 10
+    missing_minimum_improvement: 0.02
+    missing_minimum_state_rows: 50
+    block_days: 7
+    bootstrap_resamples: 1000
+    bootstrap_seed: 2026
+    minimum_blocks_per_fold: 3
+  note: >-
+    The literal LLM proposes policy from allowlisted synthetic flags or a generic real-task
+    template. It never receives industrial rows, labels, feature values or reports. Local
+    evidence, independent gates and rollback remain authoritative. Development seeds select
+    feedback policies; the held-out seed is not used for selection.

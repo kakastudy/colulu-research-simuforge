@@ -1,0 +1,23 @@
+﻿column,role,unit,note
+化验时间,timestamp,not specified,Workbook header is Chinese for assay/lab time; sampling versus result-release time not specified.
+Oxygen enrichment rate,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Blast furnace permeability index,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Enriching oxygen flow,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Cold blast flow,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Blast momentum,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Blast furnace bosh gas volume,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Blast furnace bosh gas index,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Theoretical combustion temperature,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Top gas pressure,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Enriching oxygen pressure,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Cold blast pressure,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Total pressure drop,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Hot blast pressure,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Actual blast velocity,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Cold blast temperature,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Hot blast temperature,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Top temperature,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Blast humidity,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Coal injection set value,process_feature,not specified,Original column name retained; unit not explicitly stated in the downloaded file.
+Fomer SI,historical_feature_unverified,not specified,"Original spelling retained; not equal to previous SI in any of 4,387 comparisons; construction and availability not specified."
+SI,target,not specified,Target column; original unit not explicitly stated in repository README or workbook header.

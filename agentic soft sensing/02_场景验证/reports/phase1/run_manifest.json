@@ -1,0 +1,112 @@
+{
+  "artifacts": {
+    "audit": "/home/user/agentic_soft_sensing/reports/phase1/data_audit.json",
+    "baseline": "/home/user/agentic_soft_sensing/reports/phase1/baseline_results.json",
+    "registry": "/home/user/agentic_soft_sensing/reports/phase1/model_registry.json",
+    "report": "/home/user/agentic_soft_sensing/reports/phase1/PHASE1_REPORT.md",
+    "trace": "/home/user/agentic_soft_sensing/reports/phase1/trace.jsonl"
+  },
+  "config": {
+    "baseline": {
+      "block_bootstrap_resamples": 200,
+      "block_days": 7,
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2",
+        "bias"
+      ],
+      "models": [
+        "persistence",
+        "ridge",
+        "pls",
+        "svr",
+        "random_forest"
+      ],
+      "save_model_artifacts": true,
+      "save_test_predictions": true,
+      "tune_on_test": false
+    },
+    "forecast": {
+      "feature_set": "mendeley_v1",
+      "history_window_hours": 6,
+      "horizon_minutes": 60,
+      "label_release_lag_minutes": [
+        0,
+        120
+      ],
+      "label_release_policy": "explicit_assumption_not_observed",
+      "min_released_labels": 3,
+      "min_sensor_rows": 6,
+      "sensor_delay_minutes": 0,
+      "sensor_timestamp_policy": "timestamp_assumed_available_at_timestamp",
+      "target": "hot_metal_si",
+      "target_unit": "percent"
+    },
+    "project": {
+      "current_phase": "phase1_foundation",
+      "external_dataset": "zju_ironmaking",
+      "id": "agentic_soft_sensing",
+      "initial_plan": "../uploads/Agentic_Soft_Sensing_Research_Framework_and_Experiments.md",
+      "initial_plan_version": "Research Framework v1.0",
+      "objective": "Build a complete, extensible, verifiable Agentic Soft Sensing system for model/operator understanding, transfer, missing-factor adaptation, diagnosis, risk assessment and constrained lifecycle management; blast furnace is the first case, not the research boundary.",
+      "primary_dataset": "mendeley_blast_furnace",
+      "seed": 42,
+      "version": "0.1.0"
+    },
+    "split": {
+      "method": "chronological_by_target_row",
+      "note": "Features are causal and only use information available at forecast origin. Purge is zero because the feature builder explicitly enforces origin and release-time boundaries.",
+      "purge_minutes": 0,
+      "test_fraction": 0.15,
+      "train_fraction": 0.7,
+      "validation_fraction": 0.15
+    }
+  },
+  "data_root": "/home/user/data",
+  "environment": {
+    "PyYAML": "6.0.4",
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "pandas": "2.2.3",
+    "platform": "Linux-6.1.190+-x86_64-with-glibc2.41",
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1"
+  },
+  "git_revision": null,
+  "phase": "phase1_foundation",
+  "run_id": "2026-12-14T04:01:21.334015+00:00",
+  "seed": 42,
+  "source_hashes": {
+    "configs/datasets.yaml": "36997253ed21febebef50080c9d7ea5a3792044bec47eb1e7757232338c9b9dc",
+    "configs/feature_sets.yaml": "c2b86e2056ae3a7436af311712392785bcd7d1de501ae8580f04262dcbe79d16",
+    "configs/models.yaml": "5aaf121b1a1c9248e30f589dce7f1e188976629e1c2ead689895589dfa44bd8d",
+    "configs/operators.yaml": "acc429f4ab3414cc1f5f373b71bd2a7275a0839f19163f3b75b09242d45e5d1e",
+    "configs/project.yaml": "8de8838778ab0fda29a0108fbd1c320f78469bd865347805eb2263bd8406ffc7",
+    "src/agentic_soft_sensing/__init__.py": "20a5d55c5d3746bac6ca15634826112fc61e64075b84442fadfd3a9adda81490",
+    "src/agentic_soft_sensing/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "src/agentic_soft_sensing/cli.py": "ef97ea943416ef1e187634fcf19f05ba18075fb94741f16134c9177b7b2ed2a0",
+    "src/agentic_soft_sensing/config.py": "a9e299c23dd60d0c7bd9a26302b0a23c4feb817007ffae7f8135092d51474206",
+    "src/agentic_soft_sensing/contracts.py": "b7f65e8d87b8990d2b90176a77afe06989c47b8fd1005aae6c6b059e6335dd85",
+    "src/agentic_soft_sensing/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/data/audit.py": "0d0d1ef661ea152aa8c2bdb5de5adbd43f0a64289463fec826e76422a95628c5",
+    "src/agentic_soft_sensing/data/features.py": "d448b9084cef41001bcf8f42e6575b23e192434d79bffed782b4a89aca8de50f",
+    "src/agentic_soft_sensing/data/loaders.py": "0ad1d5aae91b543f5c88e8f046a422c0c3fb498a75b458763e85f4fed551ad77",
+    "src/agentic_soft_sensing/data/splits.py": "a131a683c4fe3099766386778f4ea42719fbe747c98d07d74fa0d97acfcfb692",
+    "src/agentic_soft_sensing/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/evaluation/baseline.py": "8be545d0da673626f665d46dc5a8e7ac2d14a46f1ebc2c8ac36749a3b6033c03",
+    "src/agentic_soft_sensing/evaluation/metrics.py": "09e2a505846ffd6ddd2be8ce11a23919a3548115bf8dcc01b93d38cb7f35d3c7",
+    "src/agentic_soft_sensing/lifecycle/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/lifecycle/gate.py": "35aa5e814fe897e74647d596e137179c932ff23e5be421729460bf0a94d4d9b2",
+    "src/agentic_soft_sensing/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/models/baselines.py": "0164891d3b0ab4d0782141f6938e0170b1aa312e6ab889b6091c1f6ad08f00d2",
+    "src/agentic_soft_sensing/operators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/orchestration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/orchestration/workflow.py": "f0ca006b02ad2c86b9a73dbf206eb86102cb087acebfbd373840b39ec4a104a4",
+    "src/agentic_soft_sensing/provenance.py": "c98cbd4d273375e53aac202cfba2b05d73f9b9ba092d62e229b6763aabfc0d3c",
+    "src/agentic_soft_sensing/registry.py": "22e380800d8c070da5470e2d5769cde3d75eb2d55d2e09cc663d639d2c7691b4",
+    "src/agentic_soft_sensing/reports/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agentic_soft_sensing/reports/writer.py": "bcb8f7cb5885a6061136df7a06c31b8b91111a1f2c0403545a86a1f0713be269"
+  }
+}

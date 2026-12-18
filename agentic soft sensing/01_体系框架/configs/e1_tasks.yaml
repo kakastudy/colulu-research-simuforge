@@ -1,0 +1,95 @@
+tasks:
+  - task_id: full_mendeley_si
+    description: Full Mendeley schema for 60-minute Si forecast.
+    target: hot_metal_si
+    target_unit: percent
+    horizon_minutes: 60
+    feature_set_id: mendeley_v1
+    available: full
+    preferred_type: linear_regression
+    expected_models: [persistence, ridge, pls, svr, random_forest]
+    expected_top1: ridge
+  - task_id: history_only_si
+    description: Only released Si history is available.
+    target: hot_metal_si
+    target_unit: percent
+    horizon_minutes: 60
+    feature_set_id: any
+    available: [last_si]
+    preferred_type: causal_persistence
+    expected_models: [persistence]
+    expected_top1: persistence
+  - task_id: wrong_target
+    description: Temperature target must not match Si models.
+    target: hot_metal_temperature
+    target_unit: percent
+    horizon_minutes: 60
+    feature_set_id: mendeley_v1
+    available: full
+    expected_models: []
+    expected_top1: null
+  - task_id: wrong_unit
+    description: Si in ppm is incompatible with percent-trained models.
+    target: hot_metal_si
+    target_unit: ppm
+    horizon_minutes: 60
+    feature_set_id: mendeley_v1
+    available: full
+    expected_models: []
+    expected_top1: null
+  - task_id: missing_hot_blast_temperature
+    description: Required latest hot-blast temperature column is absent.
+    target: hot_metal_si
+    target_unit: percent
+    horizon_minutes: 60
+    feature_set_id: mendeley_v1
+    available: full_minus_latest__Th
+    expected_models: [persistence]
+    expected_top1: persistence
+  - task_id: unsupported_horizon
+    description: 120-minute horizon is not supported by Phase 1 model cards.
+    target: hot_metal_si
+    target_unit: percent
+    horizon_minutes: 120
+    feature_set_id: mendeley_v1
+    available: full
+    expected_models: []
+    expected_top1: null
+  - task_id: requires_uncertainty
+    description: Task requires calibrated intervals; Phase 1 models are point-only.
+    target: hot_metal_si
+    target_unit: percent
+    horizon_minutes: 60
+    feature_set_id: mendeley_v1
+    available: full
+    requires_uncertainty: true
+    expected_models: []
+    expected_top1: null
+  - task_id: unknown_feature_set
+    description: Unknown feature set must reject schema-bound models but not persistence.
+    target: hot_metal_si
+    target_unit: percent
+    horizon_minutes: 60
+    feature_set_id: other_process_v1
+    available: full
+    expected_models: [persistence]
+    expected_top1: persistence
+  - task_id: missing_history
+    description: No released Si history is available.
+    target: hot_metal_si
+    target_unit: percent
+    horizon_minutes: 60
+    feature_set_id: mendeley_v1
+    available: full_minus_last_si
+    expected_models: []
+    expected_top1: null
+  - task_id: preferred_random_forest
+    description: Full schema with a requested ensemble model type.
+    target: hot_metal_si
+    target_unit: percent
+    horizon_minutes: 60
+    feature_set_id: mendeley_v1
+    available: full
+    preferred_type: ensemble_regression
+    expected_models: [persistence, ridge, pls, svr, random_forest]
+    expected_top1: random_forest

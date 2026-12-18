@@ -1,0 +1,14 @@
+key,title,caption
+fig01_framework,Figure 1. Agentic Soft Sensing framework,原稿 Figure 1：六职责统一编排、专业工具与独立准入；外部数据仍阻塞。
+fig02_capability,Figure 2. Capability profile and model/operator matching,原稿 Figure 2：能力画像与契约流程、10 任务×5 方法精确集合矩阵及三项指标点图。
+fig03_transfer,Figure 3. Transfer budgets and held-out paired effects,"原稿 Figure 3：v2 折 2 的 16 个 7 天块配对箱型图、1,000 次 bootstrap 95% 区间及 5% 预算折间/三折 pooled RMSE。"
+fig04_missing_heat,Figure 4. Missingness effects versus KNN,原稿 Figure 4：5 机制×4 比例的绝对 RMSE、A0−KNN 有符号差及并列计数；0 分钟 20/20 并列，折 2 120/120 并列。
+fig05_diagnosis,Figure 5. Controlled diagnosis and uncertainty,原稿 Figure 5：E4 受控诊断 F1、真值/预测事件及不确定性覆盖。
+fig06_lifecycle,Figure 6. Lifecycle and causal rollback,原稿 Figure 6：历史 E5 S0–S5 与 v2 受控可恢复偏移；回退后候选曲线为反事实。
+fig07_ablation,Figure 7. Ablation and operator cost,原稿 Figure 7：合成 A0–A9、历史 E6 生命周期与算子成本；A8 是规则代理，非字面 LLM。
+fig08_baseline,Figure S1. Baseline observed versus predicted Si,补充：Phase 1 Ridge 与 Persistence；完整测试集散点、核心区间放大及前 180 个目标的时间序列。
+fig09_missing_predictions,Figure S2. Missingness observed versus predicted Si,补充：折 2、MCAR 30%、seed 42；时间序列、全样本 parity 与核心区间放大。
+fig10_replay,Figure S3. V2 replay performance and availability,补充：14 次真实工作流回放；最终/稳定模型 RMSE 与可用率。
+fig11_transfer_predictions,Figure S4. Transfer observed versus predicted Si,补充：折 2、5% 标签预算、seed 42；A0/T1、T0 与 T2 的实测/预测对照。
+fig12_historical_predictions,Figure S5. Historical E3–E6 observed versus predicted Si,补充：历史 E3、E4、E5、E6 代表场景的前 180 个目标；完整原始预测保留在历史报告。
+fig13_historical_e2,Figure S6. Historical E2 observed versus predicted Si,补充：历史 E2 单切分、5% 标签预算、seed 42；T1 直传、T0 从头、T2 微调与 T6 能力选择；全量原始预测已补导出。

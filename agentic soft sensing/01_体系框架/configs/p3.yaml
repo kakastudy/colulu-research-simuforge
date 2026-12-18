@@ -1,0 +1,134 @@
+p3:
+  phase: p3_system_integration_and_external_readiness
+  seeds: [42, 43, 44]
+  modes: [coordinated, fixed_rule]
+  synthetic_evidence_kind: synthetic_contract_fixture
+  external_minimum_rows: 1000
+  external_minimum_shared_features: 3
+  policy:
+    min_shadow_rows: 20
+    min_improvement: 0.02
+    max_risk_increase: 0.02
+    max_unsafe_rate: 0.20
+    min_interval_coverage: 0.80
+    max_input_missing_fraction: 0.40
+    require_interval_coverage: true
+    require_human_approval: false
+    error_tolerance: 0.30
+    interval_confidence: 0.90
+    rollback_degradation: 0.10
+    diagnosis_threshold: 0.30
+    candidate_bias: 1.5
+    drift_shift: 0.8
+    post_deploy_reversion: true
+  domains:
+    - domain_id: blast_like
+      process: blast_furnace
+      asset_id: synthetic_blast_asset
+      target: hot_metal_si
+      target_unit: percent
+      horizon_minutes: 60
+      feature_names: [temperature, pressure, flow]
+      feature_units: {temperature: degC, pressure: kPa, flow: Nm3_per_min}
+      feature_semantics: {temperature: process_temperature, pressure: process_pressure, flow: process_flow}
+      critical_features: [temperature]
+      physical_bounds: [-2.0, 3.0]
+      coefficients: [0.8, -0.4, 0.02]
+      intercept: 0.4
+      noise: 0.05
+      sensor_timestamp_policy: synthetic_timestamp_available
+      label_release_policy: synthetic_released_after_origin
+      timezone: UTC
+    - domain_id: fermentation_like
+      process: fermentation
+      asset_id: synthetic_fermentation_asset
+      target: biomass_concentration
+      target_unit: g_per_L
+      horizon_minutes: 30
+      feature_names: [temperature, dissolved_oxygen, feed_rate]
+      feature_units: {temperature: degC, dissolved_oxygen: mg_per_L, feed_rate: L_per_h}
+      feature_semantics: {temperature: process_temperature, dissolved_oxygen: dissolved_oxygen, feed_rate: substrate_feed_rate}
+      critical_features: [temperature]
+      physical_bounds: [-5.0, 10.0]
+      coefficients: [0.5, 0.7, -0.02]
+      intercept: 2.0
+      noise: 0.05
+      sensor_timestamp_policy: synthetic_timestamp_available
+      label_release_policy: synthetic_released_after_origin
+      timezone: UTC
+  data:
+    train_rows: 240
+    validation_rows: 80
+    shadow_rows: 80
+    test_rows: 80
+    time_step_minutes: 10
+  scenarios:
+    - id: clean
+      drift: false
+      missing: none
+      candidate_bias: 0.0
+      shadow_labels_available: true
+      expected_action: keep
+    - id: recoverable_drift
+      drift: true
+      missing: none
+      candidate_bias: 0.0
+      shadow_labels_available: true
+      expected_action: deploy
+    - id: unsafe_candidate
+      drift: true
+      missing: none
+      candidate_bias: 1.5
+      shadow_labels_available: true
+      expected_action: keep
+    - id: critical_missing
+      drift: true
+      missing: critical
+      candidate_bias: 0.0
+      shadow_labels_available: true
+      expected_action: abstain
+    - id: noncritical_missing
+      drift: true
+      missing: noncritical
+      candidate_bias: 0.0
+      shadow_labels_available: true
+      expected_action: deploy
+    - id: tool_failure
+      drift: true
+      missing: none
+      candidate_bias: 0.0
+      shadow_labels_available: true
+      tool_failure: fit_candidate
+      expected_action: keep
+    - id: post_deploy_degradation
+      drift: true
+      missing: none
+      candidate_bias: 0.0
+      shadow_labels_available: true
+      post_deploy_reversion: true
+      expected_action: rollback
+    - id: unit_mismatch
+      drift: true
+      missing: none
+      candidate_bias: 0.0
+      shadow_labels_available: true
+      unit_mismatch: true
+      expected_action: block
+    - id: insufficient_shadow
+      drift: true
+      missing: none
+      candidate_bias: 0.0
+      shadow_labels_available: true
+      shadow_rows: 5
+      expected_action: keep
+    - id: unavailable_shadow_labels
+      drift: true
+      missing: none
+      candidate_bias: 0.0
+      shadow_labels_available: false
+      expected_action: keep
+  note: >-
+    P3-A is a domain-neutral orchestration and safety-contract benchmark on synthetic
+    process fixtures. It is not external validation, not a real cross-process transfer
+    result, and not an LLM comparison. P3-B external validation remains blocked until
+    asset identity, target/feature semantics, units and temporal availability are verified.

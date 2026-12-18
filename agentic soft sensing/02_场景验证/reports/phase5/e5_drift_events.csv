@@ -1,0 +1,37 @@
+release_lag_minutes,scenario,seed,event_id,type,start,end,start_time,end_time,groups,preexisting_alarm,detected,delay_rows,specific_signal,specific_preexisting_alarm,specific_detected,specific_delay_rows
+0,stress,42,0,covariate_shift,245,445,2015-10-29 20:10:00,2015-11-14 10:15:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,78.0,persistent_z,False,True,78.0
+0,stress,42,1,target_shift,618,818,2015-11-29 00:35:00,2015-12-15 23:25:00,[],False,True,20.0,persistent_residual,False,False,
+0,stress,42,2,concept_shift,986,1186,2015-12-28 14:55:00,2016-01-18 10:15:00,"[""Pt""]",False,True,31.0,persistent_residual,False,True,31.0
+0,stress,42,3,sensor_bias,1359,1559,2016-02-06 03:30:00,2016-02-23 00:05:00,"[""Ph""]",True,False,,persistent_z,True,False,
+0,stress,42,4,input_quality,1750,1950,2016-03-10 03:05:00,2016-03-27 17:45:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPl"", ""dPu"", ""Tp7"", ""Tp5""]",True,False,,persistent_missing,False,True,2.0
+0,stress,42,5,sustained_error,2118,2318,2016-04-11 05:30:00,2016-04-26 23:15:00,[],False,True,139.0,persistent_residual,False,True,139.0
+0,stress,43,0,covariate_shift,251,451,2015-10-30 07:35:00,2015-11-14 20:20:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,72.0,persistent_z,False,True,72.0
+0,stress,43,1,target_shift,621,821,2015-11-29 06:15:00,2015-12-16 04:50:00,[],False,True,17.0,persistent_residual,False,False,
+0,stress,43,2,concept_shift,991,1191,2015-12-28 22:05:00,2016-01-18 21:50:00,"[""Pt""]",False,True,26.0,persistent_residual,False,True,26.0
+0,stress,43,3,sensor_bias,1366,1566,2016-02-06 20:25:00,2016-02-23 12:50:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+0,stress,43,4,input_quality,1749,1949,2016-03-10 01:10:00,2016-03-27 16:15:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPl"", ""dPu"", ""Tp7"", ""Tp5""]",True,False,,persistent_missing,False,True,2.0
+0,stress,43,5,sustained_error,2115,2315,2016-04-10 22:25:00,2016-04-26 18:30:00,[],False,True,142.0,persistent_residual,False,True,142.0
+0,stress,44,0,covariate_shift,248,448,2015-10-30 01:45:00,2015-11-14 14:40:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,75.0,persistent_z,False,True,75.0
+0,stress,44,1,target_shift,628,828,2015-11-29 20:20:00,2015-12-16 18:05:00,[],False,True,10.0,persistent_residual,False,False,
+0,stress,44,2,concept_shift,1003,1203,2015-12-29 16:15:00,2016-01-19 20:45:00,"[""Pt""]",False,True,14.0,persistent_residual,False,True,14.0
+0,stress,44,3,sensor_bias,1366,1566,2016-02-06 20:25:00,2016-02-23 12:50:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+0,stress,44,4,input_quality,1742,1942,2016-03-09 09:20:00,2016-03-27 01:15:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPl"", ""dPu"", ""Tp7"", ""Tp5""]",True,False,,persistent_missing,False,True,2.0
+0,stress,44,5,sustained_error,2121,2321,2016-04-11 12:25:00,2016-04-27 03:10:00,[],False,True,136.0,persistent_residual,False,True,136.0
+120,stress,42,0,covariate_shift,245,445,2015-10-29 20:10:00,2015-11-14 10:15:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,21.0,persistent_z,False,True,78.0
+120,stress,42,1,target_shift,618,818,2015-11-29 00:35:00,2015-12-15 23:25:00,[],False,True,20.0,persistent_residual,False,False,
+120,stress,42,2,concept_shift,986,1186,2015-12-28 14:55:00,2016-01-18 10:15:00,"[""Pt""]",False,True,34.0,persistent_residual,False,True,34.0
+120,stress,42,3,sensor_bias,1359,1559,2016-02-06 03:30:00,2016-02-23 00:05:00,"[""Ph""]",True,False,,persistent_z,True,False,
+120,stress,42,4,input_quality,1750,1950,2016-03-10 03:05:00,2016-03-27 17:45:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""Tp5"", ""Tp7""]",True,False,,persistent_missing,False,True,2.0
+120,stress,42,5,sustained_error,2118,2318,2016-04-11 05:30:00,2016-04-26 23:15:00,[],False,True,131.0,persistent_residual,False,True,131.0
+120,stress,43,0,covariate_shift,251,451,2015-10-30 07:35:00,2015-11-14 20:20:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,15.0,persistent_z,False,True,72.0
+120,stress,43,1,target_shift,621,821,2015-11-29 06:15:00,2015-12-16 04:50:00,[],False,True,17.0,persistent_residual,False,False,
+120,stress,43,2,concept_shift,991,1191,2015-12-28 22:05:00,2016-01-18 21:50:00,"[""Pt""]",False,True,29.0,persistent_residual,False,True,29.0
+120,stress,43,3,sensor_bias,1366,1566,2016-02-06 20:25:00,2016-02-23 12:50:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,stress,43,4,input_quality,1749,1949,2016-03-10 01:10:00,2016-03-27 16:15:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""Tp5"", ""Tp7""]",True,False,,persistent_missing,False,True,2.0
+120,stress,43,5,sustained_error,2115,2315,2016-04-10 22:25:00,2016-04-26 18:30:00,[],False,True,134.0,persistent_residual,False,True,134.0
+120,stress,44,0,covariate_shift,248,448,2015-10-30 01:45:00,2015-11-14 14:40:00,"[""Pt"", ""Ph"", ""Pc""]",False,True,18.0,persistent_z,False,True,75.0
+120,stress,44,1,target_shift,628,828,2015-11-29 20:20:00,2015-12-16 18:05:00,[],False,True,10.0,persistent_residual,False,False,
+120,stress,44,2,concept_shift,1003,1203,2015-12-29 16:15:00,2016-01-19 20:45:00,"[""Pt""]",False,True,17.0,persistent_residual,False,True,17.0
+120,stress,44,3,sensor_bias,1366,1566,2016-02-06 20:25:00,2016-02-23 12:50:00,"[""Ph""]",False,True,2.0,persistent_z,False,True,2.0
+120,stress,44,4,input_quality,1742,1942,2016-03-09 09:20:00,2016-03-27 01:15:00,"[""Pt"", ""Ph"", ""Pc"", ""Fb"", ""dPu"", ""dPl"", ""Tp5"", ""Tp7""]",True,False,,persistent_missing,False,True,2.0
+120,stress,44,5,sustained_error,2121,2321,2016-04-11 12:25:00,2016-04-27 03:10:00,[],False,True,128.0,persistent_residual,False,True,128.0

@@ -1,0 +1,64 @@
+phase5:
+  release_lags_minutes: [0, 120]
+  seeds: [42, 43, 44]
+  scenarios: [clean, stress]
+  chunk_rows: 50
+  history_window_rows: 800
+  shadow_rows: 50
+  min_shadow_rows: 50
+  min_fit_rows: 100
+  periodic_every_chunks: 4
+  proposal_cooldown_chunks: 2
+  monitor_window_chunks: 2
+  monitor_min_rows: 40
+  rollback_degradation: 0.10
+  rollback_output_fallback_fraction: 0.10
+  rollback_persistence_chunks: 2
+  rollback_cooldown_chunks: 4
+  min_improvement: 0.02
+  max_risk_increase: 0.02
+  max_unsafe_rate: 0.25
+  min_interval_coverage: 0.80
+  max_input_missing_fraction: 0.25
+  error_tolerance: 0.25
+  physical_min: 0.0
+  physical_max: 5.0
+  drift_z_threshold: 3.0
+  drift_missing_fraction: 0.20
+  drift_residual_multiplier: 1.5
+  drift_persistence_rows: 3
+  drift_chunk_fraction: 0.10
+  drift_pre_window_rows: 12
+  diagnosis_residual_window: 12
+  diagnosis_residual_ewma_alpha: 0.20
+  event_types: [covariate_shift, target_shift, concept_shift, sensor_bias, input_quality, sustained_error]
+  event_length_rows: 200
+  event_start_fractions: [0.10, 0.25, 0.40, 0.55, 0.70, 0.85]
+  event_start_jitter_rows: 10
+  covariate_std: 2.5
+  sensor_bias_std: 4.0
+  target_shift: 0.25
+  concept_shift_coefficient: 0.30
+  input_quality_fraction: 0.30
+  sustained_error_start: 0.15
+  sustained_error_slope: 0.002
+  propagate_label_history: true
+  sandbox_timeout_seconds: 10
+  sandbox_memory_mb: 2048
+  online_eta0: 0.001
+  online_alpha: 0.0001
+  online_residual_clip: 0.50
+  online_feature_clip: 5.0
+  online_update_residual_clip: 0.50
+  online_warm_start_validation: true
+  ridge_alpha: 1.0
+  importance_holdout_fraction: 0.20
+  importance_permutations: 2
+  importance_seed: 2026
+  interval_confidence: 0.90
+  require_human_approval: false
+  note: >-
+    E5 uses controlled drift and quality events with known truth on a single-device timeline.
+    Labels are only available to updates when released before or at the current forecast origin.
+    S4 shadow evaluation is weaker than S5 admission/rollback; both are deterministic, not LLMs.
+    The stable rollback target is the frozen training-only base version v0_base.

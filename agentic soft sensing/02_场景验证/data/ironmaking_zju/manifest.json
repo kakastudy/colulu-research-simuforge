@@ -1,0 +1,122 @@
+{
+  "title": "The data and code of blast furnace ironmaking",
+  "source_repository": "https://github.com/ylkyc/ironmaking-zju",
+  "commit": "16b976a7239b66a7bd4e4166a0a969026cf1c0cb",
+  "repository_license_field": null,
+  "usage_notice": "The data and code are shared only for research purposes, and cannot be used for any commercial purposes.",
+  "copyright": "Dr. Feng Yan, Liyuan Kong, and Yanrui Li, Zhejiang University.",
+  "paper_title": "A Survey of Data-Driven Soft Sensing in Ironmaking System: Research Status and Opportunities",
+  "paper_doi": "10.1021/acsomega.4c01254",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11191081/",
+  "source_files": {
+    "raw/dataset_with_timestamp.xlsx": "https://raw.githubusercontent.com/ylkyc/ironmaking-zju/16b976a7239b66a7bd4e4166a0a969026cf1c0cb/Si_prediction/original%20data/dataset_with_timestamp.xlsx",
+    "raw/dataset_svr_copy.csv": "https://raw.githubusercontent.com/ylkyc/ironmaking-zju/16b976a7239b66a7bd4e4166a0a969026cf1c0cb/Si_prediction/01%20SVR/dataset.csv",
+    "raw/upstream_README.md": "https://raw.githubusercontent.com/ylkyc/ironmaking-zju/16b976a7239b66a7bd4e4166a0a969026cf1c0cb/README.md"
+  },
+  "files": {
+    "raw/dataset_svr_copy.csv": {
+      "bytes": 594686,
+      "sha256": "838f6294e920fd3994c488aa7ddb0b7508d966c504ab39180d8171eeb3f40947"
+    },
+    "raw/dataset_with_timestamp.xlsx": {
+      "bytes": 1119581,
+      "sha256": "36ce56dd62537e219104a153b3b1a3425bfad55a979d72d8d0e047318ca3fee4"
+    },
+    "raw/upstream_README.md": {
+      "bytes": 1494,
+      "sha256": "8d2e597e0e01158d0d7509823909c82ed8956b6b4f91e86da3e98e271044f142"
+    }
+  },
+  "audit": {
+    "workbook_sheet": "3212-7759_filtter_isolation_rem",
+    "workbook_rows": 4388,
+    "workbook_columns": [
+      "化验时间",
+      "Oxygen enrichment rate",
+      "Blast furnace permeability index",
+      "Enriching oxygen flow",
+      "Cold blast flow",
+      "Blast momentum",
+      "Blast furnace bosh gas volume",
+      "Blast furnace bosh gas index",
+      "Theoretical combustion temperature",
+      "Top gas pressure",
+      "Enriching oxygen pressure",
+      "Cold blast pressure",
+      "Total pressure drop",
+      "Hot blast pressure",
+      "Actual blast velocity",
+      "Cold blast temperature",
+      "Hot blast temperature",
+      "Top temperature",
+      "Blast humidity",
+      "Coal injection set value",
+      "Fomer SI",
+      "SI"
+    ],
+    "csv_rows": 4388,
+    "csv_columns": [
+      "透气性指数",
+      "理论燃烧温度",
+      "富氧压力",
+      "全压差",
+      "实际风速",
+      "冷风温度",
+      "热风温度",
+      "顶温东北",
+      "鼓风湿度",
+      "设定喷煤量",
+      "last",
+      "SI"
+    ],
+    "start": "2021-05-12 17:56:25",
+    "end": "2021-08-06 21:52:01",
+    "unique_timestamps": 4388,
+    "duplicate_timestamps": 0,
+    "chronological": true,
+    "min_interval": "0 days 00:00:01",
+    "max_interval": "1 days 08:36:33",
+    "missing_workbook": {},
+    "missing_csv": {},
+    "si_min": 0.174,
+    "si_max": 0.957,
+    "former_si_exact_previous_target": 0,
+    "former_si_exact_current_target": 0,
+    "csv_to_workbook_mapping": {
+      "透气性指数": "Blast furnace permeability index",
+      "理论燃烧温度": "Theoretical combustion temperature",
+      "富氧压力": "Enriching oxygen pressure",
+      "全压差": "Total pressure drop",
+      "实际风速": "Actual blast velocity",
+      "冷风温度": "Cold blast temperature",
+      "热风温度": "Hot blast temperature",
+      "顶温东北": "Top temperature",
+      "鼓风湿度": "Blast humidity",
+      "设定喷煤量": "Coal injection set value",
+      "last": "Fomer SI",
+      "SI": "SI"
+    },
+    "csv_to_workbook_equal_rows": {
+      "透气性指数": 4388,
+      "理论燃烧温度": 4388,
+      "富氧压力": 4388,
+      "全压差": 4388,
+      "实际风速": 4388,
+      "冷风温度": 4388,
+      "热风温度": 4388,
+      "顶温东北": 4388,
+      "鼓风湿度": 4388,
+      "设定喷煤量": 4388,
+      "last": 4388,
+      "SI": 4388
+    }
+  },
+  "notes": [
+    "Repository README states that real-world data were collected from an iron and steel plant in South China with permission.",
+    "The CSV is a selected subset of the workbook, not an independent dataset; 12 columns, 4,388 rows, all match corresponding workbook columns within floating-point precision.",
+    "The CSV omits timestamps; use the workbook for chronological splitting.",
+    "The field Fomer SI (original spelling) equals CSV last but is not equal to the previous SI value in any of 4,387 comparisons; no definition or availability time is given.",
+    "The workbook is located under original data but the sheet name contains filtter_isolation_rem; do not assume raw, unprocessed measurements.",
+    "Repository has no standard LICENSE file; the README explicitly restricts data and code to research use and prohibits commercial use."
+  ]
+}

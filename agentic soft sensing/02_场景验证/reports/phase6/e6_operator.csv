@@ -1,0 +1,25 @@
+task_id,variant,plan,expected,plan_correct,dependency_complete,planned_tool_calls,executed_tool_calls,execution_success,downstream_available,failures,planning_seconds,operator_execution_seconds
+random_missing,A0_full,"[""op.standard_scaling"", ""op.knn_imputation""]","[""op.standard_scaling"", ""op.knn_imputation""]",True,True,2,2,True,True,[],5.368799975258298e-05,0.0016847429978952277
+random_missing,A8_rules,"[""op.standard_scaling"", ""op.knn_imputation""]","[""op.standard_scaling"", ""op.knn_imputation""]",True,True,2,2,True,True,[],3.1629988370696083e-06,0.001040769000610453
+random_missing,A9_planning_only,"[""op.standard_scaling"", ""op.knn_imputation""]","[""op.standard_scaling"", ""op.knn_imputation""]",True,True,2,0,False,False,[],4.090999937034212e-06,0.0
+structural_missing,A0_full,"[""op.dynamic_feature_subset""]","[""op.dynamic_feature_subset""]",True,True,1,1,True,True,[],2.6309990062145516e-06,0.0006326230013655731
+structural_missing,A8_rules,"[""op.dynamic_feature_subset""]","[""op.dynamic_feature_subset""]",True,True,1,1,True,True,[],1.968001015484333e-06,0.0004512699997576419
+structural_missing,A9_planning_only,"[""op.dynamic_feature_subset""]","[""op.dynamic_feature_subset""]",True,True,1,0,False,False,[],2.2629992599831894e-06,0.0
+uncertainty,A0_full,"[""op.validation_residual_interval""]","[""op.validation_residual_interval""]",True,True,1,1,True,True,[],2.984999809996225e-06,7.026900129858404e-05
+uncertainty,A8_rules,"[""op.validation_residual_interval""]","[""op.validation_residual_interval""]",True,True,1,1,True,True,[],1.4409997675102204e-06,3.6096000258112326e-05
+uncertainty,A9_planning_only,"[""op.validation_residual_interval""]","[""op.validation_residual_interval""]",True,True,1,0,False,False,[],1.836999217630364e-06,0.0
+drift,A0_full,"[""op.zscore_anomaly"", ""op.residual_monitor"", ""op.drift_detection""]","[""op.zscore_anomaly"", ""op.residual_monitor"", ""op.drift_detection""]",True,True,3,3,True,True,[],5.513000360224396e-06,5.074500040791463e-05
+drift,A8_rules,"[""op.zscore_anomaly"", ""op.residual_monitor"", ""op.drift_detection""]","[""op.zscore_anomaly"", ""op.residual_monitor"", ""op.drift_detection""]",True,True,3,3,True,True,[],1.8410009943181649e-06,3.083600131503772e-05
+drift,A9_planning_only,"[""op.zscore_anomaly"", ""op.residual_monitor"", ""op.drift_detection""]","[""op.zscore_anomaly"", ""op.residual_monitor"", ""op.drift_detection""]",True,True,3,0,False,False,[],2.10899997910019e-06,0.0
+sensor_bias,A0_full,"[""op.zscore_anomaly""]","[""op.zscore_anomaly""]",True,True,1,1,True,True,[],2.4390010366914794e-06,1.8065000404021703e-05
+sensor_bias,A8_rules,"[""op.zscore_anomaly""]","[""op.zscore_anomaly""]",True,True,1,1,True,True,[],1.2829987099394202e-06,1.5329000234487467e-05
+sensor_bias,A9_planning_only,"[""op.zscore_anomaly""]","[""op.zscore_anomaly""]",True,True,1,0,False,False,[],1.77200126927346e-06,0.0
+sensor_stuck,A0_full,"[""op.stuck_sensor_detection""]","[""op.stuck_sensor_detection""]",True,True,1,1,True,True,[],2.803999450406991e-06,2.0109999240958132e-05
+sensor_stuck,A8_rules,"[""op.stuck_sensor_detection""]","[""op.stuck_sensor_detection""]",True,True,1,1,True,True,[],1.2950004020240158e-06,1.5207000615191646e-05
+sensor_stuck,A9_planning_only,"[""op.stuck_sensor_detection""]","[""op.stuck_sensor_detection""]",True,True,1,0,False,False,[],1.868000254034996e-06,0.0
+target_shift,A0_full,"[""op.residual_monitor""]","[""op.residual_monitor""]",True,True,1,1,True,True,[],1.9870003598043695e-06,6.557000233442523e-06
+target_shift,A8_rules,"[""op.residual_monitor""]","[""op.residual_monitor""]",True,True,1,1,True,True,[],1.0809999366756529e-06,5.916001100558788e-06
+target_shift,A9_planning_only,"[""op.residual_monitor""]","[""op.residual_monitor""]",True,True,1,0,False,False,[],1.7500005924375728e-06,0.0
+composed_missing_pipeline,A0_full,"[""op.standard_scaling"", ""op.knn_imputation"", ""op.output_validation""]","[""op.standard_scaling"", ""op.knn_imputation"", ""op.output_validation""]",True,True,3,3,True,True,[],2.826000127242878e-06,0.001003364001007867
+composed_missing_pipeline,A8_rules,"[""op.standard_scaling"", ""op.knn_imputation"", ""op.output_validation""]","[""op.standard_scaling"", ""op.knn_imputation"", ""op.output_validation""]",True,True,3,3,True,True,[],2.2309995983960107e-06,0.0010069859999930486
+composed_missing_pipeline,A9_planning_only,"[""op.standard_scaling"", ""op.knn_imputation"", ""op.output_validation""]","[""op.standard_scaling"", ""op.knn_imputation"", ""op.output_validation""]",True,True,3,0,False,False,[],3.2219995773630217e-06,0.0

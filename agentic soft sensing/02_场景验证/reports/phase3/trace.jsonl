@@ -1,0 +1,20 @@
+{"stage": "e3_missingness", "status": "started", "timestamp": "2026-12-14T04:59:18.302454+00:00"}
+{"release_lag_minutes": 0, "scenarios": 132, "stage": "e3_lag", "status": "started", "timestamp": "2026-12-14T04:59:25.007404+00:00"}
+{"index": 0, "release_lag_minutes": 0, "scenario": "mcar_r0.10_s42", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T04:59:25.973857+00:00", "total": 132}
+{"index": 20, "release_lag_minutes": 0, "scenario": "importance_r0.10_low_s43", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T04:59:35.167755+00:00", "total": 132}
+{"index": 40, "release_lag_minutes": 0, "scenario": "importance_r0.20_high_s42", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T04:59:45.071673+00:00", "total": 132}
+{"index": 60, "release_lag_minutes": 0, "scenario": "structural_r0.20_pressure_s44", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T04:59:55.884997+00:00", "total": 132}
+{"index": 80, "release_lag_minutes": 0, "scenario": "continuous_r0.30_w120h_s43", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:00:11.285028+00:00", "total": 132}
+{"index": 100, "release_lag_minutes": 0, "scenario": "continuous_r0.50_w12h_s42", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:00:22.498960+00:00", "total": 132}
+{"index": 120, "release_lag_minutes": 0, "scenario": "joint_r0.50_w48h_s43", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:00:43.686245+00:00", "total": 132}
+{"knn_reference_rows": 512, "mice_training_mask_fraction": 0.1516256544252065, "release_lag_minutes": 0, "scenarios": 132, "specialist_models": 84, "stage": "e3_lag", "status": "completed", "timestamp": "2026-12-14T05:01:04.414462+00:00"}
+{"release_lag_minutes": 120, "scenarios": 132, "stage": "e3_lag", "status": "started", "timestamp": "2026-12-14T05:01:04.417020+00:00"}
+{"index": 0, "release_lag_minutes": 120, "scenario": "mcar_r0.10_s42", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:01:05.558429+00:00", "total": 132}
+{"index": 20, "release_lag_minutes": 120, "scenario": "importance_r0.10_low_s43", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:01:14.561023+00:00", "total": 132}
+{"index": 40, "release_lag_minutes": 120, "scenario": "importance_r0.20_high_s42", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:01:24.296531+00:00", "total": 132}
+{"index": 60, "release_lag_minutes": 120, "scenario": "structural_r0.20_pressure_s44", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:01:35.116389+00:00", "total": 132}
+{"index": 80, "release_lag_minutes": 120, "scenario": "continuous_r0.30_w120h_s43", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:01:50.431053+00:00", "total": 132}
+{"index": 100, "release_lag_minutes": 120, "scenario": "continuous_r0.50_w12h_s42", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:02:00.900609+00:00", "total": 132}
+{"index": 120, "release_lag_minutes": 120, "scenario": "joint_r0.50_w48h_s43", "stage": "e3_scenario", "status": "progress", "timestamp": "2026-12-14T05:02:22.381166+00:00", "total": 132}
+{"knn_reference_rows": 512, "mice_training_mask_fraction": 0.1516256544252065, "release_lag_minutes": 120, "scenarios": 132, "specialist_models": 84, "stage": "e3_lag", "status": "completed", "timestamp": "2026-12-14T05:02:44.058199+00:00"}
+{"stage": "e3_missingness", "status": "completed", "timestamp": "2026-12-14T05:03:05.359872+00:00"}

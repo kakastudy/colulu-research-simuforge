@@ -1,0 +1,30 @@
+{"data_root": "/home/user/data", "stage": "data_audit", "status": "started", "timestamp": "2026-12-14T04:00:23.517017+00:00"}
+{"stage": "data_audit", "status": "completed", "timestamp": "2026-12-14T04:00:30.316958+00:00"}
+{"stage": "registry_validation", "status": "started", "timestamp": "2026-12-14T04:00:30.321952+00:00"}
+{"stage": "registry_validation", "status": "completed", "timestamp": "2026-12-14T04:00:30.342059+00:00"}
+{"seed": 42, "stage": "baseline", "status": "started", "timestamp": "2026-12-14T04:00:30.345212+00:00"}
+{"release_lag_minutes": 0, "stage": "features", "status": "started", "timestamp": "2026-12-14T04:00:35.402577+00:00"}
+{"release_lag_minutes": 0, "rows": 16586, "skipped": {"insufficient_released_labels": 0, "insufficient_sensor_history": 3}, "stage": "features", "status": "completed", "timestamp": "2026-12-14T04:00:36.473291+00:00"}
+{"release_lag_minutes": 120, "stage": "features", "status": "started", "timestamp": "2026-12-14T04:00:36.475967+00:00"}
+{"release_lag_minutes": 120, "rows": 16585, "skipped": {"insufficient_released_labels": 1, "insufficient_sensor_history": 3}, "stage": "features", "status": "completed", "timestamp": "2026-12-14T04:00:37.471260+00:00"}
+{"model_id": "persistence", "release_lag_minutes": 0, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:37.519565+00:00"}
+{"model_id": "persistence", "release_lag_minutes": 0, "stage": "model", "status": "completed", "test_rmse": 0.184118434901939, "timestamp": "2026-12-14T04:00:37.554911+00:00"}
+{"model_id": "ridge", "release_lag_minutes": 0, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:37.557828+00:00"}
+{"model_id": "ridge", "release_lag_minutes": 0, "stage": "model", "status": "completed", "test_rmse": 0.1561875348040696, "timestamp": "2026-12-14T04:00:37.642186+00:00"}
+{"model_id": "pls", "release_lag_minutes": 0, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:37.644593+00:00"}
+{"model_id": "pls", "release_lag_minutes": 0, "stage": "model", "status": "completed", "test_rmse": 0.1522669115266161, "timestamp": "2026-12-14T04:00:37.752248+00:00"}
+{"model_id": "svr", "release_lag_minutes": 0, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:37.754782+00:00"}
+{"model_id": "svr", "release_lag_minutes": 0, "stage": "model", "status": "completed", "test_rmse": 0.22180678970828965, "timestamp": "2026-12-14T04:00:44.032802+00:00"}
+{"model_id": "random_forest", "release_lag_minutes": 0, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:44.036334+00:00"}
+{"model_id": "random_forest", "release_lag_minutes": 0, "stage": "model", "status": "completed", "test_rmse": 0.1584661324205886, "timestamp": "2026-12-14T04:00:59.349854+00:00"}
+{"model_id": "persistence", "release_lag_minutes": 120, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:59.381426+00:00"}
+{"model_id": "persistence", "release_lag_minutes": 120, "stage": "model", "status": "completed", "test_rmse": 0.195929026128705, "timestamp": "2026-12-14T04:00:59.415638+00:00"}
+{"model_id": "ridge", "release_lag_minutes": 120, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:59.419100+00:00"}
+{"model_id": "ridge", "release_lag_minutes": 120, "stage": "model", "status": "completed", "test_rmse": 0.1666067416006111, "timestamp": "2026-12-14T04:00:59.500387+00:00"}
+{"model_id": "pls", "release_lag_minutes": 120, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:59.503456+00:00"}
+{"model_id": "pls", "release_lag_minutes": 120, "stage": "model", "status": "completed", "test_rmse": 0.1570801884054057, "timestamp": "2026-12-14T04:00:59.615103+00:00"}
+{"model_id": "svr", "release_lag_minutes": 120, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:00:59.619440+00:00"}
+{"model_id": "svr", "release_lag_minutes": 120, "stage": "model", "status": "completed", "test_rmse": 0.2254482206832493, "timestamp": "2026-12-14T04:01:06.026965+00:00"}
+{"model_id": "random_forest", "release_lag_minutes": 120, "stage": "model", "status": "started", "timestamp": "2026-12-14T04:01:06.030349+00:00"}
+{"model_id": "random_forest", "release_lag_minutes": 120, "stage": "model", "status": "completed", "test_rmse": 0.18937343232647386, "timestamp": "2026-12-14T04:01:21.187923+00:00"}
+{"stage": "baseline", "status": "completed", "timestamp": "2026-12-14T04:01:21.330494+00:00"}

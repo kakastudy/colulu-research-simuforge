@@ -1,0 +1,81 @@
+models:
+  - model_id: persistence
+    version: 1.0.0
+    model_type: causal_persistence
+    description: Latest released Si label as a point forecast.
+    feature_set: any
+    required_features: [last_si]
+    feature_units: {last_si: percent}
+    target: hot_metal_si
+    target_unit: percent
+    supported_horizons_minutes: [60]
+    uncertainty_capability: point_only
+    transfer_capability: not_evaluated
+    missing_tolerance: requires_last_released_label
+    constraints: [no_future_labels, temporal_split, no_online_deployment]
+    runtime: [python, numpy]
+    parameters: {}
+  - model_id: ridge
+    version: 1.0.0
+    model_type: linear_regression
+    description: Ridge regression with train-only median imputation and standard scaling.
+    feature_set: mendeley_v1
+    required_features: [last_si, si_mean_3, si_age_minutes, released_label_count_24h, sensor_age_minutes]
+    feature_units: {last_si: percent, si_mean_3: percent}
+    target: hot_metal_si
+    target_unit: percent
+    supported_horizons_minutes: [60]
+    uncertainty_capability: point_only
+    transfer_capability: not_evaluated
+    missing_tolerance: train_only_median_for_individual_values; structural_missing_not_evaluated
+    constraints: [no_future_labels, temporal_split, no_online_deployment]
+    runtime: [python, scikit-learn]
+    parameters: {alpha: 1.0}
+  - model_id: pls
+    version: 1.0.0
+    model_type: partial_least_squares
+    description: PLS regression after train-only median imputation and standard scaling.
+    feature_set: mendeley_v1
+    required_features: [last_si, si_mean_3, si_age_minutes, released_label_count_24h, sensor_age_minutes]
+    feature_units: {last_si: percent, si_mean_3: percent}
+    target: hot_metal_si
+    target_unit: percent
+    supported_horizons_minutes: [60]
+    uncertainty_capability: point_only
+    transfer_capability: not_evaluated
+    missing_tolerance: train_only_median_for_individual_values; structural_missing_not_evaluated
+    constraints: [no_future_labels, temporal_split, no_online_deployment]
+    runtime: [python, scikit-learn]
+    parameters: {n_components: 8, scale: false}
+  - model_id: svr
+    version: 1.0.0
+    model_type: support_vector_regression
+    description: RBF SVR with train-only median imputation and standard scaling.
+    feature_set: mendeley_v1
+    required_features: [last_si, si_mean_3, si_age_minutes, released_label_count_24h, sensor_age_minutes]
+    feature_units: {last_si: percent, si_mean_3: percent}
+    target: hot_metal_si
+    target_unit: percent
+    supported_horizons_minutes: [60]
+    uncertainty_capability: point_only
+    transfer_capability: not_evaluated
+    missing_tolerance: train_only_median_for_individual_values; structural_missing_not_evaluated
+    constraints: [no_future_labels, temporal_split, no_online_deployment]
+    runtime: [python, scikit-learn]
+    parameters: {kernel: rbf, C: 1.0, epsilon: 0.05, gamma: scale, cache_size: 512}
+  - model_id: random_forest
+    version: 1.0.0
+    model_type: ensemble_regression
+    description: Random forest with train-only median imputation.
+    feature_set: mendeley_v1
+    required_features: [last_si, si_mean_3, si_age_minutes, released_label_count_24h, sensor_age_minutes]
+    feature_units: {last_si: percent, si_mean_3: percent}
+    target: hot_metal_si
+    target_unit: percent
+    supported_horizons_minutes: [60]
+    uncertainty_capability: point_only
+    transfer_capability: not_evaluated
+    missing_tolerance: train_only_median_for_individual_values; structural_missing_not_evaluated
+    constraints: [no_future_labels, temporal_split, no_online_deployment]
+    runtime: [python, scikit-learn]
+    parameters: {n_estimators: 100, max_depth: 12, min_samples_leaf: 5, max_features: 0.8, n_jobs: 2}

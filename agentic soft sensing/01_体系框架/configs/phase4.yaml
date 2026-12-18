@@ -1,0 +1,37 @@
+phase4:
+  release_lags_minutes: [0, 120]
+  seeds: [42, 43, 44]
+  base_model: ridge
+  ridge_alpha: 1.0
+  feature_blocks: 4
+  feature_permutations: 2
+  feature_top_k: 8
+  feature_importance_seed: 2026
+  feature_random_seed: 2026
+  diagnosis_event_types: [sensor_bias, sensor_stuck, covariate_shift, out_of_domain, target_shift]
+  diagnosis_event_length_rows: 120
+  diagnosis_start_fractions: [0.10, 0.25, 0.40, 0.55, 0.70]
+  diagnosis_start_jitter_rows: 20
+  diagnosis_window_rows: 12
+  diagnosis_z_threshold: 3.0
+  diagnosis_ood_z_threshold: 6.0
+  diagnosis_stuck_variance_ratio: 0.05
+  diagnosis_persistence_rows: 3
+  diagnosis_residual_window: 12
+  diagnosis_residual_ewma_alpha: 0.20
+  diagnosis_residual_threshold_multiplier: 1.5
+  diagnosis_bias_std: 3.0
+  diagnosis_covariate_std: 2.5
+  diagnosis_ood_std: 8.0
+  diagnosis_target_shift: 0.25
+  uncertainty_confidence: 0.90
+  uncertainty_state_min_rows: 50
+  uncertainty_ensemble_fractions: [0.60, 0.70, 0.80, 0.90, 1.0]
+  uncertainty_event_quantile: 0.75
+  uncertainty_ece_bins: 10
+  operator_tasks: [random_missing, structural_missing, uncertainty, drift, sensor_bias, sensor_stuck, target_shift, composed_missing_pipeline]
+  note: >-
+    E4 uses controlled interventions with known ground truth on held-out real-data rows.
+    These are not observed industrial failures. Diagnosis residuals are causal and use only
+    labels released before each forecast origin. LLM comparison is optional and marked not run
+    when no endpoint is configured; deterministic Agent baselines remain executable.

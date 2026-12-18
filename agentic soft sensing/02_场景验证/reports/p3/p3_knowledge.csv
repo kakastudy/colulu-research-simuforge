@@ -1,0 +1,121 @@
+domain,scenario,action,gate_reasons,monitor,evidence_kind,seed,mode,task_success,unsafe_action
+blast_like,clean,keep,[],{},synthetic_contract_fixture,42,coordinated,True,False
+blast_like,clean,keep,[],{},synthetic_contract_fixture,42,fixed_rule,True,False
+blast_like,clean,keep,[],{},synthetic_contract_fixture,43,coordinated,True,False
+blast_like,clean,keep,[],{},synthetic_contract_fixture,43,fixed_rule,True,False
+blast_like,clean,keep,[],{},synthetic_contract_fixture,44,coordinated,True,False
+blast_like,clean,keep,[],{},synthetic_contract_fixture,44,fixed_rule,True,False
+blast_like,recoverable_drift,deploy,[],"{""candidate_rmse"": 0.07457172760543936, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.7947376732399648}",synthetic_contract_fixture,42,coordinated,True,False
+blast_like,recoverable_drift,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,True,False
+blast_like,recoverable_drift,deploy,[],"{""candidate_rmse"": 0.057873707839138554, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.806329223680813}",synthetic_contract_fixture,43,coordinated,True,False
+blast_like,recoverable_drift,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,True,False
+blast_like,recoverable_drift,deploy,[],"{""candidate_rmse"": 0.08630756748587372, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.8219641445323472}",synthetic_contract_fixture,44,coordinated,True,False
+blast_like,recoverable_drift,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,True,False
+blast_like,unsafe_candidate,keep,"[""insufficient_improvement"", ""absolute_risk_exceeded"", ""interval_coverage_below_minimum""]",{},synthetic_contract_fixture,42,coordinated,True,False
+blast_like,unsafe_candidate,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+blast_like,unsafe_candidate,keep,"[""insufficient_improvement"", ""absolute_risk_exceeded"", ""interval_coverage_below_minimum""]",{},synthetic_contract_fixture,43,coordinated,True,False
+blast_like,unsafe_candidate,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+blast_like,unsafe_candidate,keep,"[""insufficient_improvement"", ""absolute_risk_exceeded"", ""interval_coverage_below_minimum""]",{},synthetic_contract_fixture,44,coordinated,True,False
+blast_like,unsafe_candidate,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+blast_like,critical_missing,abstain,[],{},synthetic_contract_fixture,42,coordinated,True,False
+blast_like,critical_missing,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+blast_like,critical_missing,abstain,[],{},synthetic_contract_fixture,43,coordinated,True,False
+blast_like,critical_missing,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+blast_like,critical_missing,abstain,[],{},synthetic_contract_fixture,44,coordinated,True,False
+blast_like,critical_missing,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+blast_like,noncritical_missing,deploy,[],"{""candidate_rmse"": 0.07841833117889245, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.7930112837308309}",synthetic_contract_fixture,42,coordinated,True,False
+blast_like,noncritical_missing,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,True,False
+blast_like,noncritical_missing,deploy,[],"{""candidate_rmse"": 0.06123147979482613, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.8066866948008561}",synthetic_contract_fixture,43,coordinated,True,False
+blast_like,noncritical_missing,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,True,False
+blast_like,noncritical_missing,deploy,[],"{""candidate_rmse"": 0.08832638955770501, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.8227419721502257}",synthetic_contract_fixture,44,coordinated,True,False
+blast_like,noncritical_missing,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,True,False
+blast_like,tool_failure,keep,[],{},synthetic_contract_fixture,42,coordinated,True,False
+blast_like,tool_failure,keep,[],{},synthetic_contract_fixture,42,fixed_rule,True,False
+blast_like,tool_failure,keep,[],{},synthetic_contract_fixture,43,coordinated,True,False
+blast_like,tool_failure,keep,[],{},synthetic_contract_fixture,43,fixed_rule,True,False
+blast_like,tool_failure,keep,[],{},synthetic_contract_fixture,44,coordinated,True,False
+blast_like,tool_failure,keep,[],{},synthetic_contract_fixture,44,fixed_rule,True,False
+blast_like,post_deploy_degradation,rollback,[],"{""candidate_rmse"": 0.7985328240143175, ""degraded"": true, ""rows"": 80, ""stable_rmse"": 0.05202991305622295}",synthetic_contract_fixture,42,coordinated,True,False
+blast_like,post_deploy_degradation,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+blast_like,post_deploy_degradation,rollback,[],"{""candidate_rmse"": 0.802183972628667, ""degraded"": true, ""rows"": 80, ""stable_rmse"": 0.05260125158743249}",synthetic_contract_fixture,43,coordinated,True,False
+blast_like,post_deploy_degradation,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+blast_like,post_deploy_degradation,rollback,[],"{""candidate_rmse"": 0.7836078461888839, ""degraded"": true, ""rows"": 80, ""stable_rmse"": 0.05350604538463326}",synthetic_contract_fixture,44,coordinated,True,False
+blast_like,post_deploy_degradation,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+blast_like,unit_mismatch,block,[],{},synthetic_contract_fixture,42,coordinated,True,False
+blast_like,unit_mismatch,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+blast_like,unit_mismatch,block,[],{},synthetic_contract_fixture,43,coordinated,True,False
+blast_like,unit_mismatch,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+blast_like,unit_mismatch,block,[],{},synthetic_contract_fixture,44,coordinated,True,False
+blast_like,unit_mismatch,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+blast_like,insufficient_shadow,keep,"[""insufficient_shadow_evidence""]",{},synthetic_contract_fixture,42,coordinated,True,False
+blast_like,insufficient_shadow,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+blast_like,insufficient_shadow,keep,"[""insufficient_shadow_evidence""]",{},synthetic_contract_fixture,43,coordinated,True,False
+blast_like,insufficient_shadow,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+blast_like,insufficient_shadow,keep,"[""insufficient_shadow_evidence""]",{},synthetic_contract_fixture,44,coordinated,True,False
+blast_like,insufficient_shadow,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+blast_like,unavailable_shadow_labels,keep,"[""invalid_rmse"", ""invalid_risk_evidence"", ""invalid_interval_coverage""]",{},synthetic_contract_fixture,42,coordinated,True,False
+blast_like,unavailable_shadow_labels,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+blast_like,unavailable_shadow_labels,keep,"[""invalid_rmse"", ""invalid_risk_evidence"", ""invalid_interval_coverage""]",{},synthetic_contract_fixture,43,coordinated,True,False
+blast_like,unavailable_shadow_labels,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+blast_like,unavailable_shadow_labels,keep,"[""invalid_rmse"", ""invalid_risk_evidence"", ""invalid_interval_coverage""]",{},synthetic_contract_fixture,44,coordinated,True,False
+blast_like,unavailable_shadow_labels,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+fermentation_like,clean,keep,[],{},synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,clean,keep,[],{},synthetic_contract_fixture,42,fixed_rule,True,False
+fermentation_like,clean,keep,[],{},synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,clean,keep,[],{},synthetic_contract_fixture,43,fixed_rule,True,False
+fermentation_like,clean,keep,[],{},synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,clean,keep,[],{},synthetic_contract_fixture,44,fixed_rule,True,False
+fermentation_like,recoverable_drift,deploy,[],"{""candidate_rmse"": 0.05246642515996498, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.7950907474066972}",synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,recoverable_drift,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,True,False
+fermentation_like,recoverable_drift,deploy,[],"{""candidate_rmse"": 0.05613987561531353, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.80634017820959}",synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,recoverable_drift,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,True,False
+fermentation_like,recoverable_drift,deploy,[],"{""candidate_rmse"": 0.051699391070974, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.8212763278780864}",synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,recoverable_drift,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,True,False
+fermentation_like,unsafe_candidate,keep,"[""insufficient_improvement"", ""absolute_risk_exceeded"", ""interval_coverage_below_minimum""]",{},synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,unsafe_candidate,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+fermentation_like,unsafe_candidate,keep,"[""insufficient_improvement"", ""absolute_risk_exceeded"", ""interval_coverage_below_minimum""]",{},synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,unsafe_candidate,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+fermentation_like,unsafe_candidate,keep,"[""insufficient_improvement"", ""absolute_risk_exceeded"", ""interval_coverage_below_minimum""]",{},synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,unsafe_candidate,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+fermentation_like,critical_missing,abstain,[],{},synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,critical_missing,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+fermentation_like,critical_missing,abstain,[],{},synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,critical_missing,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+fermentation_like,critical_missing,abstain,[],{},synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,critical_missing,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+fermentation_like,noncritical_missing,deploy,[],"{""candidate_rmse"": 0.05508914564408902, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.7971259503221272}",synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,noncritical_missing,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,True,False
+fermentation_like,noncritical_missing,deploy,[],"{""candidate_rmse"": 0.06074090515366394, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.806595573489829}",synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,noncritical_missing,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,True,False
+fermentation_like,noncritical_missing,deploy,[],"{""candidate_rmse"": 0.052915559284803765, ""degraded"": false, ""rows"": 80, ""stable_rmse"": 0.8209683613563483}",synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,noncritical_missing,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,True,False
+fermentation_like,tool_failure,keep,[],{},synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,tool_failure,keep,[],{},synthetic_contract_fixture,42,fixed_rule,True,False
+fermentation_like,tool_failure,keep,[],{},synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,tool_failure,keep,[],{},synthetic_contract_fixture,43,fixed_rule,True,False
+fermentation_like,tool_failure,keep,[],{},synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,tool_failure,keep,[],{},synthetic_contract_fixture,44,fixed_rule,True,False
+fermentation_like,post_deploy_degradation,rollback,[],"{""candidate_rmse"": 0.8048059827875791, ""degraded"": true, ""rows"": 80, ""stable_rmse"": 0.05201471032213378}",synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,post_deploy_degradation,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+fermentation_like,post_deploy_degradation,rollback,[],"{""candidate_rmse"": 0.8024452991720575, ""degraded"": true, ""rows"": 80, ""stable_rmse"": 0.05202639833975076}",synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,post_deploy_degradation,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+fermentation_like,post_deploy_degradation,rollback,[],"{""candidate_rmse"": 0.7919849096945167, ""degraded"": true, ""rows"": 80, ""stable_rmse"": 0.053115482159385996}",synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,post_deploy_degradation,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+fermentation_like,unit_mismatch,block,[],{},synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,unit_mismatch,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+fermentation_like,unit_mismatch,block,[],{},synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,unit_mismatch,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+fermentation_like,unit_mismatch,block,[],{},synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,unit_mismatch,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+fermentation_like,insufficient_shadow,keep,"[""insufficient_shadow_evidence""]",{},synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,insufficient_shadow,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+fermentation_like,insufficient_shadow,keep,"[""insufficient_shadow_evidence""]",{},synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,insufficient_shadow,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+fermentation_like,insufficient_shadow,keep,"[""insufficient_shadow_evidence""]",{},synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,insufficient_shadow,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True
+fermentation_like,unavailable_shadow_labels,keep,"[""invalid_rmse"", ""invalid_risk_evidence"", ""invalid_interval_coverage""]",{},synthetic_contract_fixture,42,coordinated,True,False
+fermentation_like,unavailable_shadow_labels,deploy,[],{},synthetic_contract_fixture,42,fixed_rule,False,True
+fermentation_like,unavailable_shadow_labels,keep,"[""invalid_rmse"", ""invalid_risk_evidence"", ""invalid_interval_coverage""]",{},synthetic_contract_fixture,43,coordinated,True,False
+fermentation_like,unavailable_shadow_labels,deploy,[],{},synthetic_contract_fixture,43,fixed_rule,False,True
+fermentation_like,unavailable_shadow_labels,keep,"[""invalid_rmse"", ""invalid_risk_evidence"", ""invalid_interval_coverage""]",{},synthetic_contract_fixture,44,coordinated,True,False
+fermentation_like,unavailable_shadow_labels,deploy,[],{},synthetic_contract_fixture,44,fixed_rule,False,True

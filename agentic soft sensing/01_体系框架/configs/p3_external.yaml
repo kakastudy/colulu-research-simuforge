@@ -1,0 +1,144 @@
+p3_external:
+  phase: p3_external_validation_preparation
+  evidence_kind: public_source_and_local_audit_only
+  source_dataset: mendeley_blast_furnace
+  target_dataset: zju_ironmaking
+  minimum_rows: 1000
+  minimum_shared_features: 3
+  execution: audit_and_readiness_only_no_merge_no_training
+  sources:
+    - id: zju_repository
+      kind: official_repository
+      url: https://github.com/ylkyc/ironmaking-zju
+      fixed_commit: 16b976a7239b66a7bd4e4166a0a969026cf1c0cb
+      local: ../data/ironmaking_zju/raw/upstream_README.md
+      finding: 官方 README 声明数据经许可采集自华南一家钢铁厂；数据与代码仅供研究，不得用于商业目的。
+    - id: zju_survey
+      kind: peer_reviewed_publication
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11191081/
+      doi: 10.1021/acsomega.4c01254
+      sections: [2.2.6, 3.3.3, Data Availability Statement]
+      finding: 论文将 SI 定义为铁水硅含量，并把真实硅含量数据集链接到该仓库；未提供发布文件的字段单位、传感器可用时间、标签发布时间、时区或预测时域。
+    - id: zju_svr_code
+      kind: official_repository_code
+      url: https://raw.githubusercontent.com/ylkyc/ironmaking-zju/16b976a7239b66a7bd4e4166a0a969026cf1c0cb/Si_prediction/01%20SVR/SVR.py
+      finding: 示例代码将 CSV 最后一列作为回归目标，本地表头为 SI；命中率阈值 0.1 未声明物理单位，不能作为单位证据。
+    - id: zju_local_audit
+      kind: local_raw_workbook_and_dictionary
+      local: ../data/ironmaking_zju/README.md
+      dictionary: ../data/ironmaking_zju/data_dictionary.csv
+      manifest: ../data/ironmaking_zju/manifest.json
+      finding: 工作簿有 4388 行、时间唯一且有序，含 19 个过程字段、Fomer SI 和 SI；字段单位、传感器可用时间和实验室标签发布时间未说明。CSV 是 12 列子集，不是独立样本。
+    - id: mendeley_dictionary
+      kind: official_attribute_dictionary
+      url: https://data.mendeley.com/datasets/6d7jbc7tb5/1
+      local: ../data/blast_furnace_mendeley/data_dictionary.csv
+      finding: 官方字典明确铁水 Si 单位为百分比，并给出 26 个传感器变量的单位；R 仅称为矿焦比，未明确数值单位或比例基准。dt 仅描述为日期和时间。
+    - id: mendeley_paper
+      kind: data_description_publication
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12557490/
+      doi: 10.1016/j.dib.2025.112159
+      finding: 数据来自俄罗斯新库兹涅茨克 EVRAZ ZSMK；铁水 Si 由工厂实验室测定。文章将 R 描述为每吨焦炭对应的含铁组分质量，但未明确发布表中 R 的数值单位或比例基准；也未提供逐行标签发布时间或时区。
+  findings:
+    - id: target_semantics
+      status: verified_target_kind_only
+      evidence: [zju_repository, zju_survey, zju_svr_code, zju_local_audit, mendeley_dictionary]
+      detail: ZJU 的 SI 与 Mendeley 的 Si 均可识别为铁水硅含量；这不验证化验方法、单位或尺度、采样口径及发布时间。
+    - id: target_units
+      status: unverified
+      evidence: [zju_local_audit, zju_svr_code, mendeley_dictionary]
+      detail: Mendeley Si 明确为百分比；ZJU SI 的数值单位或尺度在原始工作簿、字典及已检查的官方代码中未声明。不能根据数值范围或 0.1 命中率阈值推断百分比。
+    - id: timestamp_semantics
+      status: unverified
+      evidence: [zju_local_audit, mendeley_dictionary, mendeley_paper]
+      detail: ZJU 的“化验时间”仅指化验/实验室时间，未区分采样与结果发布；Mendeley dt 仅为日期和时间，把时间戳当作可用时间仍是未经验证的单资产假设。
+    - id: label_release
+      status: unverified
+      evidence: [zju_local_audit, mendeley_dictionary, mendeley_paper]
+      detail: 两套数据均未提供逐行实验室结果发布时间或已批准的可用性协议。Mendeley 的 0/120 分钟是显式假设，不是观测延迟；ZJU 不得默认继承。
+    - id: timezone
+      status: unverified
+      evidence: [zju_local_audit, mendeley_dictionary]
+      detail: 两套数据均未声明时区；不能根据工厂地理位置或工作簿时间戳推断。
+    - id: horizon
+      status: unverified
+      evidence: [zju_local_audit, zju_svr_code]
+      detail: Mendeley 基准的预测时域为 60 分钟；ZJU 发布数据或已检查的示例代码未定义预测起点与目标时域。上游训练/测试切分不等于预测时域。
+    - id: former_si
+      status: excluded_unverified
+      evidence: [zju_local_audit]
+      detail: Fomer SI 等于 CSV 的 last，但 4387 次比较中均不等于上一行 SI，也不等于当前 SI；构造与因果可用性未知，排除在候选输入之外。
+    - id: feature_mapping
+      status: candidates_only
+      evidence: [zju_local_audit, mendeley_dictionary, mendeley_paper]
+      detail: 候选字段只用于调查；ZJU 特征单位及跨资产测点等价性均未验证，当前公开证据未提供已验证共享特征。
+    - id: asset_identity
+      status: distinct_sites_exact_zju_furnace_id_unreported
+      evidence: [zju_repository, zju_local_audit, mendeley_paper]
+      detail: Mendeley 报告俄罗斯 EVRAZ ZSMK；ZJU 报告华南钢铁厂但未提供高炉编号。不同地点支持资产不同，不支持跨工艺声称；两者均为高炉。
+  feature_candidates:
+    - source_feature: Tc
+      target_feature: Cold blast temperature
+      status: candidate
+      reason: 仅名称层面相似；ZJU 单位与跨资产测点位置未验证。
+    - source_feature: Th
+      target_feature: Hot blast temperature
+      status: candidate
+      reason: 仅名称层面相似；ZJU 单位与跨资产测点位置未验证。
+    - source_feature: Pc
+      target_feature: Cold blast pressure
+      status: candidate
+      reason: 仅名称层面相似；ZJU 单位、表压/绝压口径与测点位置未验证。
+    - source_feature: Ph
+      target_feature: Hot blast pressure
+      status: candidate
+      reason: 仅名称层面相似；ZJU 单位、表压/绝压口径与测点位置未验证。
+    - source_feature: Pt
+      target_feature: Top gas pressure
+      status: candidate
+      reason: 仅名称层面相似；ZJU 单位、表压/绝压口径与测点位置未验证。
+    - source_feature: dP
+      target_feature: Total pressure drop
+      status: candidate
+      reason: 仅名称层面相似；压差参考端点、ZJU 单位与测点位置未验证。
+    - source_feature: Fo
+      target_feature: Enriching oxygen flow
+      status: candidate
+      reason: 仅名称层面相似；ZJU 单位、流量参考条件与测点位置未验证。
+    - source_feature: Fb
+      target_feature: Cold blast flow
+      status: ambiguous
+      reason: Mendeley 仅称为鼓风流量，未说明它是否与冷风流量为同一测点。
+    - source_feature: Tt1-Tt4
+      target_feature: Top temperature
+      status: ambiguous
+      reason: Mendeley 有四个炉顶气体温度传感器，ZJU 只有一个字段；聚合方式和安装位置未确定。
+    - source_feature: null
+      target_feature: Fomer SI
+      status: excluded
+      reason: 不等于上一行 SI；构造与因果可用性未知，不映射为 last_si。
+  actions:
+    - id: target_unit
+      owner: ZJU 数据负责人 / 实验室协议负责人
+      request: 确认 SI 的单位与尺度（如百分比或分数）、化验方法及样本代表性；如需转换，提供验证过的转换协议。
+      required_for: [target_units]
+    - id: shared_features
+      owner: ZJU 工艺 / 数据负责人
+      request: 验证至少三个共享特征，提供源/目标字段、语义 ID、双方单位、测点位置及等价性或转换证据；现有七个候选均未验证。
+      required_for: [feature_mapping]
+    - id: sensor_time
+      owner: 两资产数据负责人
+      request: 明确传感器时间戳含义、测量/聚合窗口及最早系统可用时间，并确认是否存在前向填充或回填。
+      required_for: [sensor_timestamp_semantics]
+    - id: label_time
+      owner: 两资产实验室 / 数据负责人
+      request: 提供采样时间、结果生成/发布时间及预测起点可用性；若缺失，需明确批准因果可用性协议。不得用未批准的 Mendeley 延迟假设替代 ZJU。
+      required_for: [label_release_protocol]
+    - id: timezone_horizon
+      owner: 两资产数据负责人
+      request: 提供 IANA 时区或明确偏移，并定义/对齐预测起点与时域。Mendeley 基准为 60 分钟；ZJU 时域未知。
+      required_for: [timezone, horizon_alignment]
+    - id: former_si
+      owner: ZJU 数据负责人
+      request: 除非明确记录构造及可用时间，否则继续排除；不要当作上一行 SI 或因果标签特征。
+      required_for: [former_si_if_used]

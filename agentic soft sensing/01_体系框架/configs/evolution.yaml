@@ -1,0 +1,42 @@
+evolution:
+  version: 2.1.0-feedback
+  output: reports/upgrade_2_0/evolution
+  release_lags: [0, 120]
+  seeds: [42, 43, 44]
+  synthetic_seeds: [101, 102, 103]
+  synthetic_rows: 1400
+  synthetic_feedback: {feature_top_k: 6, feature_expand_k: 12}
+  fallback: {min_improvement: 0.005, min_block_wins: 4}
+  policy_revision:
+    id: stable_fallback_v2
+    based_on: inner_validation_fixed_block_stability
+    initial_diagnostic: reports/upgrade_2_0/evolution_initial/EVOLUTION_REPORT.md
+    nested_holdout_reused_for_exploratory_comparison: true
+  feedback:
+    max_rounds: 3
+    min_improvement: 0.005
+    min_block_wins: 3
+    block_count: 4
+    feature_top_k: 12
+    feature_expand_k: 24
+    oof_splits: 3
+    hybrid_weights: [0.25, 0.5, 0.75, 1.0]
+    max_feature_count: 96
+  runtime:
+    label_delays: [0, 3, 6]
+    shadow_rows: 20
+    min_improvement: 0.01
+    degradation_tolerance: 0.10
+    cooldown_rows: 60
+    interval_nominal: 0.95
+  automl:
+    enabled: true
+    seconds: 8
+  statistics:
+    block_days: 7
+    bootstrap_resamples: 1000
+    bootstrap_seed: 2026
+  figures:
+    dpi: 300
+    palette: okabe_ito
+    formats: [png, svg, pdf]

@@ -1,0 +1,1368 @@
+{
+  "benchmark": "independent_manual_task_model_compatibility_v1",
+  "note": "M4 is a deterministic capability-planning module, not an LLM. No Agent gain is claimed from equal M4/M5 retrieval correctness.",
+  "rows": [
+    {
+      "elapsed_seconds": 0.002872171000490198,
+      "exact_set_match": 0.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 0.33333333333333337,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 1.0,
+      "recall": 0.2,
+      "selected": [
+        "ridge"
+      ],
+      "task_id": "full_mendeley_si",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.001721538001220324,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "ridge",
+        "persistence",
+        "pls",
+        "random_forest",
+        "svr"
+      ],
+      "task_id": "full_mendeley_si",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.002787946999887936,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "ridge",
+        "persistence",
+        "pls",
+        "random_forest",
+        "svr"
+      ],
+      "task_id": "full_mendeley_si",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.015983840999979293,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "ridge",
+        "persistence",
+        "pls",
+        "random_forest",
+        "svr"
+      ],
+      "task_id": "full_mendeley_si",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.03696008100087056,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "ridge",
+        "persistence",
+        "pls",
+        "random_forest",
+        "svr"
+      ],
+      "task_id": "full_mendeley_si",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 2.034799945249688e-05,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "history_only_si",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 2.2984999304753728e-05,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "history_only_si",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 1.1468999218777753e-05,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "history_only_si",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.018278696999914246,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "history_only_si",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.01600318200144102,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "history_only_si",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.00808878200041363,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "wrong_target",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.003872268000122858,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "wrong_target",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.0017917149998538662,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "wrong_target",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.017881515999761177,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "wrong_target",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.031026376998852356,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "wrong_target",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.0028969649993086932,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "wrong_unit",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.010357404999012942,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "wrong_unit",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.005488789000082761,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "wrong_unit",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.02171988099871669,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "wrong_unit",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.030351882000104524,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "wrong_unit",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.002352507000978221,
+      "exact_set_match": 0.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 0.33333333333333337,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 0.2,
+      "recall": 1.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "missing_hot_blast_temperature",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.012020021000353154,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "missing_hot_blast_temperature",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.001864163001300767,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "missing_hot_blast_temperature",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.02267362999918987,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "missing_hot_blast_temperature",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.023793765998561867,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "missing_hot_blast_temperature",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.004916870000670315,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "unsupported_horizon",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.006678296998870792,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "unsupported_horizon",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.007967569999891566,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "unsupported_horizon",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.015960171000187984,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "unsupported_horizon",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.01758414200048719,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "unsupported_horizon",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.006395625998266041,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "requires_uncertainty",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.0054263140009425115,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "requires_uncertainty",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.0015683620003983378,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "requires_uncertainty",
+      "tool_calls": 4,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.01964503499948478,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "requires_uncertainty",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.021338074999221135,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "requires_uncertainty",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.00798698600010539,
+      "exact_set_match": 0.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 0.33333333333333337,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 0.2,
+      "recall": 1.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "unknown_feature_set",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.005336943999282084,
+      "exact_set_match": 0.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 0.33333333333333337,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 0.2,
+      "recall": 1.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "unknown_feature_set",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.0019885330002580304,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "unknown_feature_set",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.018232209999041515,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "unknown_feature_set",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.027680141998644103,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "persistence"
+      ],
+      "task_id": "unknown_feature_set",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.0020240560006641317,
+      "exact_set_match": 0.0,
+      "expected": [],
+      "f1": 0.0,
+      "incompatible_rejection_rate": 0.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 0.0,
+      "recall": 0.0,
+      "selected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "missing_history",
+      "tool_calls": 1,
+      "top1_accuracy": 0.0
+    },
+    {
+      "elapsed_seconds": 0.004321591000916669,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "missing_history",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.004398461998789571,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "missing_history",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.01891183100087801,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "missing_history",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.01443407999977353,
+      "exact_set_match": 1.0,
+      "expected": [],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [],
+      "task_id": "missing_history",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.0013645769995491719,
+      "exact_set_match": 0.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 0.33333333333333337,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M1_name_category",
+      "plan": [
+        "name_or_category_match"
+      ],
+      "precision": 1.0,
+      "recall": 0.2,
+      "selected": [
+        "random_forest"
+      ],
+      "task_id": "preferred_random_forest",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.011715754999386263,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M2_input_names",
+      "plan": [
+        "input_name_match"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "random_forest",
+        "persistence",
+        "pls",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "preferred_random_forest",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.006762925999282743,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M3_semantic_unit_domain",
+      "plan": [
+        "semantic_target",
+        "unit",
+        "domain",
+        "input_names"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "random_forest",
+        "persistence",
+        "pls",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "preferred_random_forest",
+      "tool_calls": 4,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.021439358999487013,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M4_capability_agent",
+      "plan": [
+        "parse_task",
+        "check_schema",
+        "check_semantics_and_units",
+        "check_capability_constraints",
+        "rank_candidates"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "random_forest",
+        "persistence",
+        "pls",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "preferred_random_forest",
+      "tool_calls": 5,
+      "top1_accuracy": 1.0
+    },
+    {
+      "elapsed_seconds": 0.021205215000009048,
+      "exact_set_match": 1.0,
+      "expected": [
+        "persistence",
+        "pls",
+        "random_forest",
+        "ridge",
+        "svr"
+      ],
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "method": "M5_capability_rules",
+      "plan": [
+        "full_profile_rule_filter"
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "selected": [
+        "random_forest",
+        "persistence",
+        "pls",
+        "ridge",
+        "svr"
+      ],
+      "task_id": "preferred_random_forest",
+      "tool_calls": 1,
+      "top1_accuracy": 1.0
+    }
+  ],
+  "summary": [
+    {
+      "exact_set_match": 0.1,
+      "f1": 0.23333333333333334,
+      "incompatible_rejection_rate": 0.3,
+      "mean_elapsed_seconds": 0.0038918887999898288,
+      "mean_tool_calls": 1.0,
+      "method": "M1_name_category",
+      "precision": 0.33999999999999997,
+      "recall": 0.33999999999999997,
+      "tasks": 10,
+      "top1_accuracy": 0.5
+    },
+    {
+      "exact_set_match": 0.5,
+      "f1": 0.5333333333333333,
+      "incompatible_rejection_rate": 0.5,
+      "mean_elapsed_seconds": 0.006147311799941236,
+      "mean_tool_calls": 1.0,
+      "method": "M2_input_names",
+      "precision": 0.52,
+      "recall": 0.6,
+      "tasks": 10,
+      "top1_accuracy": 0.6
+    },
+    {
+      "exact_set_match": 0.9,
+      "f1": 0.9,
+      "incompatible_rejection_rate": 0.9,
+      "mean_elapsed_seconds": 0.0034629935998964356,
+      "mean_tool_calls": 4.0,
+      "method": "M3_semantic_unit_domain",
+      "precision": 0.9,
+      "recall": 0.9,
+      "tasks": 10,
+      "top1_accuracy": 0.9
+    },
+    {
+      "exact_set_match": 1.0,
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "mean_elapsed_seconds": 0.01907261709966406,
+      "mean_tool_calls": 5.0,
+      "method": "M4_capability_agent",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tasks": 10,
+      "top1_accuracy": 1.0
+    },
+    {
+      "exact_set_match": 1.0,
+      "f1": 1.0,
+      "incompatible_rejection_rate": 1.0,
+      "mean_elapsed_seconds": 0.024037694199796532,
+      "mean_tool_calls": 1.0,
+      "method": "M5_capability_rules",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tasks": 10,
+      "top1_accuracy": 1.0
+    }
+  ],
+  "tasks": [
+    {
+      "available": "full",
+      "description": "Full Mendeley schema for 60-minute Si forecast.",
+      "expected_models": [
+        "persistence",
+        "ridge",
+        "pls",
+        "svr",
+        "random_forest"
+      ],
+      "expected_top1": "ridge",
+      "feature_set_id": "mendeley_v1",
+      "horizon_minutes": 60,
+      "preferred_type": "linear_regression",
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "task_id": "full_mendeley_si"
+    },
+    {
+      "available": [
+        "last_si"
+      ],
+      "description": "Only released Si history is available.",
+      "expected_models": [
+        "persistence"
+      ],
+      "expected_top1": "persistence",
+      "feature_set_id": "any",
+      "horizon_minutes": 60,
+      "preferred_type": "causal_persistence",
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "task_id": "history_only_si"
+    },
+    {
+      "available": "full",
+      "description": "Temperature target must not match Si models.",
+      "expected_models": [],
+      "expected_top1": null,
+      "feature_set_id": "mendeley_v1",
+      "horizon_minutes": 60,
+      "target": "hot_metal_temperature",
+      "target_unit": "percent",
+      "task_id": "wrong_target"
+    },
+    {
+      "available": "full",
+      "description": "Si in ppm is incompatible with percent-trained models.",
+      "expected_models": [],
+      "expected_top1": null,
+      "feature_set_id": "mendeley_v1",
+      "horizon_minutes": 60,
+      "target": "hot_metal_si",
+      "target_unit": "ppm",
+      "task_id": "wrong_unit"
+    },
+    {
+      "available": "full_minus_latest__Th",
+      "description": "Required latest hot-blast temperature column is absent.",
+      "expected_models": [
+        "persistence"
+      ],
+      "expected_top1": "persistence",
+      "feature_set_id": "mendeley_v1",
+      "horizon_minutes": 60,
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "task_id": "missing_hot_blast_temperature"
+    },
+    {
+      "available": "full",
+      "description": "120-minute horizon is not supported by Phase 1 model cards.",
+      "expected_models": [],
+      "expected_top1": null,
+      "feature_set_id": "mendeley_v1",
+      "horizon_minutes": 120,
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "task_id": "unsupported_horizon"
+    },
+    {
+      "available": "full",
+      "description": "Task requires calibrated intervals; Phase 1 models are point-only.",
+      "expected_models": [],
+      "expected_top1": null,
+      "feature_set_id": "mendeley_v1",
+      "horizon_minutes": 60,
+      "requires_uncertainty": true,
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "task_id": "requires_uncertainty"
+    },
+    {
+      "available": "full",
+      "description": "Unknown feature set must reject schema-bound models but not persistence.",
+      "expected_models": [
+        "persistence"
+      ],
+      "expected_top1": "persistence",
+      "feature_set_id": "other_process_v1",
+      "horizon_minutes": 60,
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "task_id": "unknown_feature_set"
+    },
+    {
+      "available": "full_minus_last_si",
+      "description": "No released Si history is available.",
+      "expected_models": [],
+      "expected_top1": null,
+      "feature_set_id": "mendeley_v1",
+      "horizon_minutes": 60,
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "task_id": "missing_history"
+    },
+    {
+      "available": "full",
+      "description": "Full schema with a requested ensemble model type.",
+      "expected_models": [
+        "persistence",
+        "ridge",
+        "pls",
+        "svr",
+        "random_forest"
+      ],
+      "expected_top1": "random_forest",
+      "feature_set_id": "mendeley_v1",
+      "horizon_minutes": 60,
+      "preferred_type": "ensemble_regression",
+      "target": "hot_metal_si",
+      "target_unit": "percent",
+      "task_id": "preferred_random_forest"
+    }
+  ]
+}

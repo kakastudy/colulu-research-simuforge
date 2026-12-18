@@ -1,0 +1,7 @@
+id,owner,request,required_for
+target_unit,ZJU 数据负责人 / 实验室协议负责人,确认 SI 的单位与尺度（如百分比或分数）、化验方法及样本代表性；如需转换，提供验证过的转换协议。,"[""target_units""]"
+shared_features,ZJU 工艺 / 数据负责人,验证至少三个共享特征，提供源/目标字段、语义 ID、双方单位、测点位置及等价性或转换证据；现有七个候选均未验证。,"[""feature_mapping""]"
+sensor_time,两资产数据负责人,明确传感器时间戳含义、测量/聚合窗口及最早系统可用时间，并确认是否存在前向填充或回填。,"[""sensor_timestamp_semantics""]"
+label_time,两资产实验室 / 数据负责人,提供采样时间、结果生成/发布时间及预测起点可用性；若缺失，需明确批准因果可用性协议。不得用未批准的 Mendeley 延迟假设替代 ZJU。,"[""label_release_protocol""]"
+timezone_horizon,两资产数据负责人,提供 IANA 时区或明确偏移，并定义/对齐预测起点与时域。Mendeley 基准为 60 分钟；ZJU 时域未知。,"[""timezone"", ""horizon_alignment""]"
+former_si,ZJU 数据负责人,除非明确记录构造及可用时间，否则继续排除；不要当作上一行 SI 或因果标签特征。,"[""former_si_if_used""]"

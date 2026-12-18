@@ -1,0 +1,64 @@
+{
+  "backend": "auto",
+  "config_sha256": "34dcbd93e3af68bb20912b3ad73aa5489ad4b6ecab768e6ffcd7c8fe54f0b6b2",
+  "elapsed_seconds": 5.470929667999371,
+  "environment": {
+    "PyYAML": "6.0.4",
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "pandas": "2.2.3",
+    "platform": "Linux-6.1.190+-x86_64-with-glibc2.41",
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1"
+  },
+  "historical_reports_overwritten": false,
+  "kind": "held_out_synthetic_seed_confirmation",
+  "knowledge": {
+    "event_count": 0,
+    "path": "/home/user/agentic_soft_sensing/reports/upgrade_2_0/evolution/confirmation/knowledge.json",
+    "sha256": "fa8812c4409b21abd15c2213c650ee1a9a33c086cfaffb4a561994cedc045c8d"
+  },
+  "outer_final_test_accessed": false,
+  "policy_fingerprint": "a81a89b7a8cdefd5eefacb32e093b9192857528ab2af753790264223fe7ab0f2",
+  "policy_hashes": {
+    "configs/evolution.yaml": "34dcbd93e3af68bb20912b3ad73aa5489ad4b6ecab768e6ffcd7c8fe54f0b6b2",
+    "src/agentic_soft_sensing/discovery/admission.py": "2b2f16cd790c80252b9f1a42976594eabda0c38e7f722ef8ba2e4a93670c1642",
+    "src/agentic_soft_sensing/discovery/evolution.py": "083248d410dbb7d73e7aa7da97b4171df93b14ec914804be1514f6c4c44fb31d",
+    "src/agentic_soft_sensing/discovery/features.py": "38bffe570006562a0814932efb3afcca0864c0f3b0146a694ba2e799c685c393",
+    "src/agentic_soft_sensing/discovery/feedback.py": "578f53453bed0f7c16054f84368ff140dd432633407d339947e708087b181e6a",
+    "src/agentic_soft_sensing/discovery/feedback_workflow.py": "5ff831e1a26cfb0aa8e82467b37cc5d73e89bf775a8462d77e0ce309fe4972da",
+    "src/agentic_soft_sensing/discovery/knowledge.py": "b458b3556a8d33a3e3f903262d46c8b86549e8f37f60ceea41369401fd10299e",
+    "src/agentic_soft_sensing/discovery/models.py": "ca69f3998d67d29fada8b1c3b31fcbe8336718f99f7947ce239f08ef23ae994e",
+    "src/agentic_soft_sensing/discovery/simulation.py": "c11d8e38423bc74e0dc30614c13538f0dc2f03406474e77e8e45cebefdd0f059"
+  },
+  "policy_revision": {
+    "based_on": "inner_validation_fixed_block_stability",
+    "id": "stable_fallback_v2",
+    "initial_diagnostic": "reports/upgrade_2_0/evolution_initial/EVOLUTION_REPORT.md",
+    "nested_holdout_reused_for_exploratory_comparison": true
+  },
+  "real_data_accessed": false,
+  "reference_manifest_sha256": "0cbd83fca72d4fc467b809a5b20d77589238b5ef6c60df3ea0cd1f2a98e390e3",
+  "reference_run_id": "2026-12-16T05:49:30.422039+00:00",
+  "reference_seeds": [
+    101,
+    102,
+    103
+  ],
+  "reference_synthetic_sha256": "db9e40526e36071fa97e8c45dd30e0c58d286087998ebf428736ea5845737614",
+  "research_version": "2.1.0-feedback",
+  "resolved_backend": [
+    "langgraph"
+  ],
+  "run_id": "2026-12-16T06:20:00.286301+00:00",
+  "runtime_rows": 900,
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "synthetic_rows": 1400
+}

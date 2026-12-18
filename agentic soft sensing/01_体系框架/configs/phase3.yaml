@@ -1,0 +1,64 @@
+phase3:
+  release_lags_minutes: [0, 120]
+  seeds: [42, 43, 44]
+  missing_fractions: [0.10, 0.20, 0.30, 0.50]
+  continuous_window_hours: [12, 48, 120]
+  importance_tiers: [high, medium, low]
+  structural_variants: [thermal, pressure, mixed]
+  base_model: ridge
+  ridge_alpha: 1.0
+  fixed_subset_size: 8
+  subset_sizes: [4, 8, 16]
+  critical_group_count: 5
+  importance_holdout_fraction: 0.20
+  importance_permutations: 3
+  importance_seed: 2026
+  redundancy_correlation_threshold: 0.80
+  knn_reference_rows: 512
+  knn_neighbors: 5
+  knn_weights: distance
+  mice_training_mask_fraction: 0.15
+  mice_training_seed: 2026
+  mice_max_iter: 2
+  mice_n_nearest_features: 8
+  mice_sample_posterior: true
+  interval_confidence: 0.90
+  minimum_state_rows: 100
+  risk_weights:
+    missing_fraction: 0.40
+    critical_fraction: 0.40
+    disagreement: 0.20
+  rejection_target_coverage: 0.90
+  risk_coverage_levels: [1.0, 0.95, 0.90, 0.80, 0.70, 0.50]
+  error_tolerance: 0.25
+  rejection_penalty: 0.30
+  action_priority: [median, subset, knn, mice, label_history]
+  rule_thresholds:
+    median_max: 0.20
+    knn_max: 0.30
+  joint_static_groups: [CO2, H2, R, Tt1, Tt2, Tt3, Tt4]
+  joint_continuous_groups: [Ph, Pc, dP, dPu, dPl, Pt]
+  joint_window_hours: 48
+  structural_subsets:
+    '0.10':
+      thermal: [Tt1, Tt2, Tt3]
+      pressure: [Ph, Pc, Pt]
+      mixed: [Fb, Fo, Th]
+    '0.20':
+      thermal: [Tt1, Tt2, Tt3, Tt4, CO2]
+      pressure: [Ph, Pc, dP, dPu, dPl]
+      mixed: [Tp1, Tp2, Tp3, Tp4, Tp5]
+    '0.30':
+      thermal: [Tp1, Tp2, Tp3, Tp4, Tp5, Tp6, Tp7, Tp8]
+      pressure: [Ph, Pc, dP, dPu, dPl, Pt, CO2, H2]
+      mixed: [Fb, Fo, Th, Tc, R, Tt1, Tt2, Tt3]
+    '0.50':
+      thermal: [Tp1, Tp2, Tp3, Tp4, Tp5, Tp6, Tp7, Tp8, Tp9, Tp10, Tt1, Tt2, Tt3, Tt4]
+      pressure: [Ph, Pc, dP, dPu, dPl, Pt, CO2, H2, Fb, Fo, Th, Tc, R, Tt1]
+      mixed: [Tp1, Tp2, Tp3, Tp4, Tp5, Tp6, Tp7, Tt1, Tt2, Tt3, Tt4, CO2, H2, R]
+  note: >-
+    Missingness is simulated at physical sensor-group level: latest and 6h mean are masked together.
+    Label-history and timestamp-derived metadata remain available. M0 is a clean-input oracle;
+    M0_strict is separately evaluated on masked input. M5 sees the scenario pattern for specialist
+    training; M7 sees only observed masks and training-derived importance. No true sensor failure
+    labels or cross-device evidence are claimed.

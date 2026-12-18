@@ -1,0 +1,45 @@
+project:
+  id: agentic_soft_sensing
+  version: 0.1.0
+  initial_plan: ../uploads/Agentic_Soft_Sensing_Research_Framework_and_Experiments.md
+  initial_plan_version: Research Framework v1.0
+  objective: >-
+    Build a complete, extensible, verifiable Agentic Soft Sensing system for model/operator
+    understanding, transfer, missing-factor adaptation, diagnosis, risk assessment and
+    constrained lifecycle management; blast furnace is the first case, not the research boundary.
+  current_phase: p3_real_data_system_integration_external_blocked
+  primary_dataset: mendeley_blast_furnace
+  external_dataset: zju_ironmaking
+  seed: 42
+
+forecast:
+  target: hot_metal_si
+  target_unit: percent
+  horizon_minutes: 60
+  sensor_delay_minutes: 0
+  label_release_lag_minutes: [0, 120]
+  label_release_policy: explicit_assumption_not_observed
+  sensor_timestamp_policy: timestamp_assumed_available_at_timestamp
+  history_window_hours: 6
+  min_sensor_rows: 6
+  min_released_labels: 3
+  feature_set: mendeley_v1
+
+split:
+  method: chronological_by_target_row
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  purge_minutes: 0
+  note: >-
+    Features are causal and only use information available at forecast origin. Purge is zero
+    because the feature builder explicitly enforces origin and release-time boundaries.
+
+baseline:
+  models: [persistence, ridge, pls, svr, random_forest]
+  metrics: [rmse, mae, r2, bias]
+  block_bootstrap_resamples: 200
+  block_days: 7
+  save_test_predictions: true
+  save_model_artifacts: true
+  tune_on_test: false
